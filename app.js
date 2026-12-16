@@ -104,8 +104,8 @@ const fromRG=rg=>({id:rg.id,mbid:rg.id,title:rg.title,artist:credit(rg["artist-c
 // ---------- Tapas ----------
 const PAL=[["#FF4A1C","#17161A"],["#17161A","#F3ECDF"],["#CFD3DC","#17161A"],["#F3ECDF","#FF4A1C"],["#2E4BFF","#F3ECDF"],["#F2C14E","#17161A"],["#0F7B6C","#F3ECDF"],["#E8B4C8","#17161A"]];
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
-const cover=a=>{const [bg,fg]=PAL[hash((a.title||"")+(a.artist||""))%PAL.length];const ini=(a.title||"?").replace(/^[^\p{L}\p{N}]+/u,"").charAt(0)||"?";
- const img=a.mbid?`<img alt="" loading="lazy" src="https://coverartarchive.org/release-group/${esc(a.mbid)}/front-250" onerror="this.remove()">`:"";
+const cover=(a,sz=250)=>{const [bg,fg]=PAL[hash((a.title||"")+(a.artist||""))%PAL.length];const ini=(a.title||"?").replace(/^[^\p{L}\p{N}]+/u,"").charAt(0)||"?";
+ const img=a.mbid?`<img alt="" loading="lazy" src="https://coverartarchive.org/release-group/${esc(a.mbid)}/front-${sz}" onerror="this.remove()">`:"";
  return `<div class="cover" style="background:${bg};color:${fg}"><div class="ph"><b>${esc(ini)}</b><span>${esc(a.artist)}</span></div>${img}</div>`};
 
 // ---------- Estrellas con medias ----------
@@ -134,7 +134,17 @@ const picks=()=>{const n=new Date(),td=doy(n.getMonth()+1,n.getDate());
  const list=(window.AUDITA_RECOS||[]).map((r,i)=>{const [y,m,d]=r[1].split("-").map(Number);let diff=doy(m,d)-td;if(diff>182)diff-=365;if(diff<-182)diff+=365;return{r,i,diff,y}});
  list.sort((a,b)=>Math.abs(a.diff)-Math.abs(b.diff)||a.diff-b.diff);
  const out=[],seen=new Set();for(const x of list){const k=x.r[2]+x.r[3];if(seen.has(k))continue;seen.add(k);out.push(x);if(out.length==5)break}return out};
-const recoAlbum=r=>({id:"r"+hash(r[2]+"|"+r[3]).toString(36),title:r[3],artist:r[2],year:String(r[4]),type:"Album",tracks:null,mbid:""});
+const recoAlbum=r=>{const id="r"+hash(r[2]+"|"+r[3]).toString(36);return{id,title:r[3],artist:r[2],year:String(r[4]),type:"Album",tracks:null,mbid:(S.recoMB||{})[id]||""}};
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
+const findRG=async(title,artist)=>{const j=await mb(`release-group?query=${encodeURIComponent(`releasegroup:"${title}" AND artist:"${artist}"`)}&limit=5`);
+ const list=j["release-groups"]||[];return list.find(rg=>norm(credit(rg["artist-credit"])).includes(norm(artist).slice(0,6))&&norm(rg.title)==norm(title))||list[0]};
+let recoBusy=false;
+const fillRecoCovers=async()=>{if(recoBusy)return;recoBusy=true;S.recoMB=S.recoMB||{};
+ for(const {r} of picks()){const a=recoAlbum(r);if(a.id in S.recoMB)continue;
+  try{const rg=await findRG(a.title,a.artist);S.recoMB[a.id]=rg?rg.id:"";persist();
+   if(rg&&(location.hash==""||location.hash=="#hoy")){const el=document.querySelector(`[data-reco="${a.id}"] .cover`);if(el)el.outerHTML=cover({...a,mbid:rg.id})}}
+  catch(e){break}}
+ recoBusy=false};
 
 // ---------- Vistas ----------
 const ICONS={hoy:'<path d="M4 7h16M4 12h16M4 17h10"/>',buscar:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
@@ -150,7 +160,7 @@ V.hoy=()=>{const p=picks();const verb={r:t("rel"),b:t("born"),d:t("died"),c:t("g
  return `<div class="hero"><h1>${esc(t("picksTitle"))}</h1><p>${esc(fmtDate(todayStr()))} · ${esc(t("picksSub"))}</p></div>
  ${p.map(({r,diff,y})=>{const a=recoAlbum(r);const yrs=new Date().getFullYear()-y;const inBack=S.albums[a.id]?.backlog;
   const rel=diff==0?t("todayYears")(yrs):diff>0?t("inDays")(diff):t("agoDays")(-diff);
-  return `<article class="reco">${cover(a)}<div><div class="when">${esc(verb[r[0]])} ${esc(fmtDate(r[1]))} · ${esc(rel)}</div>
+  return `<article class="reco" data-reco="${esc(a.id)}">${cover(a)}<div><div class="when">${esc(verb[r[0]])} ${esc(fmtDate(r[1]))} · ${esc(rel)}</div>
   <h3>${esc(r[3])}</h3><div class="small">${esc(r[2])} · ${esc(r[4])}</div><p>${esc(S.lang=="en"?r[6]:r[5])}</p>
   <div class="row"><a class="btn solid sm" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))}</a>
   <button class="btn sm" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}">${esc(inBack?t("saved"):t("save"))}</button>
@@ -192,7 +202,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  const avg=trackAvg(a);const saved=!!S.albums[a.id];const followed=a.artistId&&S.artists[a.artistId];
  if(a.mbid&&!a.tracks&&!a.tracksErr)loadTracks(a).then(()=>{if(location.hash=="#disco-"+id)route()});
  const tr=a.tracks;
- return `<div class="disc"><div class="head">${cover(a)}<h1>${esc(a.title)}</h1><div class="sub">${esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div>
+ return `<div class="disc"><div class="head">${cover(a,500)}<h1>${esc(a.title)}</h1><div class="sub">${esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div>
  <div class="row" style="justify-content:center"><a class="btn solid" href="${esc(listenURL(a.artist,a.title))}" target="_blank" rel="noopener">${esc(t("listen"))} · ${esc(platName())}</a>
  ${a.artistId?`<button class="btn" data-act="follow" data-k="${esc(a.artistId)}" data-n="${esc(a.artist)}" aria-pressed="${followed?"true":"false"}">${esc(followed?t("following"):t("follow"))}</button>`:""}</div></div>
  <section class="panel"><h3>${esc(t("yourRating"))}</h3><div class="row" style="justify-content:space-between">${stars(a.rating||0,"rate",a.id)}<span class="big">${a.rating?fmtNum(a.rating):"–"}</span></div>
@@ -284,15 +294,14 @@ const confirmDlg=(q,act,k)=>openDlg(`<h3 style="margin-bottom:14px">${esc(q)}</h
 const cur=()=>{const h=location.hash.slice(1)||"hoy";return h.startsWith("disco-")?"disco":h};
 const route=()=>{const h=location.hash.slice(1)||"hoy";const c=cur();document.documentElement.lang=S.lang;$("gear").setAttribute("aria-label",t("settings"));
  const y=c==lastView?scrollY:0;
- $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):(V[c]||V.hoy)();renderTabs(c=="disco"?"torre":c);
+ $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):(V[c]||V.hoy)();renderTabs(c=="disco"?"torre":c);if(c=="hoy")fillRecoCovers();
  if(c!=lastView)scrollTo(0,0);else scrollTo(0,y);lastView=c};
 let lastView="";
 addEventListener("hashchange",()=>{lastView="";route()});
 
 // ---------- Acciones ----------
 const setRating=(a,v)=>{a.rating=a.rating==v?0:v;a.manual=a.rating?true:false;if(!a.manual)a.rating=trackAvg(a);if(a.rating&&!a.logged){a.logged=true;a.listened=a.listened||todayStr();a.backlog=false}commit(a)};
-const resolveReco=async a=>{if(a.mbid)return;try{const j=await mb(`release-group?query=${encodeURIComponent(`releasegroup:"${a.title}" AND artist:"${a.artist}"`)}&limit=3`);
- const rg=(j["release-groups"]||[])[0];if(rg){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId;a.type=m.type||a.type;a.tracks=null;a.tracksErr=0;if(S.albums[a.id])persist();if(location.hash=="#disco-"+a.id)route()}}catch(e){}};
+const resolveReco=async a=>{if(a.mbid&&a.artistId)return;try{const rg=await findRG(a.title,a.artist);if(rg){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId;a.type=m.type||a.type;if(!a.tracks?.length){a.tracks=null;a.tracksErr=0}if(S.albums[a.id])persist();if(location.hash=="#disco-"+a.id)route()}}catch(e){}};
 const recoFind=id=>{const r=(window.AUDITA_RECOS||[]).find(r=>recoAlbum(r).id==id);return r?recoAlbum(r):null};
 const A={
  recoSave(k){const a=S.albums[k]||recoFind(k);a.backlog=!a.backlog;commit(a);if(a.backlog)toast(t("addedBacklog"));route();resolveReco(a)},
