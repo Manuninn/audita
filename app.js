@@ -13,7 +13,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  emptyBacklog:"Nada en la bandeja. Guardá discos para escuchar después.",emptyFavs:"Marcá tus discos favoritos con el corazón.",
  yourRating:"Tu puntaje",tracks:"Canciones",tracksAvg:"Promedio de canciones",usingAvg:"Se usa el promedio",usingManual:"Usás tu propio puntaje",backToAvg:"Usar el promedio",
  noTracksAvg:"Puntuá canciones y el disco toma el promedio solo. También podés ponerle tu nota directamente.",
- review:"Notas del librito",reviewPh:"Tu reseña del disco…",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
+ review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
  favorite:"Favorito",loadingTracks:"Buscando canciones…",noTracks:"No hay canciones cargadas.",pasteTracks:"Pegá las canciones, una por línea",saveTracks:"Guardar canciones",
  del:"Borrar de mi torre",delQ:"¿Borrar este disco y todo lo que escribiste?",yes:"Sí, borrar",cancel:"Cancelar",
  title:"Título",artist:"Artista",year:"Año",type:"Tipo",add:"Agregar",album:"Disco",ep:"EP",single:"Simple",
@@ -43,7 +43,7 @@ en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",
  emptyBacklog:"Nothing on deck. Save records to listen later.",emptyFavs:"Mark your favorite records with the heart.",
  yourRating:"Your rating",tracks:"Tracks",tracksAvg:"Track average",usingAvg:"Using the average",usingManual:"Using your own rating",backToAvg:"Use the average",
  noTracksAvg:"Rate tracks and the record takes their average. You can also set your own rating.",
- review:"Liner notes",reviewPh:"Your review…",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
+ review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
  favorite:"Favorite",loadingTracks:"Finding tracks…",noTracks:"No tracks loaded.",pasteTracks:"Paste the tracks, one per line",saveTracks:"Save tracks",
  del:"Remove from my tower",delQ:"Remove this record and everything you wrote?",yes:"Yes, remove",cancel:"Cancel",
  title:"Title",artist:"Artist",year:"Year",type:"Type",add:"Add",album:"Album",ep:"EP",single:"Single",
@@ -202,7 +202,14 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  const avg=trackAvg(a);const saved=!!S.albums[a.id];const followed=a.artistId&&S.artists[a.artistId];
  if(a.mbid&&!a.tracks&&!a.tracksErr)loadTracks(a).then(()=>{if(location.hash=="#disco-"+id)route()});
  const tr=a.tracks;
- return `<div class="disc"><div class="head">${cover(a,500)}<h1>${esc(a.title)}</h1><div class="sub">${esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div>
+ const ratedN=(tr||[]).filter(x=>x.r).length;const wasOpen=openedId==a.id;openedId=a.id;
+ const jc=`<div class="jc ${wasOpen?"open still":""}" id="jc"><div class="stage">
+  <div class="base"><div class="tray"><div class="cd"><div class="lbl">${esc(a.title)}</div></div></div></div>
+  <div class="lid"><div class="face front">${cover(a,500)}<i class="sheen"></i></div>
+  <a class="face back" href="#librito" data-act="toBooklet"><div class="bk-t">${esc(t("booklet"))}</div><div class="bk-s">${esc(a.title)}</div>
+   <ol>${(tr||[]).slice(0,8).map(x=>`<li><span>${esc(x.title)}</span>${x.r?`<b>★${fmtNum(x.r)}</b>`:""}</li>`).join("")}</ol>
+   <div class="bk-f">${tr&&tr.length?`${ratedN}/${tr.length} ${esc(t("rated"))} · `:""}${esc(t("openBooklet"))} →</div></a></div></div></div>`;
+ return `<div class="disc"><div class="head">${jc}<h1>${esc(a.title)}</h1><div class="sub">${esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div>
  <div class="row" style="justify-content:center"><a class="btn solid" href="${esc(listenURL(a.artist,a.title))}" target="_blank" rel="noopener">${esc(t("listen"))} · ${esc(platName())}</a>
  ${a.artistId?`<button class="btn" data-act="follow" data-k="${esc(a.artistId)}" data-n="${esc(a.artist)}" aria-pressed="${followed?"true":"false"}">${esc(followed?t("following"):t("follow"))}</button>`:""}</div></div>
  <section class="panel"><h3>${esc(t("yourRating"))}</h3><div class="row" style="justify-content:space-between">${stars(a.rating||0,"rate",a.id)}<span class="big">${a.rating?fmtNum(a.rating):"–"}</span></div>
@@ -212,13 +219,15 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  <button class="btn sm" data-act="fav" data-k="${esc(a.id)}" aria-pressed="${a.fav?"true":"false"}">${a.fav?"♥":"♡"} ${esc(t("favorite"))}</button></div>
  ${a.logged?`<label class="f" for="ldate">${esc(t("listenedOn"))}</label><input type="date" id="ldate" data-k="${esc(a.id)}" value="${esc(a.listened||"")}">`:""}</section>
  <section class="panel"><h3>${esc(t("review"))}</h3><textarea id="review" data-k="${esc(a.id)}" placeholder="${esc(t("reviewPh"))}">${esc(a.review||"")}</textarea></section>
- <section class="panel"><h3>${esc(t("tracks"))}</h3>
- ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}</span>${stars(x.r||0,"trate",a.id+"|"+i,"mini")}</div>`).join("")
+ <section class="booklet" id="librito"><h2>${esc(t("booklet"))}</h2><p class="small">${esc(t("bookletSub"))}</p>
+ ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}</span>${stars(x.r||0,"trate",a.id+"|"+i,"mini")}
+  <details class="tn" ${x.note?"open":""}><summary>✎ ${esc(t("trackNote"))}</summary><textarea class="tnote" data-k="${esc(a.id+"|"+i)}" placeholder="${esc(t("trackNotePh"))}">${esc(x.note||"")}</textarea></details></div>`).join("")
   :a.mbid&&!tr&&!a.tracksErr?`<p class="sub">${esc(t("loadingTracks"))}</p>`
   :`<p class="small">${esc(t("noTracks"))}</p><label class="f" for="tpaste">${esc(t("pasteTracks"))}</label><textarea id="tpaste"></textarea><p><button class="btn sm" data-act="saveTracks" data-k="${esc(a.id)}">${esc(t("saveTracks"))}</button></p>`}
  </section>
  ${saved?`<p><button class="btn sm" data-act="delAlbum" data-k="${esc(a.id)}">${esc(t("del"))}</button></p>`:""}</div>`};
 
+let openedId="";
 let checking=false;
 V.artistas=()=>{const ars=Object.values(S.artists).sort((a,b)=>a.name.localeCompare(b.name));const news=[...S.news].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
  setTimeout(()=>{if(S.news.some(n=>!n.seen)){S.news.forEach(n=>n.seen=1);persist()}},1500);
@@ -294,7 +303,7 @@ const confirmDlg=(q,act,k)=>openDlg(`<h3 style="margin-bottom:14px">${esc(q)}</h
 const cur=()=>{const h=location.hash.slice(1)||"hoy";return h.startsWith("disco-")?"disco":h};
 const route=()=>{const h=location.hash.slice(1)||"hoy";const c=cur();document.documentElement.lang=S.lang;$("gear").setAttribute("aria-label",t("settings"));
  const y=c==lastView?scrollY:0;
- $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):(V[c]||V.hoy)();renderTabs(c=="disco"?"torre":c);if(c=="hoy")fillRecoCovers();
+ $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):(V[c]||V.hoy)();renderTabs(c=="disco"?"torre":c);if(c=="hoy")fillRecoCovers();if(c=="disco"){const j=$("jc");if(j&&!j.classList.contains("open"))setTimeout(()=>j.classList.add("open"),350)}else openedId="";
  if(c!=lastView)scrollTo(0,0);else scrollTo(0,y);lastView=c};
 let lastView="";
 addEventListener("hashchange",()=>{lastView="";route()});
@@ -329,6 +338,7 @@ const A={
  srate(k,v){dlgRating=dlgRating==v?0:v;$("srate").innerHTML=stars(dlgRating,"srate","x")},
  delShow(k){S.shows=S.shows.filter(s=>s.id!=k);persist();closeDlg();route()},
  closeDlg(){closeDlg()},
+ toBooklet(){$("librito")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},
  async copyBk(){try{await navigator.clipboard.writeText($("bk").value);toast(t("copied"))}catch(e){$("bk").select()}},
  restore(){try{const o=JSON.parse($("rs").value);if(!o||o.v!==1||typeof o.albums!="object")throw 0;S=Object.assign(blank(),o);persist();toast(t("restored"));route()}catch(e){toast(t("badBackup"))}}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;e.preventDefault();const f=A[b.dataset.act];if(f)f(b.dataset.k,+b.dataset.v||0,b)});
@@ -343,6 +353,7 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
 let revT;
 document.addEventListener("input",e=>{const el=e.target;
  if(el.id=="review"){const a=getA(el.dataset.k);a.review=el.value;clearTimeout(revT);revT=setTimeout(()=>{commit(a)},400)}
+ if(el.classList.contains("tnote")){const [id,i]=el.dataset.k.split("|");const a=getA(id);a.tracks[+i].note=el.value;clearTimeout(revT);revT=setTimeout(()=>commit(a),400)}
  if(el.id=="szone"){S.zoneOther=el.value;persist()}});
 document.addEventListener("change",e=>{const el=e.target;
  if(el.id=="ldate"){const a=getA(el.dataset.k);a.listened=el.value;commit(a)}
