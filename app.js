@@ -13,7 +13,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  emptyBacklog:"Nada en la bandeja. Guardá discos para escuchar después.",emptyFavs:"Marcá tus discos favoritos con el corazón.",
  yourRating:"Tu puntaje",tracks:"Canciones",tracksAvg:"Promedio de canciones",usingAvg:"Se usa el promedio",usingManual:"Usás tu propio puntaje",backToAvg:"Usar el promedio",
  noTracksAvg:"Puntuá canciones y el disco toma el promedio solo. También podés ponerle tu nota directamente.",
- review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
+ review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",spTxt:"Conectá tu cuenta para buscar en el catálogo de Spotify y abrir cada disco directo en la app.",spIn:"Conectar Spotify",spOut:"Desconectar",spConnected:"Spotify conectado",spOk:"Spotify conectado",spFail:"No se pudo conectar Spotify",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
  favorite:"Favorito",loadingTracks:"Buscando canciones…",noTracks:"No hay canciones cargadas.",pasteTracks:"Pegá las canciones, una por línea",saveTracks:"Guardar canciones",
  del:"Borrar de mi torre",delQ:"¿Borrar este disco y todo lo que escribiste?",yes:"Sí, borrar",cancel:"Cancelar",
  title:"Título",artist:"Artista",year:"Año",type:"Tipo",add:"Agregar",album:"Disco",ep:"EP",single:"Simple",
@@ -43,7 +43,7 @@ en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",
  emptyBacklog:"Nothing on deck. Save records to listen later.",emptyFavs:"Mark your favorite records with the heart.",
  yourRating:"Your rating",tracks:"Tracks",tracksAvg:"Track average",usingAvg:"Using the average",usingManual:"Using your own rating",backToAvg:"Use the average",
  noTracksAvg:"Rate tracks and the record takes their average. You can also set your own rating.",
- review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
+ review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",spTxt:"Connect your account to search Spotify's catalog and open each record straight in the app.",spIn:"Connect Spotify",spOut:"Disconnect",spConnected:"Spotify connected",spOk:"Spotify connected",spFail:"Couldn't connect Spotify",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
  favorite:"Favorite",loadingTracks:"Finding tracks…",noTracks:"No tracks loaded.",pasteTracks:"Paste the tracks, one per line",saveTracks:"Save tracks",
  del:"Remove from my tower",delQ:"Remove this record and everything you wrote?",yes:"Yes, remove",cancel:"Cancel",
  title:"Title",artist:"Artist",year:"Year",type:"Type",add:"Add",album:"Album",ep:"EP",single:"Single",
@@ -88,7 +88,7 @@ const fmtDate=(s,opt={day:"numeric",month:"long",year:"numeric"})=>{if(!s)return
  return new Intl.DateTimeFormat(S.lang=="en"?"en-US":"es-AR",opt).format(parseD(s))};
 const fmtNum=v=>v?v.toLocaleString(S.lang=="en"?"en-US":"es-AR",{minimumFractionDigits:1,maximumFractionDigits:1}):"–";
 let toastT;const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),1800)};
-const listenURL=(artist,title)=>(PLATFORMS[S.platform]||PLATFORMS.spotify)[1](`${title} ${artist}`);
+const listenURL=(artist,title,spid)=>spid&&S.platform=="spotify"?"https://open.spotify.com/album/"+spid:(PLATFORMS[S.platform]||PLATFORMS.spotify)[1](`${title} ${artist}`);
 const platName=()=>(PLATFORMS[S.platform]||PLATFORMS.spotify)[0];
 
 // ---------- MusicBrainz (1 pedido por segundo) ----------
@@ -101,11 +101,40 @@ const credit=ac=>(ac||[]).map(c=>c.name+(c.joinphrase||"")).join("")||"";
 const fromRG=rg=>({id:rg.id,mbid:rg.id,title:rg.title,artist:credit(rg["artist-credit"]),artistId:rg["artist-credit"]?.[0]?.artist?.id||"",
  year:(rg["first-release-date"]||"").slice(0,4),date:rg["first-release-date"]||"",type:rg["primary-type"]||"Album",tracks:null});
 
+// ---------- Spotify (opcional, para uso propio) ----------
+const SP_ID=""; // Client ID de la app de Spotify for Developers
+const SP_REDIRECT=location.origin+location.pathname;
+const spTok=()=>{try{return JSON.parse(localStorage.getItem("audita.sp")||"null")}catch(e){return null}};
+const spSave=o=>{try{o?localStorage.setItem("audita.sp",JSON.stringify(o)):localStorage.removeItem("audita.sp")}catch(e){}};
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const spLogin=async()=>{const v=b64u(crypto.getRandomValues(new Uint8Array(48)));localStorage.setItem("audita.spv",v);
+ const ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
+ location.href="https://accounts.spotify.com/authorize?"+new URLSearchParams({client_id:SP_ID,response_type:"code",redirect_uri:SP_REDIRECT,code_challenge_method:"S256",code_challenge:ch})};
+const spTokenReq=async body=>{const r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:SP_ID,...body})});
+ if(!r.ok)throw new Error("sp token "+r.status);const j=await r.json();const o={at:j.access_token,rt:j.refresh_token||spTok()?.rt,exp:Date.now()+(j.expires_in-60)*1000};spSave(o);return o};
+const spCallback=async()=>{const q=new URLSearchParams(location.search);const code=q.get("code");if(!code&&!q.get("error"))return;
+ history.replaceState(null,"",location.pathname+"#ajustes");
+ if(code)try{await spTokenReq({grant_type:"authorization_code",code,redirect_uri:SP_REDIRECT,code_verifier:localStorage.getItem("audita.spv")||""});toast(t("spOk"))}catch(e){toast(t("spFail"))}
+ route()};
+const sp=async path=>{let o=spTok();if(!o)throw new Error("no sp");if(Date.now()>o.exp)o=await spTokenReq({grant_type:"refresh_token",refresh_token:o.rt});
+ const r=await fetch("https://api.spotify.com/v1/"+path,{headers:{Authorization:"Bearer "+o.at}});if(r.status==401){spSave(null);throw new Error("sp 401")}if(!r.ok)throw new Error("sp "+r.status);return r.json()};
+const spOn=()=>!!(SP_ID&&spTok());
+const fromSP=al=>({id:"s"+al.id,spid:al.id,title:al.name,artist:(al.artists||[]).map(x=>x.name).join(", "),year:(al.release_date||"").slice(0,4),date:al.release_date||"",
+ type:al.album_type=="single"?(al.total_tracks>3?"EP":"Single"):al.album_type=="compilation"?"Compilation":"Album",img:al.images?.[0]?.url||"",mbid:"",tracks:null});
+const spDetails=async a=>{if(!a.spid||a.spDone||a.spBusy)return;a.spBusy=1;try{
+ const al=await sp(`albums/${a.spid}`);a.img=al.images?.[0]?.url||a.img;
+ if(!a.tracks?.length)a.tracks=(al.tracks?.items||[]).map(x=>({n:(al.tracks.items.some(y=>y.disc_number>1)?x.disc_number+"-":"")+x.track_number,title:x.name,len:x.duration_ms,r:0}));
+ const upc=al.external_ids?.upc;
+ if(upc)try{const j=await mb(`release?query=barcode:${encodeURIComponent(upc)}&limit=1`);const rel=(j.releases||[])[0];if(rel?.["release-group"]?.id){a.mbid=rel["release-group"].id;a.mbRel=rel.id}}catch(e){}
+ if(!a.mbid)try{const rg=await findRG(a.title,a.artist.split(", ")[0]);if(rg&&norm(rg.title)==norm(a.title)){a.mbid=rg.id;a.artistId=rg["artist-credit"]?.[0]?.artist?.id||""}}catch(e){}
+ if(a.mbid&&!a.artistId)try{const g=await mb(`release-group/${a.mbid}?inc=artist-credits`);a.artistId=g["artist-credit"]?.[0]?.artist?.id||""}catch(e){}
+ a.spDone=1;if(S.albums[a.id])persist()}catch(e){a.spDone=1}a.spBusy=0;if(location.hash=="#disco-"+a.id)route()};
+
 // ---------- Tapas ----------
 const PAL=[["#FF4A1C","#17161A"],["#17161A","#F3ECDF"],["#CFD3DC","#17161A"],["#F3ECDF","#FF4A1C"],["#2E4BFF","#F3ECDF"],["#F2C14E","#17161A"],["#0F7B6C","#F3ECDF"],["#E8B4C8","#17161A"]];
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const cover=(a,sz=250)=>{const [bg,fg]=PAL[hash((a.title||"")+(a.artist||""))%PAL.length];const ini=(a.title||"?").replace(/^[^\p{L}\p{N}]+/u,"").charAt(0)||"?";
- const img=a.mbid?`<img alt="" loading="lazy" src="https://coverartarchive.org/release-group/${esc(a.mbid)}/front-${sz}" onerror="this.remove()">`:"";
+ const img=a.img?`<img alt="" loading="lazy" src="${esc(a.img)}" onerror="this.remove()">`:a.mbid?`<img alt="" loading="lazy" src="https://coverartarchive.org/release-group/${esc(a.mbid)}/front-${sz}" onerror="this.remove()">`:"";
  return `<div class="cover" style="background:${bg};color:${fg}"><div class="ph"><b>${esc(ini)}</b><span>${esc(a.artist)}</span></div>${img}</div>`};
 
 // ---------- Estrellas con medias ----------
@@ -128,7 +157,7 @@ const ROLE_ORDER=["producer","co-producer","executive producer","composer","writ
 const msLen=ms=>{if(!ms)return"";const s=Math.round(ms/1000);return `${Math.floor(s/60)}:${pad(s%60)}`};
 const SKIP_AT=["additional","guest","co","executive","assistant","solo","lead vocals"];
 const loadDetails=async a=>{if(!a.mbid||a.info||a.loading)return;a.loading=1;try{
- const j=await mb(`release?release-group=${a.mbid}&inc=media&limit=50`);
+ const j=a.mbRel?{releases:[{id:a.mbRel,status:"Official",media:[{"track-count":1}]}]}:await mb(`release?release-group=${a.mbid}&inc=media&limit=50`);
  const rels=(j.releases||[]).filter(r=>r.media?.some(m=>m["track-count"]));
  const rank=r=>(r.status=="Official"?"0":"1")+(r.date||"9999-99-99").padEnd(10,"9");
  rels.sort((x,y)=>rank(x).localeCompare(rank(y)));const rel0=rels[0];
@@ -215,7 +244,9 @@ const searchHTML=()=>{if(searchErr)return `<div class="note">${esc(t("offline"))
 const itemHTML=(a,right="")=>{const s=S.albums[a.id];const r=right||(s?.rating?`<span class="chip t">★ ${fmtNum(s.rating)}</span>`:s?.backlog?`<span class="chip">${esc(t("saved"))}</span>`:"");
  return `<a class="item" href="#disco-${esc(a.id)}">${cover(a)}<div><div class="t">${esc(a.title)}</div><div class="a">${esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type&&a.type!="Album"?" · "+esc(a.type):""}</div></div><div>${r}${s?.fav?` <span aria-label="${esc(t("favorite"))}" style="color:var(--tom)">♥</span>`:""}</div></a>`};
 const doSearch=async()=>{searchErr=false;if(!searchQ.trim()){searchRes=null;return route()}searchRes="…";$("sres").innerHTML=searchHTML();
- try{if(searchMode=="rg"){const j=await mb(`release-group?query=${encodeURIComponent(searchQ+" AND (primarytype:album OR primarytype:ep)")}&limit=20`);
+ try{if(searchMode=="rg"&&spOn()){const j=await sp(`search?type=album&limit=10&q=${encodeURIComponent(searchQ)}`);
+  searchRes=(j.albums?.items||[]).map(fromSP);searchRes.forEach(a=>{if(!S.albums[a.id])tmp[a.id]=a})}
+ else if(searchMode=="rg"){const j=await mb(`release-group?query=${encodeURIComponent(searchQ+" AND (primarytype:album OR primarytype:ep)")}&limit=20`);
   searchRes=(j["release-groups"]||[]).map(fromRG);searchRes.forEach(a=>{if(!S.albums[a.id])tmp[a.id]=a})}
  else{const j=await mb(`artist?query=${encodeURIComponent(searchQ)}&limit=15`);searchRes=j.artists||[]}}
  catch(e){searchErr=true;searchRes=null}
@@ -235,7 +266,7 @@ V.torre=()=>{const all=Object.values(S.albums);const y=String(new Date().getFull
 
 V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p><a class="btn" href="#torre">${esc(t("back"))}</a>`;
  const avg=trackAvg(a);const saved=!!S.albums[a.id];const followed=a.artistId&&S.artists[a.artistId];
- if(a.mbid&&!a.info&&!a.tracksErr&&!a.loading)loadDetails(a).then(()=>{if(location.hash=="#disco-"+id)route()});else if(a.info?.wd&&!a.info.wiki)loadWiki(a);
+ if(a.spid&&!a.spDone)spDetails(a);else if(a.mbid&&!a.info&&!a.tracksErr&&!a.loading)loadDetails(a).then(()=>{if(location.hash=="#disco-"+id)route()});else if(a.info?.wd&&!a.info.wiki)loadWiki(a);
  const tr=a.tracks;
  const ratedN=(tr||[]).filter(x=>x.r).length;const wasOpen=openedId==a.id;openedId=a.id;
  const jc=`<div class="jc ${wasOpen?"open still":""}" id="jc"><div class="stage">
@@ -245,7 +276,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
    <ol>${(tr||[]).slice(0,8).map(x=>`<li><span>${esc(x.title)}</span>${x.r?`<b>★${fmtNum(x.r)}</b>`:""}</li>`).join("")}</ol>
    <div class="bk-f">${tr&&tr.length?`${ratedN}/${tr.length} ${esc(t("rated"))} · `:""}${esc(t("openBooklet"))} →</div></a></div></div></div>`;
  return `<div class="disc"><div class="head">${jc}<h1>${esc(a.title)}</h1><div class="sub">${esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div>
- <div class="row" style="justify-content:center"><a class="btn solid" href="${esc(listenURL(a.artist,a.title))}" target="_blank" rel="noopener">${esc(t("listen"))} · ${esc(platName())}</a>
+ <div class="row" style="justify-content:center"><a class="btn solid" href="${esc(listenURL(a.artist,a.title,a.spid))}" target="_blank" rel="noopener">${esc(t("listen"))} · ${esc(platName())}</a>
  ${a.artistId?`<button class="btn" data-act="follow" data-k="${esc(a.artistId)}" data-n="${esc(a.artist)}" aria-pressed="${followed?"true":"false"}">${esc(followed?t("following"):t("follow"))}</button>`:""}</div></div>
  <section class="panel"><h3>${esc(t("yourRating"))}</h3><div class="row" style="justify-content:space-between">${stars(a.rating||0,"rate",a.id)}<span class="big">${a.rating?fmtNum(a.rating):"–"}</span></div>
  <div class="avg">${avg?`<span>${esc(t("tracksAvg"))}: <b>${fmtNum(avg)}</b> · ${esc(a.manual?t("usingManual"):t("usingAvg"))}</span>${a.manual?`<button class="btn sm" data-act="useAvg" data-k="${esc(a.id)}">${esc(t("backToAvg"))}</button>`:""}`:`<span>${esc(t("noTracksAvg"))}</span>`}</div>
@@ -259,7 +290,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}</span>${stars(x.r||0,"trate",a.id+"|"+i,"mini")}
   ${x.len||x.prod?.length||x.writers?.length||x.samples?.length?`<div class="tmeta">${[msLen(x.len),x.writers?.length?esc(t("wrote"))+" "+esc(x.writers.join(", ")):"",x.prod?.length?esc(t("prodBy"))+" "+esc(x.prod.join(", ")):"",...(x.samples||[]).map(sm=>`<span class="smp">${esc(t("samples"))}: ${esc(sm.title)} · ${esc(sm.artist)}</span>`)].filter(Boolean).join(" · ")}</div>`:""}
   <details class="tn" ${x.note?"open":""}><summary>✎ ${esc(t("trackNote"))}</summary><textarea class="tnote" data-k="${esc(a.id+"|"+i)}" placeholder="${esc(t("trackNotePh"))}">${esc(x.note||"")}</textarea></details></div>`).join("")
-  :(a.mbid&&!a.info&&!a.tracksErr)||a.resolving?`<p class="sub">${esc(t("loadingTracks"))}</p>`
+  :(a.mbid&&!a.info&&!a.tracksErr)||a.resolving||(a.spid&&!a.spDone)?`<p class="sub">${esc(t("loadingTracks"))}</p>`
   :`<p class="small">${esc(t("noTracks"))}</p><label class="f" for="tpaste">${esc(t("pasteTracks"))}</label><textarea id="tpaste"></textarea><p><button class="btn sm" data-act="saveTracks" data-k="${esc(a.id)}">${esc(t("saveTracks"))}</button></p>`}
  </section>
  ${saved?`<p><button class="btn sm" data-act="delAlbum" data-k="${esc(a.id)}">${esc(t("del"))}</button></p>`:""}</div>`};
@@ -318,6 +349,7 @@ V.ajustes=()=>{let bk="";try{bk=JSON.stringify(S)}catch(e){}
  <label class="f" for="splat">${esc(t("platform"))}</label><select id="splat">${Object.entries(PLATFORMS).map(([k,[n]])=>`<option value="${k}" ${S.platform==k?"selected":""}>${n}</option>`).join("")}</select>
  <h2>${esc(t("zones"))}</h2>${Object.entries(ZONES).map(([k,n])=>`<label class="check"><input type="checkbox" class="zone" value="${k}" ${S.zones.includes(k)?"checked":""}>${esc(n)}</label>`).join("")}
  <label class="f" for="szone">${esc(t("otherZone"))}</label><input id="szone" value="${esc(S.zoneOther)}">
+ ${SP_ID?`<h2>Spotify</h2><p class="sub">${esc(t("spTxt"))}</p><p>${spTok()?`<span class="chip t">${esc(t("spConnected"))}</span> <button class="btn sm" data-act="spOut">${esc(t("spOut"))}</button>`:`<button class="btn solid" data-act="spIn">${esc(t("spIn"))}</button>`}</p>`:""}
  <h2>${esc(t("install"))}</h2><p>${esc(t("installTxt"))}</p>
  <h2>${esc(t("backup"))}</h2><p class="sub">${esc(t("backupSub"))}</p><textarea id="bk" readonly style="min-height:80px;font-size:12px">${esc(bk)}</textarea>
  <p><button class="btn" data-act="copyBk">${esc(t("copy"))}</button></p>
@@ -387,6 +419,8 @@ const A={
  srate(k,v){dlgRating=dlgRating==v?0:v;$("srate").innerHTML=stars(dlgRating,"srate","x")},
  delShow(k){S.shows=S.shows.filter(s=>s.id!=k);persist();closeDlg();route()},
  closeDlg(){closeDlg()},
+ spIn(){spLogin()},
+ spOut(){spSave(null);route()},
  toBooklet(){$("librito")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},
  async copyBk(){try{await navigator.clipboard.writeText($("bk").value);toast(t("copied"))}catch(e){$("bk").select()}},
  restore(){try{const o=JSON.parse($("rs").value);if(!o||o.v!==1||typeof o.albums!="object")throw 0;S=Object.assign(blank(),o);persist();toast(t("restored"));route()}catch(e){toast(t("badBackup"))}}};
@@ -410,7 +444,7 @@ document.addEventListener("change",e=>{const el=e.target;
  if(el.id=="splat"){S.platform=el.value;persist();toast(t("savedT"))}
  if(el.classList.contains("zone")){S.zones=[...document.querySelectorAll(".zone:checked")].map(x=>x.value);persist()}});
 
-route();
+route();spCallback();
 if(Object.keys(S.artists).length&&Date.now()-S.lastCheck>12*36e5)setTimeout(()=>checkNews(true),1500);
 if("serviceWorker" in navigator&&location.protocol=="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.endsWith("claudeusercontent.com"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
