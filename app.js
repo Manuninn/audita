@@ -13,7 +13,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  emptyBacklog:"Nada en la bandeja. Guardá discos para escuchar después.",emptyFavs:"Marcá tus discos favoritos con el corazón.",
  yourRating:"Tu puntaje",tracks:"Canciones",tracksAvg:"Promedio de canciones",usingAvg:"Se usa el promedio",usingManual:"Usás tu propio puntaje",backToAvg:"Usar el promedio",
  noTracksAvg:"Puntuá canciones y el disco toma el promedio solo. También podés ponerle tu nota directamente.",
- review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
+ review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
  favorite:"Favorito",loadingTracks:"Buscando canciones…",noTracks:"No hay canciones cargadas.",pasteTracks:"Pegá las canciones, una por línea",saveTracks:"Guardar canciones",
  del:"Borrar de mi torre",delQ:"¿Borrar este disco y todo lo que escribiste?",yes:"Sí, borrar",cancel:"Cancelar",
  title:"Título",artist:"Artista",year:"Año",type:"Tipo",add:"Agregar",album:"Disco",ep:"EP",single:"Simple",
@@ -43,7 +43,7 @@ en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",
  emptyBacklog:"Nothing on deck. Save records to listen later.",emptyFavs:"Mark your favorite records with the heart.",
  yourRating:"Your rating",tracks:"Tracks",tracksAvg:"Track average",usingAvg:"Using the average",usingManual:"Using your own rating",backToAvg:"Use the average",
  noTracksAvg:"Rate tracks and the record takes their average. You can also set your own rating.",
- review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
+ review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
  favorite:"Favorite",loadingTracks:"Finding tracks…",noTracks:"No tracks loaded.",pasteTracks:"Paste the tracks, one per line",saveTracks:"Save tracks",
  del:"Remove from my tower",delQ:"Remove this record and everything you wrote?",yes:"Yes, remove",cancel:"Cancel",
  title:"Title",artist:"Artist",year:"Year",type:"Type",add:"Add",album:"Album",ep:"EP",single:"Single",
@@ -121,12 +121,47 @@ const stars=(val,act,key,cls="")=>{let h=`<span class="stars ${cls}" role="group
 const getA=id=>S.albums[id]||tmp[id];
 const commit=a=>{if(!S.albums[a.id]){a.added=Date.now();S.albums[a.id]=a;delete tmp[a.id]}a.updated=Date.now();persist();return a};
 const trackAvg=a=>{const r=(a.tracks||[]).map(x=>x.r).filter(Boolean);if(!r.length)return 0;return Math.round(r.reduce((s,x)=>s+x,0)/r.length*2)/2};
-const loadTracks=async a=>{if(!a.mbid||a.tracks)return;try{
- const j=await mb(`release?release-group=${a.mbid}&inc=recordings+media&status=official&limit=10`);
- const rels=(j.releases||[]).filter(r=>r.media?.some(m=>m.tracks?.length));
- rels.sort((x,y)=>(x.date||"9999").localeCompare(y.date||"9999"));const rel=rels[0];
- a.tracks=rel?rel.media.flatMap(m=>m.tracks.map(tr=>({n:tr.number||tr.position,title:tr.title,r:0}))):[];
- if(S.albums[a.id])persist()}catch(e){a.tracksErr=1}};
+const ROLE={es:{producer:"Producción","co-producer":"Coproducción","executive producer":"Producción ejecutiva",mix:"Mezcla",engineer:"Ingeniería",audio:"Sonido",recording:"Grabación",mastering:"Masterización",arranger:"Arreglos",orchestrator:"Orquestación",conductor:"Dirección",instrument:"Músicos",vocal:"Voces",performer:"Intérpretes",programming:"Programación",composer:"Composición",lyricist:"Letra",writer:"Autoría",remixer:"Remix",design:"Diseño","art direction":"Dirección de arte",photography:"Fotografía",illustration:"Ilustración","graphic design":"Diseño gráfico","liner notes":"Textos del librito",editor:"Edición",sound:"Sonido",balance:"Balance","mix-DJ":"DJ mix"},
+ en:{producer:"Producer","co-producer":"Co-producer","executive producer":"Executive producer",mix:"Mixing",engineer:"Engineering",audio:"Audio",recording:"Recording",mastering:"Mastering",arranger:"Arrangement",orchestrator:"Orchestration",conductor:"Conductor",instrument:"Musicians",vocal:"Vocals",performer:"Performers",programming:"Programming",composer:"Composer",lyricist:"Lyrics",writer:"Songwriting",remixer:"Remix",design:"Design","art direction":"Art direction",photography:"Photography",illustration:"Illustration","graphic design":"Graphic design","liner notes":"Liner notes",editor:"Editing",sound:"Sound",balance:"Balance","mix-DJ":"DJ mix"}};
+const roleName=r=>(ROLE[S.lang]||ROLE.es)[r]||r.charAt(0).toUpperCase()+r.slice(1);
+const ROLE_ORDER=["producer","co-producer","executive producer","composer","writer","lyricist","arranger","vocal","instrument","performer","programming","recording","engineer","mix","mastering","art direction","design","graphic design","photography","illustration"];
+const msLen=ms=>{if(!ms)return"";const s=Math.round(ms/1000);return `${Math.floor(s/60)}:${pad(s%60)}`};
+const SKIP_AT=["additional","guest","co","executive","assistant","solo","lead vocals"];
+const loadDetails=async a=>{if(!a.mbid||a.info||a.loading)return;a.loading=1;try{
+ const j=await mb(`release?release-group=${a.mbid}&inc=media&limit=50`);
+ const rels=(j.releases||[]).filter(r=>r.media?.some(m=>m["track-count"]));
+ const rank=r=>(r.status=="Official"?"0":"1")+(r.date||"9999-99-99").padEnd(10,"9");
+ rels.sort((x,y)=>rank(x).localeCompare(rank(y)));const rel0=rels[0];
+ const info={credits:{},samples:[],sampledBy:[],genres:[]};
+ if(rel0){const r=await mb(`release/${rel0.id}?inc=artist-credits+labels+recordings+artist-rels+recording-rels+recording-level-rels+work-rels+work-level-rels`);
+  info.date=r.date||"";info.country=r.country||"";
+  info.labels=[...new Set((r["label-info"]||[]).map(l=>[l.label?.name,l["catalog-number"]].filter(Boolean).join(" · ")).filter(Boolean))];
+  const C={};const add=(role,name,attrs)=>{if(!role||!name)return;C[role]=C[role]||{};const k=C[role][name]=C[role][name]||{n:0,at:new Set()};k.n++;(attrs||[]).filter(x=>!SKIP_AT.includes(x)).forEach(x=>k.at.add(x))};
+  for(const rl of r.relations||[])if(rl["target-type"]=="artist"&&rl.artist)add(rl.type,rl.artist.name,rl.attributes);
+  let total=0;const tracks=[];
+  for(const m of r.media||[])for(const tr of m.tracks||[]){const rec=tr.recording||{};const len=tr.length||rec.length||0;total+=len;
+   const tx={n:(r.media.length>1?m.position+"-":"")+(tr.number||tr.position),title:tr.title,len,r:0,prod:[],writers:[],samples:[]};
+   for(const rl of rec.relations||[]){
+    if(rl["target-type"]=="artist"&&rl.artist){add(rl.type,rl.artist.name,rl.attributes);if(rl.type=="producer"&&!tx.prod.includes(rl.artist.name))tx.prod.push(rl.artist.name)}
+    if(rl.type=="samples material"&&rl.recording){const it={title:rl.recording.title,artist:credit(rl.recording["artist-credit"])};
+     if(rl.direction=="backward")info.sampledBy.push({track:tr.title,...it});else{info.samples.push({track:tr.title,...it});tx.samples.push(it)}}
+    if(rl.type=="performance"&&rl.work)for(const w of rl.work.relations||[])if(w["target-type"]=="artist"&&w.artist&&["composer","lyricist","writer"].includes(w.type)){add(w.type,w.artist.name);if(!tx.writers.includes(w.artist.name))tx.writers.push(w.artist.name)}}
+   tracks.push(tx)}
+  info.length=total;
+  info.credits=Object.fromEntries(Object.entries(C).map(([role,o])=>[role,Object.entries(o).sort((x,y)=>y[1].n-x[1].n).map(([n,v])=>v.at.size?`${n} (${[...v.at].slice(0,4).join(", ")})`:n)]));
+  const old=a.tracks||[];a.tracks=tracks.map((t2,i)=>{const o=old.length==tracks.length?old[i]:old.find(x=>x.title==t2.title);return o?{...t2,r:o.r||0,note:o.note||""}:t2})}
+ else if(!a.tracks)a.tracks=[];
+ try{const g=await mb(`release-group/${a.mbid}?inc=url-rels+genres`);info.genres=(g.genres||[]).sort((x,y)=>y.count-x.count).slice(0,5).map(x=>x.name);
+  const wd=(g.relations||[]).find(x=>x.type=="wikidata")?.url?.resource?.split("/").pop();if(wd)info.wd=wd}catch(e){}
+ a.info=info;if(!a.manual&&trackAvg(a))a.rating=trackAvg(a);if(S.albums[a.id])persist()}catch(e){a.tracksErr=1}
+ a.loading=0;if(a.info?.wd)loadWiki(a)};
+const loadWiki=async a=>{const lang=S.lang;if(!a.info||a.info.wiki?.lang==lang||a.info.wikiTried==lang)return;a.info.wikiTried=lang;try{
+ const w=await (await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(a.info.wd)}&props=sitelinks&format=json&origin=*`)).json();
+ const sl=w.entities?.[a.info.wd]?.sitelinks||{};const L=(lang=="en"?["en","es"]:["es","en"]).find(l=>sl[l+"wiki"]);if(!L)return;
+ const title=sl[L+"wiki"].title;
+ const sm=await (await fetch(`https://${L}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,"_"))}`)).json();
+ if(sm.extract){a.info.wiki={text:sm.extract,url:sm.content_urls?.mobile?.page||`https://${L}.wikipedia.org/wiki/${encodeURIComponent(title)}`,lang};if(S.albums[a.id])persist();if(location.hash=="#disco-"+a.id)route()}}catch(e){}};
+
 
 // ---------- Recomendaciones del día ----------
 const doy=(m,d)=>Math.round((Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5);
@@ -200,7 +235,7 @@ V.torre=()=>{const all=Object.values(S.albums);const y=String(new Date().getFull
 
 V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p><a class="btn" href="#torre">${esc(t("back"))}</a>`;
  const avg=trackAvg(a);const saved=!!S.albums[a.id];const followed=a.artistId&&S.artists[a.artistId];
- if(a.mbid&&!a.tracks&&!a.tracksErr)loadTracks(a).then(()=>{if(location.hash=="#disco-"+id)route()});
+ if(a.mbid&&!a.info&&!a.tracksErr&&!a.loading)loadDetails(a).then(()=>{if(location.hash=="#disco-"+id)route()});else if(a.info?.wd&&!a.info.wiki)loadWiki(a);
  const tr=a.tracks;
  const ratedN=(tr||[]).filter(x=>x.r).length;const wasOpen=openedId==a.id;openedId=a.id;
  const jc=`<div class="jc ${wasOpen?"open still":""}" id="jc"><div class="stage">
@@ -219,15 +254,29 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  <button class="btn sm" data-act="fav" data-k="${esc(a.id)}" aria-pressed="${a.fav?"true":"false"}">${a.fav?"♥":"♡"} ${esc(t("favorite"))}</button></div>
  ${a.logged?`<label class="f" for="ldate">${esc(t("listenedOn"))}</label><input type="date" id="ldate" data-k="${esc(a.id)}" value="${esc(a.listened||"")}">`:""}</section>
  <section class="panel"><h3>${esc(t("review"))}</h3><textarea id="review" data-k="${esc(a.id)}" placeholder="${esc(t("reviewPh"))}">${esc(a.review||"")}</textarea></section>
+ ${fichaHTML(a)}
  <section class="booklet" id="librito"><h2>${esc(t("booklet"))}</h2><p class="small">${esc(t("bookletSub"))}</p>
  ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}</span>${stars(x.r||0,"trate",a.id+"|"+i,"mini")}
+  ${x.len||x.prod?.length||x.writers?.length||x.samples?.length?`<div class="tmeta">${[msLen(x.len),x.writers?.length?esc(t("wrote"))+" "+esc(x.writers.join(", ")):"",x.prod?.length?esc(t("prodBy"))+" "+esc(x.prod.join(", ")):"",...(x.samples||[]).map(sm=>`<span class="smp">${esc(t("samples"))}: ${esc(sm.title)} · ${esc(sm.artist)}</span>`)].filter(Boolean).join(" · ")}</div>`:""}
   <details class="tn" ${x.note?"open":""}><summary>✎ ${esc(t("trackNote"))}</summary><textarea class="tnote" data-k="${esc(a.id+"|"+i)}" placeholder="${esc(t("trackNotePh"))}">${esc(x.note||"")}</textarea></details></div>`).join("")
-  :a.mbid&&!tr&&!a.tracksErr?`<p class="sub">${esc(t("loadingTracks"))}</p>`
+  :(a.mbid&&!a.info&&!a.tracksErr)||a.resolving?`<p class="sub">${esc(t("loadingTracks"))}</p>`
   :`<p class="small">${esc(t("noTracks"))}</p><label class="f" for="tpaste">${esc(t("pasteTracks"))}</label><textarea id="tpaste"></textarea><p><button class="btn sm" data-act="saveTracks" data-k="${esc(a.id)}">${esc(t("saveTracks"))}</button></p>`}
  </section>
  ${saved?`<p><button class="btn sm" data-act="delAlbum" data-k="${esc(a.id)}">${esc(t("del"))}</button></p>`:""}</div>`};
 
 let openedId="";
+const cName=c=>{if(!c||c=="XW")return c=="XW"?(S.lang=="en"?"Worldwide":"Mundial"):"";try{return new Intl.DisplayNames([S.lang],{type:"region"}).of(c)}catch(e){return c}};
+const fichaHTML=a=>{const i=a.info;if(!a.mbid)return "";if(!i)return a.tracksErr?"":`<section class="panel ficha"><h3>${esc(t("info"))}</h3><p class="sub">${esc(t("loadingInfo"))}</p></section>`;
+ const facts=[[t("released"),fmtDate(i.date||a.date||a.year)],[t("label"),(i.labels||[]).join(" / ")],[t("country"),cName(i.country)],[t("duration"),i.length?`${Math.round(i.length/60000)} min`:""],[t("genres"),(i.genres||[]).join(", ")]].filter(x=>x[1]);
+ const roles=Object.keys(i.credits||{}).sort((x,y)=>{const p=ROLE_ORDER.indexOf(x),q=ROLE_ORDER.indexOf(y);return(p<0?99:p)-(q<0?99:q)});
+ return `<section class="panel ficha"><h3>${esc(t("info"))}</h3>
+ ${i.wiki?`<p class="wiki">${esc(i.wiki.text)}</p><p class="small"><a href="${esc(i.wiki.url)}" target="_blank" rel="noopener">${esc(t("readWiki"))}</a></p>`:""}
+ <dl>${facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+ ${roles.length?`<h4>${esc(t("creditsH"))}</h4><dl>${roles.map(r=>`<dt>${esc(roleName(r))}</dt><dd>${esc(i.credits[r].slice(0,r=="instrument"||r=="vocal"?14:8).join(" · "))}</dd>`).join("")}</dl>`:`<p class="small">${esc(t("noCredits"))}</p>`}
+ ${i.samples?.length?`<h4>${esc(t("samplesH"))}</h4><ul>${i.samples.map(x=>`<li><b>${esc(x.track)}</b> ${esc(t("samplesV"))} <i>${esc(x.title)}</i> · ${esc(x.artist)}</li>`).join("")}</ul>`:""}
+ ${i.sampledBy?.length?`<h4>${esc(t("sampledByH"))}</h4><ul>${i.sampledBy.slice(0,15).map(x=>`<li><i>${esc(x.title)}</i> · ${esc(x.artist)} ← <b>${esc(x.track)}</b></li>`).join("")}</ul>`:""}
+ <p class="small">${esc(t("infoSrc"))} <a href="https://musicbrainz.org/release-group/${esc(a.mbid)}" target="_blank" rel="noopener">MusicBrainz</a>${i.wiki?" · Wikipedia":""}.</p></section>`};
+
 let checking=false;
 V.artistas=()=>{const ars=Object.values(S.artists).sort((a,b)=>a.name.localeCompare(b.name));const news=[...S.news].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
  setTimeout(()=>{if(S.news.some(n=>!n.seen)){S.news.forEach(n=>n.seen=1);persist()}},1500);
@@ -310,11 +359,11 @@ addEventListener("hashchange",()=>{lastView="";route()});
 
 // ---------- Acciones ----------
 const setRating=(a,v)=>{a.rating=a.rating==v?0:v;a.manual=a.rating?true:false;if(!a.manual)a.rating=trackAvg(a);if(a.rating&&!a.logged){a.logged=true;a.listened=a.listened||todayStr();a.backlog=false}commit(a)};
-const resolveReco=async a=>{if(a.mbid&&a.artistId)return;try{const rg=await findRG(a.title,a.artist);if(rg){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId;a.type=m.type||a.type;if(!a.tracks?.length){a.tracks=null;a.tracksErr=0}if(S.albums[a.id])persist();if(location.hash=="#disco-"+a.id)route()}}catch(e){}};
+const resolveReco=async a=>{if(a.mbid&&a.artistId)return;a.resolving=1;try{const rg=await findRG(a.title,a.artist);if(rg){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId;a.type=m.type||a.type;if(!a.tracks?.length){a.tracks=null;a.tracksErr=0}if(S.albums[a.id])persist()}}catch(e){}a.resolving=0;if(location.hash=="#disco-"+a.id)route()};
 const recoFind=id=>{const r=(window.AUDITA_RECOS||[]).find(r=>recoAlbum(r).id==id);return r?recoAlbum(r):null};
 const A={
  recoSave(k){const a=S.albums[k]||recoFind(k);a.backlog=!a.backlog;commit(a);if(a.backlog)toast(t("addedBacklog"));route();resolveReco(a)},
- recoOpen(k){const a=S.albums[k]||tmp[k]||recoFind(k);if(!S.albums[k])tmp[k]=a;location.hash="disco-"+k;resolveReco(a)},
+ recoOpen(k){const a=S.albums[k]||tmp[k]||recoFind(k);if(!S.albums[k])tmp[k]=a;if(!a.mbid||!a.artistId)a.resolving=1;location.hash="disco-"+k;resolveReco(a)},
  rate(k,v){setRating(getA(k),v);route()},
  trate(k,v){const [id,i]=k.split("|");const a=getA(id);const tr=a.tracks[+i];tr.r=tr.r==v?0:v;if(!a.manual)a.rating=trackAvg(a);if(a.rating&&!a.logged){a.logged=true;a.listened=todayStr();a.backlog=false}commit(a);route()},
  useAvg(k){const a=getA(k);a.manual=false;a.rating=trackAvg(a);commit(a);route()},
