@@ -206,6 +206,21 @@ details.more{margin-top:18px}details.more summary{font:italic 24px/1.2 var(--ser
 .tn textarea{min-height:64px;margin-top:4px;font-size:16px}
 @media (prefers-reduced-motion:reduce){.jc .stage,.jc .lid{transition:none!important}.jc .cd{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+input[type=email],input[type=password]{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);min-height:46px}
+.bklink{color:var(--soft);font-weight:600;text-decoration:none;display:inline-block;padding:8px 0}
+.av{width:40px;height:40px;border-radius:50%;overflow:hidden;display:inline-grid;place-items:center;background:var(--tom);color:#17161A;font:italic 22px/1 var(--serif);flex:none}
+.av.sm{width:28px;height:28px;font-size:16px}.av img{width:100%;height:100%;object-fit:cover}
+.rostars{color:var(--tomInk);letter-spacing:1px;font-size:15px}.fheart{color:var(--tomInk)}
+.feed{display:flex;flex-direction:column;gap:10px}
+.fcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-decoration:none;color:inherit}
+.fwho{display:flex;align-items:center;gap:8px;margin-bottom:10px;text-decoration:none;color:inherit;flex-wrap:wrap}
+.fbody{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px}.fbody .cover{font-size:10px}.fbody .t{font-weight:700;line-height:1.25}.fbody .a{color:var(--soft);font-size:14px}
+.fexc{margin:6px 0 4px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.rhead{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;margin:6px 0 12px}.rhead h1{font-size:28px;margin:6px 0 2px;line-height:1.05}.rhead .a{color:var(--soft)}
+.rtext{font-size:17px;line-height:1.55;margin:8px 0 14px;overflow-wrap:anywhere}
+.cmt{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start;overflow-wrap:anywhere}.cmt a{color:inherit;text-decoration:none}
+.shelf.wrap{grid-template-columns:repeat(4,minmax(0,1fr))}
+.daynav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:4px 0 10px;text-align:center}.daynav .btn{justify-content:center;padding:0;width:44px;font-size:20px}.daynav .btn:disabled{opacity:.3}.daynav b{font-size:15px}
 </style>
 </head>
 <body>
@@ -218,6 +233,7 @@ details.more{margin-top:18px}details.more summary{font:italic 24px/1.2 var(--ser
 <nav class="tabs" id="tabs"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog id="dlg"></dialog>
+<script src="vendor/supabase.js"></script>
 <script src="recos.js"></script>
 <script src="venues.js"></script>
 <script src="app.js"></script>
