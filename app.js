@@ -75,7 +75,12 @@ const blank=()=>({v:1,lang:(navigator.language||"es").startsWith("en")?"en":"es"
  albums:{},artists:{},news:[],shows:[],lastCheck:0});
 let S=blank();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let quotaWarned=false;
+// Si el almacenamiento se llena: borra lo que se puede volver a bajar (cachés, fichas) y reintenta; si igual falla, avisa.
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){
+ try{["audita.wdpicks2","audita.newrel","audita.top","audita.top.ar","audita.genres","audita.ac"].forEach(k=>localStorage.removeItem(k));
+  Object.values(S.albums).forEach(a=>{if(a.mbid){delete a.info;delete a.mbRel}});localStorage.setItem(KEY,JSON.stringify(S))}
+ catch(e2){if(!quotaWarned){quotaWarned=true;setTimeout(()=>toast(t("quotaErr")),0)}}}};
 const tmp={}; // discos vistos en búsquedas, sin guardar todavía
 const t=k=>(TX[S.lang]||TX.es)[k]??TX.es[k];
 const $=id=>document.getElementById(id);
@@ -140,7 +145,7 @@ const geniusURL=(artist,title)=>{const sl=gSlug(mainArtist(artist)+" "+cleanTitl
 const PAL=[["#FF4A1C","#17161A"],["#17161A","#F3ECDF"],["#CFD3DC","#17161A"],["#F3ECDF","#FF4A1C"],["#2E4BFF","#F3ECDF"],["#F2C14E","#17161A"],["#0F7B6C","#F3ECDF"],["#E8B4C8","#17161A"]];
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const cover=(a,sz=250)=>{const [bg,fg]=PAL[hash((a.title||"")+(a.artist||""))%PAL.length];const ini=(a.title||"?").replace(/^[^\p{L}\p{N}]+/u,"").charAt(0)||"?";
- const img=a.img?`<img alt="" loading="lazy" src="${esc(a.img)}" onerror="this.remove()">`:a.mbid?`<img alt="" loading="lazy" src="https://coverartarchive.org/release-group/${esc(a.mbid)}/front-${sz}" onerror="this.remove()">`:"";
+ const img=a.img?`<img alt="" loading="lazy" src="${esc(a.img)}" data-rm>`:a.mbid?`<img alt="" loading="lazy" src="https://coverartarchive.org/release-group/${esc(a.mbid)}/front-${sz}" data-rm>`:"";
  return `<div class="cover" style="background:${bg};color:${fg}"><div class="ph"><b>${esc(ini)}</b><span>${esc(a.artist)}</span></div>${img}</div>`};
 
 // ---------- Estrellas con medias ----------
@@ -255,15 +260,16 @@ const fillRecoCovers=async()=>{if(recoBusy)return;recoBusy=true;S.recoMB=S.recoM
 const ICONS={hoy:'<path d="M4 7h16M4 12h16M4 17h10"/>',buscar:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
  perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
  amigos:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5M15 15c2.8 0 5 1.6 6 4.5"/>',
- shows:'<path d="M4 7a2 2 0 0 0 0 4v6h16v-6a2 2 0 0 0 0-4V5H4z"/><path d="M14 5v12" stroke-dasharray="2 2"/>'};
+ shows:'<path d="M4 7a2 2 0 0 0 0 4v6h16v-6a2 2 0 0 0 0-4V5H4z"/><path d="M14 5v12" stroke-dasharray="2 2"/>',
+ nuevos:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.2a5.8 5.8 0 0 1 5.8 5.8"/>'};
 const renderTabs=cur=>{const unseen=S.news.filter(n=>!n.seen).length;
- $("tabs").innerHTML=["hoy","buscar","amigos","shows","perfil"].map(k=>{const lbl={hoy:t("today"),buscar:t("search"),perfil:t("profile"),amigos:t("friends"),artistas:t("artists"),shows:t("shows")}[k];
+ $("tabs").innerHTML=["hoy","buscar","nuevos","amigos","perfil"].map(k=>{const lbl={hoy:t("today"),buscar:t("search"),perfil:t("profile"),amigos:t("friends"),artistas:t("artists"),shows:t("shows"),nuevos:t("newTab")}[k];
  return `<a href="#${k}" ${cur==k?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${lbl}${k=="amigos"&&typeof unseenC=="function"&&unseenC()?`<span class="tbadge">${unseenC()}</span>`:""}${k=="perfil"&&unseen?`<span class="tbadge">${unseen}</span>`:""}</a>`}).join("")};
 
 const V={};
 V.hoy=()=>{wdToday();const p=picks();const verb={r:t("rel"),b:t("born"),d:t("died"),c:t("gig"),s:t("songDate")};
  const nn=S.news.filter(n=>!n.seen).length;
- return `${nn?`<a class="note" href="#artistas" style="display:block;text-decoration:none;color:inherit;margin-top:8px"><b>${esc(t("newsFound")(nn))}</b> ${esc(t("ofYourArtists"))} ›</a>`:""}<div class="hero"><h1>${esc(t(dayOff?"picksTitleDay":"picksTitle"))}</h1><p>${esc(t(dayOff?"picksSubDay":"picksSub"))}</p></div>
+ return `${!ME&&authReady&&!authHash&&!standalone()&&Object.keys(S.albums).length&&!(S.keepHide>Date.now())?keepHTML(true):""}${nn?`<a class="note" href="#artistas" style="display:block;text-decoration:none;color:inherit;margin-top:8px"><b>${esc(t("newsFound")(nn))}</b> ${esc(t("ofYourArtists"))} ›</a>`:""}<div class="hero"><h1>${esc(t(dayOff?"picksTitleDay":"picksTitle"))}</h1><p>${esc(t(dayOff?"picksSubDay":"picksSub"))}</p></div>
  <div class="daynav"><button class="btn sm" data-act="dayNav" data-v="-1" aria-label="${esc(t("prevDay"))}">‹</button><b>${esc(dayOff==-1?t("yesterday")+", ":"")}${esc(fmtDate(dstr(viewDate()),{weekday:dayOff<-1?"long":undefined,day:"numeric",month:"long",year:"numeric"}))}</b><button class="btn sm" data-act="dayNav" data-v="1" aria-label="${esc(t("nextDay"))}" ${dayOff?"":"disabled"}>›</button></div>
  ${dayOff?`<p style="text-align:center;margin:0 0 6px"><button class="linkbtn" data-act="dayNav" data-v="0">${esc(t("backToday"))}</button></p>`:""}
  ${p.map(({r,diff,y})=>{const a=recoAlbum(r);const yrs=viewDate().getFullYear()-y;const inBack=S.albums[a.id]?.backlog;
@@ -306,7 +312,7 @@ const doSearch=async()=>{searchErr=false;if(searchMode=="ge"){try{await loadGenr
 let towerMode="backlog";
 let starF=null;
 const profTabs=["backlog","listened","favs","followed"];
-V.perfil=()=>{const P=S.profile||{};const banner=!ME&&authReady&&!authHash?`<a class="note lbanner" href="#amigos"><span><b>${esc(t("localOnly"))}</b> ${esc(t("localCta"))}</span><span class="chev">›</span></a>`:"";const all=Object.values(S.albums);const y=String(new Date().getFullYear());
+V.perfil=()=>{const P=S.profile||{};const banner=!ME&&authReady&&!authHash?keepHTML():"";const all=Object.values(S.albums);const y=String(new Date().getFullYear());
  const logged=all.filter(a=>a.logged||a.rating).sort((a,b)=>(b.listened||"").localeCompare(a.listened||"")||(b.updated||0)-(a.updated||0));
  const rated=logged.filter(a=>a.rating);const avg=rated.length?rated.reduce((s,a)=>s+a.rating,0)/rated.length:0;
  const favs=all.filter(a=>a.fav).sort((a,b)=>(b.rating||0)-(a.rating||0));
@@ -335,6 +341,7 @@ V.perfil=()=>{const P=S.profile||{};const banner=!ME&&authReady&&!authHash?`<a c
  <div class="hist" role="group" aria-label="${esc(t("filterStars"))}">${steps.map((v,i)=>`<button data-act="starF" data-v="${v}" aria-pressed="${starF===v}" aria-label="${fmtNum(v)} ★: ${cnt[i]}"><i style="height:${Math.max(4,cnt[i]/mx*100)}%"></i><span>${Number.isInteger(v)?v:fmtNum(v)}</span></button>`).join("")}</div>
  ${dnaHTML(logged)}
  <a class="ycard" href="#anio"><span>✦</span><b>${esc(t("yearOpen")(y))}</b></a>
+ <a class="ycard" href="#shows"><span>◎</span><b>${esc(t("myShows"))}${S.shows.length?` · ${S.shows.length}`:""}</b></a>
  <div class="seg ptabs" id="ptabs">${profTabs.map(k=>`<button data-act="tmode" data-k="${k}" aria-pressed="${towerMode==k}">${esc(t(k=="backlog"?"toListen":k))}<b>${lists[k].length}</b></button>`).join("")}</div>
  ${body}`};
 const dnaHTML=logged=>{if(logged.length<2)return "";
@@ -371,7 +378,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  const ratedN=(tr||[]).filter(x=>x.r).length;const wasOpen=openedId==a.id;openedId=a.id;
  const jc=`<div class="jc ${wasOpen&&jcClosed!=a.id?"open still":""}" id="jc" data-id="${esc(a.id)}"><div class="stage">
   <div class="base" data-act="jcToggle" role="button" tabindex="0" aria-label="${esc(t("jcClose"))}"><div class="tray"><div class="cd">${(()=>{const src=a.img||(a.mbid?`https://coverartarchive.org/release-group/${a.mbid}/front-500`:"");const [bg,fg]=PAL[hash((a.title||"")+(a.artist||""))%PAL.length];
-   return `<div class="cdface" style="background:${bg};color:${fg}"><b>${esc((a.title||"?").charAt(0))}</b>${src?`<img alt="" src="${esc(src)}" onerror="this.remove()">`:""}</div><i class="cdshine"></i><i class="cdhub"></i>`})()}</div></div></div>
+   return `<div class="cdface" style="background:${bg};color:${fg}"><b>${esc((a.title||"?").charAt(0))}</b>${src?`<img alt="" src="${esc(src)}" data-rm>`:""}</div><i class="cdshine"></i><i class="cdhub"></i>`})()}</div></div></div>
   <div class="lid"><div class="face front" data-act="jcToggle" role="button" tabindex="0" aria-label="${esc(t("jcOpen"))}">${cover(a,500)}<i class="sheen"></i></div>
   <a class="face back" href="#librito" data-act="toBooklet"><div class="bk-t">${esc(t("booklet"))}</div><div class="bk-s">${esc(a.title)}</div>
    <ol>${(tr||[]).slice(0,8).map(x=>`<li><span>${esc(x.title)}</span>${x.r?`<b>★${fmtNum(x.r)}</b>`:""}</li>`).join("")}</ol>
@@ -470,7 +477,7 @@ const loadArtist=async(id,full)=>{const c=AC[id];if(c&&Date.now()-c.at<7*864e5&&
    o.full=1}
   o.at=Date.now();AC[id]=o;acSave()}catch(e){if(!o.name)o.err=1}delete artistBusy[id];return o})()};
 const artPhoto=(o,cls)=>{const src=o.spImg||o.img;const ini=(o.name||"?").charAt(0);const [bg,fg]=PAL[hash(o.name||"")%PAL.length];
- return `<div class="aph ${cls||""}" style="background:${bg};color:${fg}"><span>${esc(ini)}</span>${src?`<img alt="" src="${esc(src)}" onerror="this.remove()">`:""}</div>`};
+ return `<div class="aph ${cls||""}" style="background:${bg};color:${fg}"><span>${esc(ini)}</span>${src?`<img alt="" src="${esc(src)}" data-rm>`:""}</div>`};
 const yearsActive=o=>{const b=parseInt(o.begin);if(!b)return "";const e=parseInt(o.end)||new Date().getFullYear();return e-b};
 const myStats=o=>{const mine=Object.values(S.albums).filter(a=>a.artistId==o.id||(o.name&&norm(a.artist)==norm(o.name)));const rated=mine.filter(a=>a.rating);
  return{n:mine.filter(a=>a.logged||a.rating).length,avg:rated.length?Math.round(rated.reduce((s,a)=>s+a.rating,0)/rated.length*10)/10:0}};
@@ -618,7 +625,7 @@ const checkNews=async(silent)=>{const ars=Object.values(S.artists).filter(a=>a.m
 let showMode="went",editShow=null;
 V.shows=()=>{const td=todayStr();const went=S.shows.filter(s=>s.date<=td).sort((a,b)=>b.date.localeCompare(a.date));const going=S.shows.filter(s=>s.date>td).sort((a,b)=>a.date.localeCompare(b.date));
  const L=showMode=="went"?went:going;
- return `<h1>${esc(t("showsTitle"))}</h1><p class="sub">${esc(t("showsSub"))}</p>
+ return `<p><a class="bklink" href="#perfil">‹ ${esc(t("profile"))}</a></p><h1>${esc(t("showsTitle"))}</h1><p class="sub">${esc(t("showsSub"))}</p>
  <div class="seg"><button data-act="shmode" data-k="went" aria-pressed="${showMode=="went"}">${esc(t("went"))} · ${went.length}</button><button data-act="shmode" data-k="going" aria-pressed="${showMode=="going"}">${esc(t("going"))} · ${going.length}</button></div>
  <p><button class="btn solid" data-act="addShow">${esc(t("addShow"))}</button></p>
  ${L.length?L.map(s=>{const d=parseD(s.date);const mon=new Intl.DateTimeFormat(S.lang=="en"?"en-US":"es-AR",{month:"short"}).format(d);
@@ -803,7 +810,7 @@ const ago=iso=>{const d=(Date.now()-new Date(iso))/1000;const rtf=new Intl.Relat
 const errMsg=e=>{const m=(e?.message||"")+(e?.code||"");return /invalid login/i.test(m)?t("badLogin"):/not confirmed/i.test(m)?t("notConfirmed"):/duplicate|23505|already/i.test(m)?t("userTaken"):/fetch|network/i.test(m)?t("netErr"):(e?.message||t("netErr"))};
 
 // Diario ↔ nube
-const SKIP=["info","mbRel","resolving","loading","spBusy","spDone","tracksErr","synced"];
+const SKIP=["info","mbRel","resolving","loading","spBusy","spDone","tracksErr","synced","srv"];
 const toRow=a=>{const data={};for(const k in a)if(!SKIP.includes(k))data[k]=a[k];if(a.info?.genres)data.genres=a.info.genres.slice(0,6);
  return {user_id:ME.id,album_id:a.id,tkey:tkeyOf(a),title:a.title||"",artist:a.artist||"",artist_id:a.artistId||"",mbid:a.mbid||"",img:a.img||"",year:String(a.year||""),
   rating:a.rating||0,review:a.review||"",listened:a.listened||null,logged:!!a.logged,fav:!!a.fav,backlog:!!a.backlog,data,updated_at:new Date(a.updated||Date.now()).toISOString()}};
@@ -811,16 +818,21 @@ const fromRow=r=>{const d=r.data||{};const a={...d,id:r.album_id,title:r.title,a
  listened:r.listened||"",logged:r.logged,fav:r.fav,backlog:r.backlog,updated:+new Date(r.updated_at)};delete a.genres;return a};
 let syncT;
 const markDirty=id=>{if(!ME)return;const al=S.albums[id];if(al&&typeof STATS!="undefined")delete STATS[skey(al)];if(!SY().dirty.includes(id))SY().dirty.push(id);clearTimeout(syncT);syncT=setTimeout(flush,1500)};
-const flush=async()=>{if(!SB||!ME)return;const ids=[...SY().dirty];const rows=ids.map(id=>S.albums[id]).filter(Boolean).map(toRow);
- try{if(rows.length){const {error}=await SB.from("logs").upsert(rows,{onConflict:"user_id,album_id"});if(error)throw error;rows.forEach(r=>{const a=S.albums[r.album_id];if(a)a.synced=true})}
-  SY().dirty=SY().dirty.filter(id=>!ids.includes(id));
+const flush=async()=>{if(!SB||!ME)return;const ids=[...SY().dirty];const snap={};ids.forEach(id=>snap[id]=S.albums[id]?.updated);const rows=ids.map(id=>S.albums[id]).filter(Boolean).map(toRow);
+ try{if(rows.length){const {data,error}=await SB.from("logs").upsert(rows,{onConflict:"user_id,album_id"}).select("album_id,updated_at");if(error)throw error;
+   (data||[]).forEach(r=>{const a=S.albums[r.album_id];if(a){a.synced=true;a.srv=+new Date(r.updated_at)}})}
+  // solo se da por subido lo que no cambió mientras se subía
+  SY().dirty=SY().dirty.filter(id=>!ids.includes(id)||(S.albums[id]&&S.albums[id].updated!==snap[id]));
   const dels=[...SY().dels];if(dels.length){const {error}=await SB.from("logs").delete().eq("user_id",ME.id).in("album_id",dels);if(error)throw error;SY().dels=SY().dels.filter(id=>!dels.includes(id))}
   persist()}catch(e){console.warn("sync",e)}};
 const pull=async()=>{if(!SB||!ME)return;try{let all=[],from=0;for(;;){const {data,error}=await SB.from("logs").select("*").eq("user_id",ME.id).range(from,from+499);if(error)throw error;all=all.concat(data);if(data.length<500)break;from+=500}
  const remote=new Set(all.map(r=>r.album_id));let ch=0;
  for(const r of all){if(SY().dels.includes(r.album_id))continue;const l=S.albums[r.album_id];const ru=+new Date(r.updated_at);
-  if(!l||ru>(l.updated||0)+1000){const a=fromRow(r);S.albums[r.album_id]=l?{...l,...a,info:l.info,mbRel:l.mbRel}:a;S.albums[r.album_id].synced=true;ch=1}
-  else{l.synced=true;if((l.updated||0)>ru+1000&&!SY().dirty.includes(l.id))SY().dirty.push(l.id)}}
+  const take=()=>{const a=fromRow(r);S.albums[r.album_id]=l?{...l,...a,info:l.info,mbRel:l.mbRel}:a;S.albums[r.album_id].synced=true;S.albums[r.album_id].srv=ru;ch=1};
+  if(!l)take();
+  else if(SY().dirty.includes(l.id))l.synced=true; // cambio local pendiente: gana el local
+  else if(l.synced||l.srv){if(ru!==l.srv)take()} // la nube es la verdad (la hora la pone el servidor)
+  else{if(ru>(l.updated||0))take();else{l.synced=true;SY().dirty.push(l.id)}}} // primera vez que se junta un diario local con la cuenta
  for(const id in S.albums){const a=S.albums[id];if(!remote.has(id)){if(a.synced){delete S.albums[id];ch=1}else if(!SY().dirty.includes(id))SY().dirty.push(id)}}
  persist();if(ch&&["perfil","hoy"].includes(cur()))route();flush()}catch(e){console.warn("pull",e)}};
 const pushProfile=async()=>{if(!SB||!ME)return;const P=S.profile||{};const row={id:ME.id,name:P.name||"",bio:P.bio||"",photo:P.photo||"",top5:P.top5||[],updated_at:new Date(P.updated||Date.now()).toISOString()};
@@ -830,7 +842,10 @@ const pushProfile=async()=>{if(!SB||!ME)return;const P=S.profile||{};const row={
 const syncProfile=async()=>{const {data}=await SB.from("profiles").select("*").eq("id",ME.id).maybeSingle();if(!data)return;MYP=data;const P=S.profile||{};
  if(!P.updated||+new Date(data.updated_at)>P.updated){S.profile={...P,name:data.name||P.name||"",user:data.username,bio:data.bio||P.bio||"",photo:data.photo||P.photo||"",top5:(data.top5||[]).length?data.top5:(P.top5||[]),updated:+new Date(data.updated_at)};persist();
   if(!data.name&&P.name||!data.photo&&P.photo||!data.bio&&P.bio)pushProfile()}else if(P.updated>+new Date(data.updated_at)+1000)pushProfile()};
-const onLogin=async session=>{const was=ME?.id;ME=session?.user||null;if(!ME){MYP=null;return}if(was==ME.id)return;if(cur()=="perfil")route();
+const onLogin=async session=>{const was=ME?.id;ME=session?.user||null;if(!ME){MYP=null;return}if(was==ME.id)return;
+ // si los datos de este teléfono son de otra cuenta, no se suben a esta
+ if(S.owner&&S.owner!==ME.id){S.albums={};S.profile=undefined;S.sync={dirty:[],dels:[],seenC:""}}S.owner=ME.id;persist();
+ if(cur()=="perfil")route();loadBlocks();
  await syncProfile();await pull();loadFollows();loadInbox();if(["amigos","perfil","ajustes"].includes(cur())||cur()=="resena")route()};
 
 // Amigos: datos
@@ -842,15 +857,15 @@ const loadFeed=async()=>{if(!ME||!FOL||feedBusy)return;feedBusy=true;try{const i
  const {data,error}=await SB.from("logs").select("user_id,album_id,title,artist,mbid,img,rating,review,listened,fav,logged,updated_at").in("user_id",ids).or("logged.eq.true,rating.gt.0").order("updated_at",{ascending:false}).limit(60);
  if(error)throw error;await getProfiles(data.map(r=>r.user_id));
  const cc={};if(data.length){const {data:cs}=await SB.from("comments").select("owner,album_id").in("owner",[...new Set(data.map(r=>r.user_id))]).limit(2000);(cs||[]).forEach(c=>{const k=c.owner+c.album_id;cc[k]=(cc[k]||0)+1})}
- await loadLikes(data);FEED=data.map(r=>({...r,nc:cc[r.user_id+r.album_id]||0}))}catch(e){FEED=FEED||"err"}finally{feedBusy=false;if(cur()=="amigos")route()}};
+ await loadLikes(data);FEED=data.filter(r=>okU(r.user_id)).map(r=>({...r,nc:cc[r.user_id+r.album_id]||0}))}catch(e){FEED=FEED||"err"}finally{feedBusy=false;if(cur()=="amigos")softRoute()}};
 const loadInbox=async()=>{if(!ME)return;const [{data:cm},{data:lk}]=await Promise.all([SB.from("comments").select("id,user_id,owner,album_id,body,created_at").eq("owner",ME.id).neq("user_id",ME.id).order("created_at",{ascending:false}).limit(8),
   SB.from("likes").select("user_id,owner,album_id,created_at").eq("owner",ME.id).neq("user_id",ME.id).order("created_at",{ascending:false}).limit(8)]);
- if(!cm&&!lk)return;const data=[...(cm||[]),...(lk||[]).map(l=>({...l,like:1,body:""}))].sort((x,y)=>y.created_at.localeCompare(x.created_at)).slice(0,10);await getProfiles(data.map(c=>c.user_id));INBOX=data;const titles=await SB.from("logs").select("album_id,title").eq("user_id",ME.id).in("album_id",[...new Set(data.map(c=>c.album_id))]);
+ if(!cm&&!lk)return;const data=[...(cm||[]),...(lk||[]).map(l=>({...l,like:1,body:""}))].filter(c=>okU(c.user_id)).sort((x,y)=>y.created_at.localeCompare(x.created_at)).slice(0,10);await getProfiles(data.map(c=>c.user_id));INBOX=data;const titles=await SB.from("logs").select("album_id,title").eq("user_id",ME.id).in("album_id",[...new Set(data.map(c=>c.album_id))]);
  const tt={};(titles.data||[]).forEach(r=>tt[r.album_id]=r.title);INBOX.forEach(c=>c.title=tt[c.album_id]||"");renderTabs(TABOF(cur()))};
 const unseenC=()=>INBOX?INBOX.filter(c=>c.created_at>(SY().seenC||"")).length:0;
 let userT;const findUsers=q=>{UQ=q;clearTimeout(userT);if(!q.trim()){URES=null;$("ures")&&($("ures").innerHTML="");return}
  userT=setTimeout(async()=>{const s=q.trim().replace(/^@/,"").replace(/[%,()]/g,"");const {data}=await SB.from("profiles").select("id,username,name,photo").or(`username.ilike.%${s}%,name.ilike.%${s}%`).neq("id",ME.id).limit(12);
-  URES=data||[];(data||[]).forEach(p=>PC[p.id]={...PC[p.id],...p});if($("ures"))$("ures").innerHTML=usersHTML()},300)};
+  URES=(data||[]).filter(p=>okU(p.id));(data||[]).forEach(p=>PC[p.id]={...PC[p.id],...p});if($("ures"))$("ures").innerHTML=usersHTML()},300)};
 const folBtn=id=>`<button class="btn sm ${FOL?.has(id)?"":"dark"}" data-act="ufollow" data-k="${esc(id)}">${esc(FOL?.has(id)?t("following"):t("follow"))}</button>`;
 const usersHTML=()=>URES==null?"":URES.length?`<div class="list">${URES.map(p=>`<div class="item" style="grid-template-columns:44px minmax(0,1fr) auto"><a href="#usuario-${esc(p.username)}">${av(p)}</a><a href="#usuario-${esc(p.username)}" style="color:inherit;text-decoration:none"><div class="t">${esc(p.name||p.username)}</div><div class="a">@${esc(p.username)}</div></a>${folBtn(p.id)}</div>`).join("")}</div>`:`<p class="small">${esc(t("noUsers"))}</p>`;
 const feedCard=r=>{const p=PC[r.user_id]||{};const a={title:r.title,artist:r.artist,img:r.img,mbid:r.mbid};const href=`#resena-${r.user_id}-${encodeURIComponent(r.album_id)}`;
@@ -860,7 +875,7 @@ const feedCard=r=>{const p=PC[r.user_id]||{};const a={title:r.title,artist:r.art
 
 // Vistas
 const authHTML=()=>`<section class="panel"><div class="seg" style="margin-top:0">${["signup","login"].map(k=>`<button data-act="amode" data-k="${k}" aria-pressed="${authMode==k}">${esc(t(k))}</button>`).join("")}</div>
- <p class="small">${esc(t("authSub"))}</p>${authMsg?`<div class="note">${esc(authMsg)}</div>`:""}
+ <p class="small">${esc(t("authSub"))}</p><p class="small">${esc(t("legalPre"))} <a href="#terminos">${esc(t("terms"))}</a> · <a href="#privacidad">${esc(t("privacy"))}</a></p>${authMsg?`<div class="note">${esc(authMsg)}</div>`:""}
  <form id="aform">${authMode=="signup"?`<label class="f" for="au">${esc(t("username"))}</label><input id="au" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(S.profile?.user||"")}" placeholder="manu">`:""}
  <label class="f" for="ae">${esc(t("email"))}</label><input id="ae" type="email" autocomplete="email" required>
  <label class="f" for="ap">${esc(t("password"))}</label><input id="ap" type="password" autocomplete="${authMode=="signup"?"new-password":"current-password"}" minlength="8" required>
@@ -894,7 +909,8 @@ V.usuario=u=>{u=decodeURIComponent(u);if(!SB||!ME)return `<p><a class="bklink" h
  <div class="stats four"><div><b>${L.length}</b><span>${esc(t("listened").toLowerCase())}</span></div><div><b>${avg?fmtNum(Math.round(avg*10)/10):"–"}</b><span>${esc(t("avgLbl"))}</span></div>
  <div><b>${d.fr}</b><span>${esc(t("followers"))}</span></div><div><b>${d.fg}</b><span>${esc(t("followingN"))}</span></div></div>
  ${top.length?`<h2>${esc(t(me?"top5":"top5o"))}</h2><div class="shelf">${top.map(cell).join("")}</div>`:""}
- <h2>${esc(t("recent"))}</h2>${L.length?`<div class="shelf wrap">${L.slice(0,40).map(cell).join("")}</div>`:`<div class="empty">${esc(t("noActivity"))}</div>`}`};
+ <h2>${esc(t("recent"))}</h2>${L.length?`<div class="shelf wrap">${L.slice(0,40).map(cell).join("")}</div>`:`<div class="empty">${esc(t("noActivity"))}</div>`}
+ ${me?"":`<p class="row small modrow"><button class="linkbtn small" data-act="report" data-k="${esc(p.id+"||")}">${esc(t("reportUser"))}</button><button class="linkbtn small" data-act="block" data-k="${esc(p.id)}">${esc(t(BLK?.has(p.id)?"unblock":"block"))}</button></p>`}`};
 
 const RV={};
 V.resena=k=>{const uidR=k.slice(0,36),alb=decodeURIComponent(k.slice(37));const key=uidR+"|"+alb;
@@ -912,21 +928,25 @@ V.resena=k=>{const uidR=k.slice(0,36),alb=decodeURIComponent(k.slice(37));const 
  <p class="row">${mine?"":`<button class="btn sm" data-act="rsave" data-k="${esc(key)}">${S.albums[alb]?.backlog?esc(t("saved")):esc(t("saveToo"))}</button>`}${r.mbid||r.data?.spid?`<a class="btn sm" href="${esc(listenURL(r.artist,r.title,r.data?.spid))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a>`:""}</p>
  <div class="row" style="justify-content:space-between;align-items:baseline"><h2>${esc(t("comments"))} · ${cs.length}</h2>${likeBtn(r.user_id,r.album_id)}</div>
  ${cs.length?`<div class="list">${cs.map(c=>{const q=PC[c.user_id]||{};return `<div class="cmt">${av(q,"sm")}<div><div class="small"><a href="#usuario-${esc(q.username||"")}"><b>@${esc(q.username||"")}</b></a> · ${esc(ago(c.created_at))}</div><div>${esc(c.body).replace(/\n/g,"<br>")}</div></div>
-  ${c.user_id==ME.id||mine?`<button class="linkbtn small" data-act="delC" data-k="${esc(key+"|"+c.id)}">${esc(t("delComment"))}</button>`:""}</div>`}).join("")}</div>`:`<p class="small">${esc(t("noComments"))}</p>`}
+  ${c.user_id==ME.id||mine?`<button class="linkbtn small" data-act="delC" data-k="${esc(key+"|"+c.id)}">${esc(t("delComment"))}</button>`:""}${c.user_id!=ME.id?`<button class="linkbtn small" data-act="report" data-k="${esc(c.user_id+"|"+alb+"|"+c.id)}">${esc(t("report"))}</button>`:""}</div>`}).join("")}</div>`:`<p class="small">${esc(t("noComments"))}</p>`}
+ ${mine?"":`<p class="small modrow"><button class="linkbtn small" data-act="report" data-k="${esc(uidR+"|"+alb+"|")}">${esc(t("reportReview"))}</button></p>`}
  <form id="cform" data-k="${esc(key)}"><textarea id="cbody" maxlength="2000" required placeholder="${esc(t("commentPh"))}" style="min-height:70px"></textarea><p><button class="btn solid sm">${esc(t("send"))}</button></p></form>`};
 const loadReview=async(u,alb,key)=>{try{const [{data:r},{data:cs}]=await Promise.all([SB.from("logs").select("*").eq("user_id",u).eq("album_id",alb).maybeSingle(),
  SB.from("comments").select("*").eq("owner",u).eq("album_id",alb).order("created_at")]);
- if(!r){RV[key]={none:1}}else{await getProfiles([u,...(cs||[]).map(c=>c.user_id)]);await loadLikes([r]);RV[key]={r,cs:cs||[]}}}catch(e){RV[key]={none:1}}if(cur()=="resena")route()};
-const TABOF=c=>c=="disco"||c=="artista"||c=="top"||c=="artistas"||c=="anio"?"perfil":c=="genero"?"buscar":c=="usuario"||c=="resena"?"amigos":c;
+ if(!r){RV[key]={none:1}}else{const cc=(cs||[]).filter(c=>okU(c.user_id));await getProfiles([u,...cc.map(c=>c.user_id)]);await loadLikes([r]);RV[key]={r,cs:cc}}}catch(e){RV[key]={none:1}}if(cur()=="resena")route()};
+const TABOF=c=>c=="disco"||c=="artista"||c=="top"||c=="artistas"||c=="anio"||c=="shows"||c=="terminos"||c=="privacidad"?"perfil":c=="genero"?"buscar":c=="usuario"||c=="resena"?"amigos":c;
 
 const accountHTML=()=>!SB?"":ME?`<section class="panel"><h3>${esc(t("account"))}</h3><p class="small">${esc(t("accountOn"))}</p><p><b>@${esc(MYP?.username||S.profile?.user||"")}</b> · ${esc(ME.email||"")}</p>
- <p class="row"><a class="btn sm" href="#usuario-${esc(MYP?.username||"")}">${esc(t("profile"))} ›</a><button class="btn sm" data-act="logout">${esc(t("logout"))}</button></p></section>`
+ <p class="row"><a class="btn sm" href="#usuario-${esc(MYP?.username||"")}">${esc(t("profile"))} ›</a><button class="btn sm" data-act="logout">${esc(t("logout"))}</button></p><p class="row" style="gap:14px"><button class="linkbtn small" data-act="delAcc">${esc(t("delAcc"))}</button><a class="small" href="#terminos">${esc(t("terms"))}</a><a class="small" href="#privacidad">${esc(t("privacy"))}</a></p></section>`
  :`<section class="panel"><h3>${esc(t("account"))}</h3><p class="small">${esc(t("authSub"))}</p><p><a class="btn sm dark" href="#amigos">${esc(t("signup"))} ›</a></p></section>`;
 
 Object.assign(A,{
  amode(k){authMode=k;authMsg="";route()},
  async forgot(){const e=$("ae")?.value.trim();if(!e){$("ae")?.focus();return}const {error}=await SB.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});authMsg=error?errMsg(error):t("resetSent");route()},
- async logout(){await flush();await SB.auth.signOut();ME=null;MYP=null;FOL=null;FEED=null;INBOX=null;S.sync={dirty:[],dels:[],seenC:""};Object.values(S.albums).forEach(a=>delete a.synced);persist();route()},
+ async logout(){await flush();if(SY().dirty.length||SY().dels.length){confirmDlg(t("unsyncedQ"),"logoutYes","");return}A.logoutYes()},
+ async logoutYes(){closeDlg();try{await SB.auth.signOut()}catch(e){}wipeLocal()},
+ delAcc(){confirmDlg(t("delAccQ"),"delAccYes","")},
+ async delAccYes(){closeDlg();const {error}=await SB.rpc("delete_my_account");if(error){toast(errMsg(error));return}try{await SB.auth.signOut({scope:"local"})}catch(e){}wipeLocal(t("accDeleted"))},
  async ufollow(k){if(!ME)return;const on=FOL?.has(k);if(on){FOL.delete(k);await SB.from("follows").delete().eq("follower",ME.id).eq("followee",k)}else{FOL.add(k);await SB.from("follows").insert({follower:ME.id,followee:k});const p=PC[k];if(p)toast(`${t("followedT")} @${p.username}`)}
   Object.keys(UV).forEach(u=>{if(UV[u]?.p?.id==k)UV[u].fr+=on?-1:1});if($("ures"))$("ures").innerHTML=usersHTML();FEED=null;loadFeed();route()},
  rsave(k){const x=RV[k];if(!x?.r)return;const r=x.r;const id=r.album_id;const a=S.albums[id]||{id,title:r.title,artist:r.artist,artistId:r.artist_id,mbid:r.mbid,img:r.img,year:r.year,type:r.data?.type,spid:r.data?.spid};
@@ -972,7 +992,7 @@ const loadStats=async a=>{const k=skey(a);if(STATS[k])return;STATS[k]="busy";
  if(ME&&!CREV[k])await loadCRev(a);paintPub(a)};
 const loadCRev=async a=>{const k=skey(a);CREV[k]="busy";try{const tk=tkeyOf(a);const ors=[a.mbid?`mbid.eq.${a.mbid}`:"",tk?`tkey.eq."${tk}"`:""].filter(Boolean).join(",");
  const {data,error}=await SB.from("logs").select("user_id,album_id,rating,review,updated_at,fav").or(ors).neq("review","").neq("user_id",ME.id).order("updated_at",{ascending:false}).limit(30);if(error)throw error;
- await getProfiles(data.map(r=>r.user_id));await loadLikes(data);CREV[k]=data}catch(e){CREV[k]=[]}};
+ const ok=data.filter(r=>okU(r.user_id));await getProfiles(ok.map(r=>r.user_id));await loadLikes(ok);CREV[k]=ok}catch(e){CREV[k]=[]}};
 const loadLikes=async rows=>{if(!rows.length||!ME)return;const owners=[...new Set(rows.map(r=>r.user_id))],ids=[...new Set(rows.map(r=>r.album_id))];
  const {data}=await SB.from("likes").select("user_id,owner,album_id").in("owner",owners).in("album_id",ids).limit(5000);
  rows.forEach(r=>LIKES[r.user_id+"|"+r.album_id]={n:0,mine:false});(data||[]).forEach(l=>{const x=LIKES[l.owner+"|"+l.album_id];if(x){x.n++;if(l.user_id==ME.id)x.mine=true}})};
@@ -1006,7 +1026,7 @@ const loadComm=async()=>{if(commBusy)return;commBusy=true;try{let {data:tr}=awai
   if(!tr||tr.length<4){const r2=await SB.rpc("trending",{days:30,lim:20});tr=r2.data||tr||[];month=true}
   const {data:pr}=await SB.rpc("popular_reviews",{days:30,lim:20});await getProfiles((pr||[]).map(r=>r.user_id));
   (pr||[]).forEach(r=>{LIKES[r.user_id+"|"+r.album_id]=LIKES[r.user_id+"|"+r.album_id]||{n:+r.likes,mine:false}});await loadLikes(pr||[]);
-  COMM={tr:tr||[],pr:pr||[],month}}catch(e){COMM={err:1}}commBusy=false;if(cur()=="amigos")route()};
+  COMM={tr:tr||[],pr:(pr||[]).filter(r=>okU(r.user_id)),month}}catch(e){COMM={err:1}}commBusy=false;if(cur()=="amigos")softRoute()};
 const trAlbum=x=>{const id=x.mbid||("c"+hash(x.tkey).toString(36));if(!S.albums[id]&&!tmp[id])tmp[id]={id,mbid:x.mbid||"",title:x.title,artist:x.artist,img:x.img||"",year:x.year||"",type:"Album",tracks:null};return S.albums[id]||tmp[id]};
 const commHTML=()=>{if(!COMM){loadComm();return `<p class="sub">${esc(t("loading"))}</p>`}if(COMM.err)return `<div class="empty">${esc(t("netErr"))}</div>`;
  const tr=COMM.tr.map(trAlbum);
@@ -1033,30 +1053,30 @@ const loadNR=async()=>{if(nrBusy||(NR&&Date.now()-NR.t<12*36e5&&(NR.items.length
   const j=await r.json();const seen=new Set(),items=[];
   for(const b of j.results?.bindings||[]){const title=b.albumLabel?.value,artist=b.artistLabel?.value,date=(b.date?.value||"").slice(0,10);
    if(!title||!artist||/^Q\d+$/.test(title)||seen.has(norm(artist+title)))continue;seen.add(norm(artist+title));items.push({title,artist,date,sl:+b.sl?.value||0})}
-  items.sort((a,b)=>b.date.localeCompare(a.date));NR={t:Date.now(),items:items.slice(0,24),fails:0}}
+  items.sort((a,b)=>b.date.localeCompare(a.date));NR={t:Date.now(),items:items.slice(0,40),fails:0}}
  catch(e){NR={t:Date.now(),items:NR?.items||[],fails:(NR?.fails||0)+1}}
  try{localStorage.setItem("audita.newrel",JSON.stringify(NR))}catch(e){}nrBusy=false;
- if(onHoy()||cur()=="amigos"||(cur()=="buscar"&&document.activeElement?.id!="q"))route()};
+ if(onHoy()||cur()=="amigos"||cur()=="nuevos"||(cur()=="buscar"&&document.activeElement?.id!="q"))softRoute()};
 const nrAlbum=x=>{const id="w"+hash(x.artist+"|"+x.title).toString(36);if(S.albums[id])return S.albums[id];
  const rmb=(S.recoMB||{})[id];return tmp[id]=tmp[id]||{id,title:x.title,artist:x.artist,year:x.date.slice(0,4),date:x.date,type:"Album",tracks:null,mbid:rmb||""}};
 const nrHTML=()=>{loadNR();if(!NR?.items?.length)return "";
- return `<h2>${esc(t("newRel"))}</h2><p class="small" style="margin-top:-6px">${esc(t("newRelSub"))}</p><div class="hscroll">${NR.items.map(x=>{const a=nrAlbum(x);
+ return `<div class="row" style="justify-content:space-between;align-items:baseline"><h2>${esc(t("newRel"))}</h2>${cur()=="nuevos"?"":`<a class="linkbtn small" href="#nuevos">${esc(t("seeAll"))} ›</a>`}</div><p class="small" style="margin-top:-6px">${esc(t("newRelSub"))}</p><div class="hscroll">${NR.items.slice(0,16).map(x=>{const a=nrAlbum(x);
   return `<a class="dcell" href="#disco-${esc(a.id)}" data-act="nrOpen" data-k="${esc(a.id)}" data-nr="1">${cover(a)}<div class="dt">${esc(x.title)}</div><div class="small">${esc(x.artist)}</div><div class="small">${esc(fmtDate(x.date,{day:"numeric",month:"short"}))}</div></a>`}).join("")}</div>`};
 Object.assign(A,{nrOpen(k){const a=getA(k);if(!a)return;if(!S.albums[k])tmp[k]=a;if(!a.mbid||!a.artistId)a.resolving=1;location.hash="disco-"+k;
  resolveReco(a).then(()=>{if(a.mbid){S.recoMB=S.recoMB||{};S.recoMB[k]=a.mbid;persist()}})}});
 
 // Catálogo de Apple Music (iTunes Search API, gratis y sin clave) como segunda fuente de discos
-let jpN=0;const jsonp=(url,ms=9000)=>new Promise((res,rej)=>{const cb="__itcb"+(++jpN);const s=document.createElement("script");
- const done=(e,d)=>{clearTimeout(tm);delete window[cb];s.remove();e?rej(e):res(d)};const tm=setTimeout(()=>done(new Error("timeout")),ms);
- window[cb]=d=>done(null,d);s.onerror=()=>done(new Error("load"));s.src=url+(url.includes("?")?"&":"?")+"callback="+cb;document.head.appendChild(s)});
+// Catálogo de Apple vía nuestra función de Supabase: sin scripts de terceros en la página
+const itGet=async(op,qs,ms=9000)=>{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),ms);
+ try{const r=await fetch(`${SB_URL}/functions/v1/itunes?op=${op}&${qs}`,{signal:ac.signal});if(!r.ok)throw new Error("it "+r.status);return await r.json()}finally{clearTimeout(tm)}};
 const itCountry=()=>S.lang=="en"?"US":"AR";
 const fromIT=c=>{const nm=c.collectionName||"";const type=/ - EP$/.test(nm)?"EP":/ - Single$/.test(nm)?"Single":"Album";
  return {id:"i"+c.collectionId,itid:String(c.collectionId),title:nm.replace(/ - (EP|Single)$/,""),artist:c.artistName||"",year:(c.releaseDate||"").slice(0,4),date:(c.releaseDate||"").slice(0,10),
   type,img:(c.artworkUrl100||"").replace(/\/\d+x\d+bb\./,"/600x600bb."),tracks:null,itGenre:c.primaryGenreName||"",mbid:""}};
-const itSearch=async q=>{const j=await jsonp(`https://itunes.apple.com/search?media=music&entity=album&limit=20&country=${itCountry()}&term=${encodeURIComponent(q)}`);return (j.results||[]).filter(c=>c.collectionId).map(fromIT)};
+const itSearch=async q=>{const j=await itGet("search",`media=music&entity=album&limit=20&country=${itCountry()}&term=${encodeURIComponent(q)}`);return (j.results||[]).filter(c=>c.collectionId).map(fromIT)};
 const itDetails=async a=>{if(a.itBusy)return;a.itBusy=1;a.resolving=1;
  try{const rg=await findRG(cleanTitle(a.title),mainArtist(a.artist));if(rg&&norm(rg.title)==norm(cleanTitle(a.title))){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId}}catch(e){}
- if(!a.mbid){try{const j=await jsonp(`https://itunes.apple.com/lookup?id=${a.itid}&entity=song&country=${itCountry()}`);
+ if(!a.mbid){try{const j=await itGet("lookup",`id=${encodeURIComponent(a.itid)}&entity=song&country=${itCountry()}`);
   const tr=(j.results||[]).filter(x=>x.wrapperType=="track").sort((x,y)=>(x.discNumber-y.discNumber)||(x.trackNumber-y.trackNumber));
   if(tr.length&&!a.tracks?.length)a.tracks=tr.map((x,i)=>({n:i+1,title:x.trackName,r:0,len:x.trackTimeMillis}));a.info=a.info||{genres:a.itGenre?[a.itGenre]:[]}}catch(e){a.tracksErr=1}}
  a.itDone=1;a.resolving=0;a.itBusy=0;if(S.albums[a.id])commit(a);if(location.hash=="#disco-"+a.id)route()};
@@ -1141,6 +1161,97 @@ Object.assign(A,{
   const {error}=await SB.from("push_subs").upsert({endpoint:j.endpoint,user_id:ME.id,p256dh:j.keys.p256dh,auth:j.keys.auth,lang:S.lang},{onConflict:"endpoint"});if(error)throw error;pushState="on";route()}
   catch(e){toast(errMsg(e))}},
  async pushOff(){try{const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription();if(s){await SB.from("push_subs").delete().eq("endpoint",s.endpoint);await s.unsubscribe()}pushState="off";route()}catch(e){toast(errMsg(e))}}});
+
+// ---------- P0 (auditoría): cuentas, moderación, legales, Nuevos ----------
+Object.assign(TX.es,{quotaErr:"No se pudo guardar: el almacenamiento del navegador está lleno. Creá una cuenta para no perder tu diario.",
+ unsyncedQ:"Hay cambios que todavía no se subieron a la nube. Si cerrás sesión ahora, se pierden. ¿Cerrar igual?",
+ delAcc:"Borrar mi cuenta",delAccQ:"Se borra tu cuenta con tu diario, reseñas, comentarios y me gusta. No se puede deshacer. ¿Borrar?",accDeleted:"Tu cuenta fue borrada.",
+ report:"Denunciar",reportReview:"Denunciar esta reseña",reportUser:"Denunciar usuario",block:"Bloquear",unblock:"Desbloquear",
+ reportT:"Denunciar",reportSub:"Contanos qué pasa. Lo revisamos a mano.",reportPh:"Spam, insultos, contenido inapropiado…",reportSent:"Gracias, recibimos la denuncia.",
+ blockQ:"Si lo bloqueás, no vas a ver su actividad y no va a poder comentar ni dar me gusta a tus reseñas. ¿Bloquear?",blocked:"Usuario bloqueado.",unblocked:"Usuario desbloqueado.",
+ legalPre:"Al crear una cuenta aceptás los",terms:"Términos",privacy:"Privacidad",legalT:"Legales",
+ keepT:"Tu diario vive solo en este navegador.",keepSub:"En iPhone, Safari puede borrarlo si no abrís Audita durante una semana. Instalala en la pantalla de inicio o creá una cuenta para guardarlo en la nube.",
+ keepAcc:"Crear cuenta",keepHow:"Cómo instalar",keepHide:"Ahora no",installT:"Instalar Audita",
+ installSteps:["Abrí Audita en Safari.","Tocá el botón Compartir (el cuadrado con la flecha).","Elegí «Agregar a inicio» y confirmá.","Abrila desde el ícono: así no se borran tus datos y podés recibir avisos."],
+ newTab:"Nuevos",newTitle:"Lo nuevo",newSub:"Discos salidos en los últimos dos meses. Abrilos, puntualos y mirá qué opina el resto.",seeAll:"Ver todo",
+ wkThis:"Esta semana",wkMonth:"Este mes",wkOlder:"Antes",myShows:"Mis shows",noNew:"No pudimos traer los lanzamientos ahora. Probá en un rato."});
+Object.assign(TX.en,{quotaErr:"Couldn't save: browser storage is full. Create an account so you don't lose your diary.",
+ unsyncedQ:"Some changes haven't been uploaded yet. If you log out now, they'll be lost. Log out anyway?",
+ delAcc:"Delete my account",delAccQ:"This deletes your account with your diary, reviews, comments and likes. It can't be undone. Delete?",accDeleted:"Your account was deleted.",
+ report:"Report",reportReview:"Report this review",reportUser:"Report user",block:"Block",unblock:"Unblock",
+ reportT:"Report",reportSub:"Tell us what's going on. We review it by hand.",reportPh:"Spam, insults, inappropriate content…",reportSent:"Thanks, we got your report.",
+ blockQ:"If you block them, you won't see their activity and they won't be able to comment on or like your reviews. Block?",blocked:"User blocked.",unblocked:"User unblocked.",
+ legalPre:"By creating an account you accept the",terms:"Terms",privacy:"Privacy",legalT:"Legal",
+ keepT:"Your diary lives only in this browser.",keepSub:"On iPhone, Safari may erase it if you don't open Audita for a week. Install it on your Home Screen or create an account to back it up.",
+ keepAcc:"Sign up",keepHow:"How to install",keepHide:"Not now",installT:"Install Audita",
+ installSteps:["Open Audita in Safari.","Tap the Share button (the square with the arrow).","Choose “Add to Home Screen” and confirm.","Open it from the icon: your data stays safe and you can get notifications."],
+ newTab:"New",newTitle:"New releases",newSub:"Records released in the last two months. Open them, rate them and see what everyone thinks.",seeAll:"See all",
+ wkThis:"This week",wkMonth:"This month",wkOlder:"Earlier",myShows:"My shows",noNew:"We couldn't load new releases right now. Try again in a bit."});
+
+// Redibuja sin pisar lo que el usuario está escribiendo: si hay texto en un campo, espera a que salga de él.
+let deferR=false;
+const typing=()=>{const ae=document.activeElement;return !!(ae&&ae.matches?.("#app input,#app textarea")&&ae.value)};
+const softRoute=()=>{if(typing()){deferR=true;return}route()};
+document.addEventListener("focusout",()=>{if(deferR)setTimeout(()=>{if(deferR&&!typing()){deferR=false;route()}},0)});
+document.addEventListener("error",e=>{const el=e.target;if(el?.tagName=="IMG"&&el.hasAttribute("data-rm"))el.remove()},true);
+
+// Borra el diario y la sesión de este dispositivo (los datos siguen en la nube) y recarga limpio.
+const wipeLocal=msg=>{S.albums={};S.profile=undefined;S.owner=null;S.sync={dirty:[],dels:[],seenC:""};persist();
+ try{localStorage.removeItem("audita.auth")}catch(e){}if(msg)sessionStorage.setItem("audita.msg",msg);location.hash="hoy";location.reload()};
+try{const m=sessionStorage.getItem("audita.msg");if(m){sessionStorage.removeItem("audita.msg");setTimeout(()=>toast(m),300)}}catch(e){}
+
+// Bloqueos
+let BLK=null;const okU=id=>!BLK||!BLK.has(id);
+const loadBlocks=async()=>{if(!SB||!ME)return;const {data}=await SB.from("blocks").select("blocked").eq("blocker",ME.id);BLK=new Set((data||[]).map(r=>r.blocked))};
+
+// "No pierdas tu diario"
+const keepHTML=dismiss=>`<section class="note keep"><b>${esc(t("keepT"))}</b> ${esc(t("keepSub"))}<div class="row" style="margin-top:10px;gap:8px">
+ <a class="btn sm dark" href="#amigos">${esc(t("keepAcc"))}</a>${standalone()?"":`<button class="btn sm" data-act="howInstall">${esc(t("keepHow"))}</button>`}${dismiss?`<button class="linkbtn small" data-act="keepHide">${esc(t("keepHide"))}</button>`:""}</div></section>`;
+
+// Legales
+const LEGAL={es:{terminos:[["Qué es Audita","Audita es un diario de discos gratuito y un prototipo en desarrollo. Puede cambiar, fallar o dejar de funcionar sin aviso."],
+ ["Tu cuenta","Sos responsable de lo que publicás. Tenés que tener al menos 13 años. Podés borrar tu cuenta cuando quieras desde Ajustes."],
+ ["Lo que publicás","Tus reseñas y puntajes son tuyos. Al publicarlos nos permitís mostrarlos dentro de Audita a otros usuarios. No publiques insultos, acoso, spam, datos personales de otros ni contenido ilegal."],
+ ["Moderación","Podemos ocultar contenido o cerrar cuentas que no respeten estas reglas. Podés denunciar reseñas, comentarios y usuarios desde la app."],
+ ["Datos de terceros","La información de discos viene de MusicBrainz, Cover Art Archive, Wikidata, Wikipedia, Apple y otras fuentes públicas. Las marcas y tapas pertenecen a sus dueños."]],
+ privacidad:[["Qué guardamos","Sin cuenta, todo queda en tu dispositivo. Con cuenta guardamos en Supabase tu mail, usuario, nombre, foto, bio, tu diario (discos, puntajes, reseñas, fechas), a quién seguís, comentarios, me gusta, bloqueos, denuncias y, si los activás, los datos técnicos para mandarte avisos."],
+ ["Quién lo ve","Tu perfil, tu diario y tus reseñas los pueden ver los demás usuarios con cuenta. Tu mail no se muestra."],
+ ["Para qué","Solo para que la app funcione: sincronizar tu diario, mostrar la actividad social y mandarte avisos. No vendemos datos ni mostramos publicidad."],
+ ["Servicios externos","Las búsquedas consultan a MusicBrainz, Wikidata, Wikipedia y Apple. Si conectás Spotify, se usa tu sesión de Spotify solo en tu dispositivo."],
+ ["Tus derechos","Podés ver y editar tus datos en la app y borrar tu cuenta con todo su contenido desde Ajustes. Según la Ley 25.326 podés pedir acceso, rectificación o supresión escribiendo al responsable de Audita."]]}};
+LEGAL.en=LEGAL.es;
+const legalV=k=>()=>`<p><a class="bklink" href="#ajustes">‹ ${esc(t("settings"))}</a></p><h1>${esc(t(k=="terminos"?"terms":"privacy"))}</h1>
+ ${LEGAL[S.lang=="en"?"en":"es"][k].map(([h,b])=>`<h3>${esc(h)}</h3><p>${esc(b)}</p>`).join("")}<p class="small">Última actualización: 17/12/2026</p>`;
+V.terminos=legalV("terminos");V.privacidad=legalV("privacidad");
+
+// Pestaña Nuevos
+let NST=null,nstBusy=false;
+const loadNST=async list=>{if(nstBusy||!SB)return;nstBusy=true;try{const tks=[...new Set(list.map(tkeyOf).filter(Boolean))];const {data}=await SB.rpc("album_stats_many",{tks});
+ NST={};(data||[]).forEach(r=>NST[r.tkey]=r)}catch(e){NST={}}nstBusy=false;if(cur()=="nuevos")softRoute()};
+V.nuevos=()=>{loadNR();if(!NR)return `<h1>${esc(t("newTitle"))}</h1><p class="sub">${esc(t("loading"))}</p>`;
+ if(!NR.items.length)return `<h1>${esc(t("newTitle"))}</h1><div class="empty">${nrBusy?esc(t("loading")):esc(t("noNew"))}</div>`;
+ const list=NR.items.map(nrAlbum);if(!NST)loadNST(list);const td=todayStr();const ago=d=>(new Date(td)-new Date(d))/864e5;
+ const groups=[["wkThis",x=>ago(x.date)<=7],["wkMonth",x=>ago(x.date)>7&&ago(x.date)<=31],["wkOlder",x=>ago(x.date)>31]];
+ const row=(x,a)=>{const st=NST?.[tkeyOf(a)];const mine=S.albums[a.id]?.rating;
+  return `<a class="item" href="#disco-${esc(a.id)}" data-act="nrOpen" data-k="${esc(a.id)}" data-nr="1">${cover(a,250)}<div><div class="t">${esc(x.title)}</div><div class="a">${esc(x.artist)}</div>
+  <div class="small">${esc(fmtDate(x.date,{day:"numeric",month:"short"}))}${st?` · ${roStars(Math.round(+st.avg*2)/2)} <b>${fmtNum(+st.avg)}</b> (${st.n})`:""}${mine?` · ${esc(t("yourAvg"))} ★ ${fmtNum(mine)}`:""}</div></div><span class="chev">›</span></a>`};
+ return `<h1>${esc(t("newTitle"))}</h1><p class="sub">${esc(t("newSub"))}</p>${groups.map(([k,f])=>{const xs=NR.items.filter(f);return xs.length?`<h2>${esc(t(k))}</h2><div class="list">${xs.map(x=>row(x,nrAlbum(x))).join("")}</div>`:""}).join("")}`};
+
+Object.assign(A,{
+ keepHide(){S.keepHide=Date.now()+7*864e5;persist();route()},
+ howInstall(){openDlg(`<h2 style="margin-top:0">${esc(t("installT"))}</h2><ol class="steps">${t("installSteps").map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p><button class="btn solid" data-act="closeDlg">OK</button></p>`)},
+ report(k){if(!ME)return;const [u,alb,cid]=k.split("|");openDlg(`<form id="rform" data-u="${esc(u)}" data-a="${esc(alb)}" data-c="${esc(cid)}"><h2 style="margin-top:0">${esc(t("reportT"))}</h2><p class="small">${esc(t("reportSub"))}</p>
+  <textarea id="rreason" maxlength="500" placeholder="${esc(t("reportPh"))}" style="min-height:90px"></textarea><div class="row" style="margin-top:12px"><button class="btn solid">${esc(t("send"))}</button><button type="button" class="btn" data-act="closeDlg">${esc(t("cancel"))}</button></div></form>`)},
+ block(k){if(!ME)return;if(BLK?.has(k)){A.blockYes(k);return}confirmDlg(t("blockQ"),"blockYes",k)},
+ async blockYes(k){closeDlg();BLK=BLK||new Set();const on=BLK.has(k);
+  const {error}=on?await SB.from("blocks").delete().eq("blocker",ME.id).eq("blocked",k):await SB.from("blocks").insert({blocker:ME.id,blocked:k});
+  if(error){toast(errMsg(error));return}
+  if(on)BLK.delete(k);else{BLK.add(k);if(FOL?.has(k)){FOL.delete(k);await SB.from("follows").delete().eq("follower",ME.id).eq("followee",k)}}
+  FEED=null;COMM=null;INBOX&&(INBOX=INBOX.filter(c=>okU(c.user_id)));Object.keys(CREV).forEach(x=>delete CREV[x]);Object.keys(RV).forEach(x=>delete RV[x]);loadFeed();
+  toast(t(on?"unblocked":"blocked"));route()}});
+document.addEventListener("submit",async e=>{if(e.target.id!="rform")return;e.preventDefault();const f=e.target;
+ const {error}=await SB.from("reports").insert({reporter:ME.id,target_user:f.dataset.u||null,album_id:f.dataset.a||"",comment_id:f.dataset.c?+f.dataset.c:null,reason:$("rreason").value.trim().slice(0,500)});
+ if(error){toast(errMsg(error));return}closeDlg();toast(t("reportSent"))});
 
 route();spCallback();
 if(Object.keys(S.artists).length&&Date.now()-S.lastCheck>12*36e5)setTimeout(()=>checkNews(true),1500);

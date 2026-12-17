@@ -18,6 +18,13 @@ Deno.serve(async (req) => {
   const { type, record } = await req.json();
   if (!record?.owner || record.owner === record.user_id) return new Response("skip");
 
+  // Agrupar: como mucho un aviso de me gusta cada 15 min y uno de comentarios cada 3 min por persona.
+  const kind = type === "comments" ? "c" : "l";
+  const gap = (kind === "c" ? 3 : 15) * 60_000;
+  const { data: last } = await sb.from("push_log").select("sent_at").eq("user_id", record.owner).eq("kind", kind).maybeSingle();
+  if (last && Date.now() - new Date(last.sent_at).getTime() < gap) return new Response("throttled");
+  await sb.from("push_log").upsert({ user_id: record.owner, kind, sent_at: new Date().toISOString() });
+
   const [{ data: who }, { data: log }, { data: subs }] = await Promise.all([
     sb.from("profiles").select("username,name").eq("id", record.user_id).maybeSingle(),
     sb.from("logs").select("title").eq("user_id", record.owner).eq("album_id", record.album_id).maybeSingle(),

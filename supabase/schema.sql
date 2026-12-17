@@ -175,3 +175,13 @@ grant execute on function public.popular_reviews(int, int) to authenticated;
 -- función push_config() solo para service_role, disparador notify_push() con pg_net
 -- sobre comments y likes, y la Edge Function supabase/functions/notify (verify_jwt = false).
 -- Aplicado por MCP como migración "audita_push" el 17 dic 2026.
+
+-- ===== Parte 4 (17 dic 2026, auditoría P0). Aplicado por MCP como migración "audita_p0". =====
+-- * trigger logs_touch: updated_at lo pone la base (no el reloj del celular)
+-- * blocks (bloqueos) + políticas restrictivas: si te bloquearon, no podés comentar ni dar me gusta
+-- * reports (denuncias, solo inserción; se revisan desde el panel)
+-- * delete_my_account(): borra auth.users del usuario actual; el resto cae en cascada
+-- * push_log: agrupa avisos (Edge Function notify: 1 de me gusta cada 15 min, 1 de comentarios cada 3 min)
+-- * profiles_photo_ok: la foto tiene que ser data:image/… y de hasta 400 KB
+-- * album_stats_many(tks text[]): promedio de varios discos (pestaña Nuevos)
+-- * Edge Function itunes (verify_jwt false): proxy del catálogo de Apple, reemplaza al JSONP
