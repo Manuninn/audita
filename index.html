@@ -361,6 +361,24 @@ details.more{margin-top:8px}details.more summary{cursor:pointer;font-size:13px;f
  dialog{width:min(560px,90vw)}
 }
 @media (min-width:1360px){main{padding:32px 72px 60px}.disc .jc{--w:210px}}
+/* Hoy › Para vos */
+.hoyseg{margin:4px 0 2px}
+.pvear{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px}.pvear .small{font-weight:600;margin-right:2px}
+.pvcard{grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r-card,14px);padding:14px;background:var(--card);margin:6px 0 10px}
+.pvcard .rcov{max-width:260px;width:100%;margin:0 auto}
+.pvcard .when{color:var(--tomInk);font-weight:600}
+.pvcard .pvno{grid-column:1/-1;margin:-4px 0 0;text-align:center}
+.pvcard.roll .rcov{animation:pvroll .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pvroll{0%{transform:translateX(-14px) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.pvf{margin-top:4px}.pvf button{flex:0 0 auto}
+.pvh{margin:16px 0 2px}
+.pvit{cursor:default}.pvit .rcov{width:56px}
+.pvt{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}.pvt:focus-visible{outline:2px solid var(--tom);outline-offset:3px;border-radius:6px}
+.pvt .t{font-weight:600}.pvt .a{color:var(--soft);font-size:15px}.pvt .small{color:var(--soft)}
+.pvneed .pvbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:0 auto 12px;max-width:240px}.pvneed .pvbar i{display:block;height:100%;background:var(--tom)}
+.pvfoot{margin-top:14px;text-align:center}
+@media (min-width:1024px){.pvcard{grid-template-columns:240px minmax(0,1fr);align-items:center}.pvcard{align-content:center;row-gap:12px}.pvcard .rcov{grid-row:1/4;align-self:center}.pvcard .racts,.pvcard .pvno{grid-column:2;margin:0}.pvcard .pvno{text-align:left}}
+@media (prefers-reduced-motion:reduce){.pvcard.roll .rcov{animation:none}}
 </style>
 </head>
 <body>
@@ -387,6 +405,6 @@ details.more{margin-top:8px}details.more summary{cursor:pointer;font-size:13px;f
 <script src="js/10-p1.js"></script>
 <script src="js/11-p2.js"></script>
 <script src="js/12-calidad.js"></script>
-<script src="js/13-inicio.js"></script>
+<script src="js/13-paravos.js"></script><script src="js/14-inicio.js"></script>
 </body>
 </html>

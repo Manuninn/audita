@@ -60,7 +60,7 @@ const yearsActive=o=>{const b=parseInt(o.begin);if(!b)return "";const e=parseInt
 const myStats=o=>{const mine=Object.values(S.albums).filter(a=>a.artistId==o.id||(o.name&&norm(a.artist)==norm(o.name)));const rated=mine.filter(a=>a.rating);
  return{n:mine.filter(a=>a.logged||a.rating).length,avg:rated.length?Math.round(rated.reduce((s,a)=>s+a.rating,0)/rated.length*10)/10:0}};
 const miniArtist=a=>{if(!a.artistId)return "";const o=AC[a.artistId];
- if(!o||!o.name){loadArtist(a.artistId).then(()=>{if(location.hash=="#disco-"+a.id){const el=$("mini-ar");if(el)el.outerHTML=miniArtist(a)}});
+ if(!o||!o.name){loadArtist(a.artistId).then(()=>{if(AC[a.artistId]?.name&&location.hash=="#disco-"+a.id){const el=$("mini-ar");if(el)el.outerHTML=miniArtist(a)}});
   return `<a class="mini-ar" id="mini-ar" href="#artista-${esc(a.artistId)}"><div class="aph"><span>${esc(a.artist.charAt(0))}</span></div><div><b>${esc(a.artist)}</b><div class="small">${esc(t("seeArtist"))}</div></div></a>`}
  const st=myStats(o);const ya=yearsActive(o);
  const nums=[o.country?cName(o.country):o.area,ya?`${ya} ${t("yearsShort")}`:"",o.disco?`${o.disco.length} ${t("albumsShort")}`:"",st.n?`${st.n} ${t("yourRated")}${st.avg?` · ★ ${fmtNum(st.avg)}`:""}`:""].filter(Boolean);
