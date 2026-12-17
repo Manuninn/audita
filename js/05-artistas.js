@@ -211,8 +211,8 @@ V.shows=()=>{const td=todayStr();const went=S.shows.filter(s=>s.date<=td).sort((
   <div><h3>${s.artistId?`<a class="alink" href="#artista-${esc(s.artistId)}">${esc(s.artist)}</a>`:esc(s.artist)}</h3><div class="small">${esc([s.venue,s.city].filter(Boolean).join(" · "))}</div>${s.rating?`<div class="small" style="color:var(--tomInk);font-weight:700">★ ${fmtNum(s.rating)}</div>`:""}${s.notes?`<div class="small">${esc(s.notes)}</div>`:""}</div>
   <button class="btn sm" data-act="editShow" data-k="${esc(s.id)}">${esc(t("edit"))}</button></div>`}).join(""):`<div class="empty">${esc(t(showMode=="went"?"emptyWent":"emptyGoing"))}</div>`}`};
 
-V.ajustes=()=>{let bk="";try{bk=JSON.stringify(S)}catch(e){}
- return `<h1>${esc(t("settings"))}</h1><div style="margin-top:12px">${accountHTML()}${pushHTML()}${scrobSetHTML()}${importHTML()}</div>
+V.ajustes=()=>{
+ return `<h1>${esc(t("settings"))}</h1><div class="stack">${accountHTML()}${pushHTML()}${scrobSetHTML()}${importHTML()}</div>
  <label class="f" for="stheme">${esc(t("theme"))}</label><select id="stheme">${["auto","light","dark"].map(k=>`<option value="${k}" ${(S.theme||"auto")==k?"selected":""}>${esc(t({auto:"themeAuto",light:"themeLight",dark:"themeDark"}[k]))}</option>`).join("")}</select>
  <label class="f" for="slang">${esc(t("lang"))}</label><select id="slang"><option value="es" ${S.lang=="es"?"selected":""}>Castellano</option><option value="en" ${S.lang=="en"?"selected":""}>English</option></select>
  <label class="f" for="splat">${esc(t("platform"))}</label><select id="splat">${Object.entries(PLATFORMS).map(([k,[n]])=>`<option value="${k}" ${S.platform==k?"selected":""}>${n}</option>`).join("")}</select>
@@ -220,7 +220,5 @@ V.ajustes=()=>{let bk="";try{bk=JSON.stringify(S)}catch(e){}
  <label class="f" for="szone">${esc(t("otherZone"))}</label><input id="szone" value="${esc(S.zoneOther)}">
  ${SP_ID?`<h2>Spotify</h2><p class="sub">${esc(t("spTxt"))}</p><p>${spTok()?`<span class="chip t">${esc(t("spConnected"))}</span> <button class="btn sm" data-act="spOut">${esc(t("spOut"))}</button>`:`<button class="btn solid" data-act="spIn">${esc(t("spIn"))}</button>`}</p>`:""}
  <h2>${esc(t("install"))}</h2><p>${esc(t("installTxt"))}</p>
- <h2>${esc(t("backup"))}</h2><p class="sub">${esc(t("backupSub"))}</p><textarea id="bk" readonly style="min-height:80px;font-size:12px">${esc(bk)}</textarea>
- <p><button class="btn" data-act="copyBk">${esc(t("copy"))}</button></p>
- <label class="f" for="rs">${esc(t("restore"))}</label><textarea id="rs" placeholder="${esc(t("restorePh"))}" style="min-height:80px"></textarea><p><button class="btn" data-act="restore">${esc(t("restore"))}</button></p>
+ <h2>${esc(t("bkT"))}</h2>${bkHTML()}
  <p class="small">${esc(t("credits"))} · Audita v0.1</p>`};

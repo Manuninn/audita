@@ -40,7 +40,7 @@ const recoFind=id=>{const r=[...(window.AUDITA_RECOS||[]),...Object.values(WDC).
 // Actualiza solo partes de la vista de disco, sin redibujar todo (evita parpadeos y saltos)
 const patchDisco=(id,ti)=>{if(cur()!="disco"||location.hash.slice(7)!=id)return route();const d=document.createElement("div");d.innerHTML=V.disco(id);
  const sw=sel=>{const n=d.querySelector(sel),o=document.querySelector("#app "+sel);if(n&&o)o.replaceWith(n)};
- sw("#rpanel");sw("#delp");sw(".jc .back ol");sw(".jc .bk-f");if(ti!=null)sw("#tst"+ti);renderTabs("perfil")};
+ sw("#rpanel");sw("#ownp");sw("#hacts");sw("#delp");sw(".jc .back ol");sw(".jc .bk-f");if(ti!=null)sw("#tst"+ti);renderTabs("perfil")};
 const flashSaved=el=>{let s=el.parentElement.querySelector(":scope > .savedtick");if(!s){s=document.createElement("span");s.className="savedtick";s.setAttribute("role","status");el.after(s)}
  s.textContent=t("savedTick");s.classList.add("on");clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove("on"),1600)};
 const A={

@@ -50,13 +50,13 @@ const fromRow=r=>{const d=r.data||{};const a={...d,id:r.album_id,title:r.title,a
  listened:r.listened||"",logged:r.logged,fav:r.fav,backlog:r.backlog,updated:+new Date(r.updated_at)};delete a.genres;return a};
 let syncT;
 const markDirty=id=>{if(!ME)return;const al=S.albums[id];if(al&&typeof STATS!="undefined")delete STATS[skey(al)];if(!SY().dirty.includes(id))SY().dirty.push(id);clearTimeout(syncT);syncT=setTimeout(flush,1500)};
-const flush=async()=>{if(!SB||!ME)return;const ids=[...SY().dirty];const snap={};ids.forEach(id=>snap[id]=S.albums[id]?.updated);const rows=ids.map(id=>S.albums[id]).filter(Boolean).map(toRow);
+const flush=async()=>{if(!SB||!ME)return;const ids=[...SY().dirty];if(typeof setSync=="function")setSync(ids.length||SY().dels.length?"syncing":SYNC.st);const snap={};ids.forEach(id=>snap[id]=S.albums[id]?.updated);const rows=ids.map(id=>S.albums[id]).filter(Boolean).map(toRow);
  try{if(rows.length){const {data,error}=await SB.from("logs").upsert(rows,{onConflict:"user_id,album_id"}).select("album_id,updated_at");if(error)throw error;
    (data||[]).forEach(r=>{const a=S.albums[r.album_id];if(a){a.synced=true;a.srv=+new Date(r.updated_at)}})}
   // solo se da por subido lo que no cambió mientras se subía
   SY().dirty=SY().dirty.filter(id=>!ids.includes(id)||(S.albums[id]&&S.albums[id].updated!==snap[id]));
   const dels=[...SY().dels];if(dels.length){const {error}=await SB.from("logs").delete().eq("user_id",ME.id).in("album_id",dels);if(error)throw error;SY().dels=SY().dels.filter(id=>!dels.includes(id))}
-  persist()}catch(e){console.warn("sync",e)}};
+  persist();if(typeof setSync=="function")setSync("ok")}catch(e){console.warn("sync",e);if(typeof setSync=="function")setSync(navigator.onLine===false?"offline":"error",e)}};
 const pull=async()=>{if(!SB||!ME)return;try{let all=[],from=0;for(;;){const {data,error}=await SB.from("logs").select("*").eq("user_id",ME.id).range(from,from+499);if(error)throw error;all=all.concat(data);if(data.length<500)break;from+=500}
  const remote=new Set(all.map(r=>r.album_id));let ch=0;
  for(const r of all){if(SY().dels.includes(r.album_id))continue;const l=S.albums[r.album_id];const ru=+new Date(r.updated_at);
@@ -175,7 +175,7 @@ const loadReview=async(u,alb,key)=>{try{const [{data:r},{data:cs}]=await Promise
  if(!r){RV[key]={none:1}}else{const cc=(cs||[]).filter(c=>okU(c.user_id));await getProfiles([u,...cc.map(c=>c.user_id)]);await loadLikes([r]);RV[key]={r,cs:cc}}}catch(e){RV[key]={none:1}}if(cur()=="resena")route()};
 const TABOF=c=>c=="disco"||c=="artista"||c=="top"||c=="artistas"||c=="anio"||c=="shows"||c=="terminos"||c=="privacidad"||c=="lista"||c=="bienvenida"?"perfil":c=="genero"?"buscar":c=="usuario"||c=="resena"?"amigos":c;
 
-const accountHTML=()=>!SB?"":ME?`<section class="panel"><h3>${esc(t("account"))}</h3><p class="small">${esc(t("accountOn"))}</p><p><b>@${esc(MYP?.username||S.profile?.user||"")}</b> · ${esc(ME.email||"")}</p>
+const accountHTML=()=>!SB?"":ME?`<section class="panel"><h3>${esc(t("account"))}</h3><p class="small">${esc(t("accountOn"))}</p><p><b>@${esc(MYP?.username||S.profile?.user||"")}</b> · ${esc(ME.email||"")}</p>${syncHTML()}
  <p class="row"><a class="btn sm" href="#usuario-${esc(MYP?.username||"")}">${esc(t("profile"))} ›</a><button class="btn sm" data-act="logout">${esc(t("logout"))}</button></p><p class="row" style="gap:14px"><button class="linkbtn small" data-act="delAcc">${esc(t("delAcc"))}</button><a class="small" href="#terminos">${esc(t("terms"))}</a><a class="small" href="#privacidad">${esc(t("privacy"))}</a></p></section>`
  :`<section class="panel"><h3>${esc(t("account"))}</h3><p class="small">${esc(t("authSub"))}</p><p><a class="btn sm dark" href="#amigos">${esc(t("signup"))} ›</a></p></section>`;
 

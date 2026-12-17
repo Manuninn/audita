@@ -303,6 +303,64 @@ nav.tabs a{position:relative}.tbadge{position:absolute;top:2px;left:calc(50% + 6
 .critics{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 0}.critics .cavg{font-size:13px}.critics .cavg b{color:var(--tomInk)}
 .tby{display:block;font-size:13px;color:var(--soft);font-weight:500;line-height:1.3;margin-top:1px}
 .scrob .item{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+/* Auditoría 2: consistencia, accesos, estado de datos y escritorio */
+:root{--r-card:20px;--r-ctl:999px;--hit:44px;--hit-s:36px}
+.seg.mini button{min-height:var(--hit-s)}.plays .x{min-width:var(--hit-s);min-height:var(--hit-s)}.linkbtn{min-height:var(--hit-s)}
+.ptabs{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity}
+.ptabs button{flex:none;white-space:nowrap;padding:4px 14px;scroll-snap-align:start}
+.stack>*+*{margin-top:12px}
+.keep.compact{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px;padding:10px 12px}
+.keep.compact .row{gap:6px;margin:0}.keep.compact .btn{min-height:var(--hit-s);padding:4px 12px;font-size:14px}
+.keep .row{margin-top:10px;gap:8px}.keep.compact .row{margin-top:2px}
+/* Hoy: un disco protagonista y el resto compacto */
+.recos .reco.feat{grid-template-columns:minmax(0,1fr);border-top:0;padding-top:6px}
+.recos .reco.feat .rcov{width:min(100%,320px);margin:0 auto}.recos .reco.feat .cover{font-size:44px;box-shadow:0 14px 30px rgba(23,22,26,.22)}
+.recos .reco.feat h3{font:italic 30px/1.05 var(--serif);margin-top:4px}
+.recos .reco:not(.feat){grid-template-columns:84px minmax(0,1fr)}.recos .reco:not(.feat) .cover{font-size:18px}
+.recos .reco:not(.feat) .racts .btn{flex:none;padding:6px 12px}.recos .reco:not(.feat) .racts{align-items:center}
+.recos .reco:not(.feat) p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nextshow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;margin:16px 0 0;padding:12px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none}
+.nextshow .ticket b{font-size:24px}.nextshow h3{font:italic 24px/1.1 var(--serif)}.nextshow>span{font-size:24px;color:var(--soft)}
+/* Perfil: accesos */
+.hubs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.hub{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 10px;min-height:88px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;font:inherit;text-align:left;cursor:pointer}
+.hub svg{width:22px;height:22px;fill:none;stroke:var(--tomInk);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.hub b{font-size:14px;line-height:1.2}.hub span{font-size:12px;color:var(--soft);line-height:1.25}
+.hub:hover{border-color:var(--ink)}
+@media (max-width:520px){.hubs{grid-template-columns:repeat(3,minmax(0,1fr))}.hub{min-height:80px}}
+/* Estado de los datos */
+.syncpill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--soft);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);margin:6px 0}
+.syncpill>span:first-child{font-weight:700}.syncpill.ok>span:first-child{color:light-dark(#1E7A4F,#5BC48F)}.syncpill.err{border-color:var(--tomInk);color:var(--ink)}.syncpill.err>span:first-child,.syncpill.warn>span:first-child{color:var(--tomInk)}
+.syncpill a,.syncpill .linkbtn{font-weight:700;min-height:0;font-size:13px}
+.netbar{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:8;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;max-width:92vw;text-align:center}
+.updbar{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:94vw}
+.choice{border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}.choice p{margin:6px 0 0}
+details.more{margin-top:8px}details.more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--soft);min-height:var(--hit-s);display:flex;align-items:center}
+/* Ficha */
+.hacts{justify-content:center;margin-top:8px}
+#ownp .ownrow{margin:0;padding:0;border:0}
+/* Escritorio: barra lateral y composiciones de dos columnas */
+@media (min-width:1024px){
+ nav.tabs{top:0;bottom:0;right:auto;width:220px;grid-template-columns:none;grid-auto-rows:min-content;align-content:start;gap:4px;padding:96px 14px 20px;border-top:0;border-right:1px solid light-dark(transparent,#2A272F)}
+ nav.tabs a{flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:10px 14px;opacity:.75}
+ nav.tabs a[aria-current=page]{background:rgba(255,74,28,.12)}
+ header.top{position:fixed;left:0;top:0;width:220px;z-index:6;padding:22px 18px;color:#F3ECDF}
+ header.top .iconbtn,header.top a{color:#F3ECDF}
+ main{max-width:1120px;margin-left:220px;margin-right:auto;padding:28px 48px 60px}
+ body{padding-left:0}
+ .toast,.updbar{bottom:28px;left:calc(50% + 110px)}
+ .recos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+ .recos .reco.feat{grid-column:1/-1;grid-template-columns:320px minmax(0,1fr);column-gap:28px;align-items:center}
+ .recos .reco.feat .rcov{width:320px;grid-row:span 2}.recos .reco.feat .racts{grid-column:2}
+ .disc{grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:40px;align-items:start}
+ .disc>.head{grid-column:1;grid-row:1/span 30;position:sticky;top:24px}
+ .disc>:not(.head){grid-column:2}
+ .disc .jc{--w:215px}
+ nav.tabs .tbadge{position:static;margin-left:auto}
+ .hubs{grid-template-columns:repeat(5,minmax(0,1fr))}
+ dialog{width:min(560px,90vw)}
+}
+@media (min-width:1360px){main{padding:32px 72px 60px}.disc .jc{--w:210px}}
 </style>
 </head>
 <body>
@@ -328,6 +386,7 @@ nav.tabs a{position:relative}.tbadge{position:absolute;top:2px;left:calc(50% + 6
 <script src="js/09-p0.js"></script>
 <script src="js/10-p1.js"></script>
 <script src="js/11-p2.js"></script>
-<script src="js/12-inicio.js"></script>
+<script src="js/12-calidad.js"></script>
+<script src="js/13-inicio.js"></script>
 </body>
 </html>

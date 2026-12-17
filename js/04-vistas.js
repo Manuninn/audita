@@ -14,13 +14,14 @@ V.hoy=()=>{wdToday();const p=picks();const verb={r:t("rel"),b:t("born"),d:t("die
  return `${!ME&&authReady&&!authHash&&!standalone()&&Object.keys(S.albums).length&&!(S.keepHide>Date.now())?keepHTML(true):""}${nn?`<a class="note" href="#artistas" style="display:block;text-decoration:none;color:inherit;margin-top:8px"><b>${esc(t("newsFound")(nn))}</b> ${esc(t("ofYourArtists"))} ›</a>`:""}${dayOff?"":scrobHTML()}<div class="hero"><h1>${esc(t(dayOff?"picksTitleDay":"picksTitle"))}</h1><p>${esc(t(dayOff?"picksSubDay":"picksSub"))}</p></div>
  <div class="daynav"><button class="btn sm" data-act="dayNav" data-v="-1" aria-label="${esc(t("prevDay"))}">‹</button><b>${esc(dayOff==-1?t("yesterday")+", ":"")}${esc(fmtDate(dstr(viewDate()),{weekday:dayOff<-1?"long":undefined,day:"numeric",month:"long",year:"numeric"}))}</b><button class="btn sm" data-act="dayNav" data-v="1" aria-label="${esc(t("nextDay"))}" ${dayOff?"":"disabled"}>›</button></div>
  ${dayOff?`<p style="text-align:center;margin:0 0 6px"><button class="linkbtn" data-act="dayNav" data-v="0">${esc(t("backToday"))}</button></p>`:""}
- ${p.map(({r,diff,y})=>{const a=recoAlbum(r);const yrs=viewDate().getFullYear()-y;const inBack=S.albums[a.id]?.backlog;
+ <div class="recos">${p.map(({r,diff,y},ri)=>{const a=recoAlbum(r);const yrs=viewDate().getFullYear()-y;const inBack=S.albums[a.id]?.backlog;
   const rel=r[0]=="s"?(diff==0?t(dayOff?"isThatDay":"isToday"):diff>0?t(dayOff?"daysAfter":"inDays")(diff):t(dayOff?"daysBefore":"agoDays")(-diff)):diff==0?(dayOff?t("thatDayYears")(yrs):t("todayYears")(yrs)):diff>0?t(dayOff?"daysAfter":"inDays")(diff):t(dayOff?"daysBefore":"agoDays")(-diff);
-  return `<article class="reco" data-reco="${esc(a.id)}"><button class="rcov" data-act="recoOpen" data-k="${esc(a.id)}" aria-label="${esc(t("open"))}: ${esc(r[3])}">${cover(a)}</button><div><div class="when">${diff==0?"● ":""}${esc(verb[r[0]])} ${esc(r[0]=="s"?fmtDate(r[1],{day:"numeric",month:"long"}):fmtDate(r[1]))} · ${esc(rel)}</div>
+  return `<article class="reco${ri?"":" feat"}" data-reco="${esc(a.id)}"><button class="rcov" data-act="recoOpen" data-k="${esc(a.id)}" aria-label="${esc(t("open"))}: ${esc(r[3])}">${cover(a)}</button><div><div class="when">${diff==0?"● ":""}${esc(verb[r[0]])} ${esc(r[0]=="s"?fmtDate(r[1],{day:"numeric",month:"long"}):fmtDate(r[1]))} · ${esc(rel)}</div>
   <h3>${esc(r[3])}</h3><div class="small">${esc(r[2])} · ${esc(r[4])}</div><p>${esc((S.lang=="en"?r[6]:r[5])||t("wdFallback"))}</p></div>
-  <div class="row racts"><a class="btn solid sm" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))}</a>
+  <div class="row racts">${ri?"":`<a class="btn solid sm" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a>`}
+  <button class="btn sm" data-act="recoOpen" data-k="${esc(a.id)}">★ ${esc(t("open"))}</button>
   <button class="btn sm" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}">${inBack?"✓ "+esc(t("saved")):"＋ "+esc(t("saveShort"))}</button>
-  <button class="btn sm" data-act="recoOpen" data-k="${esc(a.id)}">★ ${esc(t("open"))}</button></div></article>`}).join("")}${dayOff?"":nrHTML()}`};
+  ${ri?`<a class="linkbtn small" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a>`:""}</div></article>`}).join("")}</div>${dayOff?"":nextShowHTML()+nrHTML()}`};
 
 let searchQ="",searchMode="rg",searchRes=null,searchErr=false;
 V.buscar=()=>`<h1>${esc(t("search"))}</h1>
@@ -30,7 +31,7 @@ V.buscar=()=>`<h1>${esc(t("search"))}</h1>
  ${!searchQ&&searchMode=="rg"&&!searchRes?exploreHTML():""}
  ${searchMode=="ar"&&!searchQ?`<p><a class="btn dark" href="#top">${esc(t("exploreTop"))} ›</a></p>`:""}${searchMode=="ge"?"":`<p><button class="btn" data-act="manual">${esc(t("addManual"))}</button>`}${searchMode=="ar"&&searchQ?` <button class="btn" data-act="followName">${esc(t("followByName"))}: ${esc(searchQ)}</button>`:""}${searchMode=="ge"?"":"</p>"}`;
 const searchHTML=()=>{if(searchMode=="ge")return `<div class="row" style="gap:8px;margin-top:6px">${genreMatches(searchQ).map(gchip).join("")||`<p class="sub">${esc(t("noRes"))}</p>`}</div>`;if(searchErr)return errBox(t("offline"),"retrySearch");if(searchRes==="…")return skelHTML(6);
- if(!searchRes)return "";if(!searchRes.length)return `<p class="sub">${esc(t("noRes"))}</p>`;
+ if(!searchRes)return "";if(!searchRes.length)return `<div class="empty"><p style="margin:0 0 10px">${esc(t("noRes"))}</p><p class="small" style="margin:0 0 12px">${esc(t("addManualHint"))}</p><button class="btn sm" data-act="manual">${esc(t("addManual"))}</button></div>`;
  if(searchMode=="rg")return `<div class="list">${dedupeList(searchRes).map(a=>itemHTML(a)).join("")}</div>${searchPartial?`<p class="small searching">${esc(t("searchingMore"))}</p>`:""}`;
  return `<div class="list">${searchRes.map(ar=>{const f=S.artists[ar.id];const c=AC[ar.id];return `<div class="item" style="grid-template-columns:auto minmax(0,1fr) auto;cursor:default"><a href="#artista-${esc(ar.id)}" aria-hidden="true" tabindex="-1">${artPhoto({name:ar.name,img:c?.img,spImg:c?.spImg})}</a><a href="#artista-${esc(ar.id)}" style="color:inherit;text-decoration:none"><div class="t">${esc(ar.name)}</div><div class="a">${esc([ar.disambiguation,ar.area?.name||ar.country].filter(Boolean).join(" · "))}</div><div class="small" style="color:var(--tomInk);font-weight:600">${esc(t("seeArtist"))} ›</div></a>
  <button class="btn sm" data-act="follow" data-k="${esc(ar.id)}" data-n="${esc(ar.name)}" aria-pressed="${f?"true":"false"}">${esc(f?t("following"):t("follow"))}</button></div>`}).join("")}</div>`};
@@ -79,14 +80,13 @@ V.perfil=()=>{const P=S.profile||{};const banner=!ME&&authReady&&!authHash?keepH
  ${P.bio?`<p class="pbio">${esc(P.bio)}</p>`:`<p class="small"><button class="linkbtn" data-act="editProfile">${esc(t("addBio"))}</button></p>`}
  <div class="stats four"><div><b>${logged.length}</b><span>${esc(t("listened").toLowerCase())}</span></div><div><b>${logged.filter(a=>(a.listened||"").startsWith(y)).length}</b><span>${esc(t("thisYear"))}</span></div>
  <div><b>${avg?fmtNum(Math.round(avg*10)/10):"–"}</b><span>${esc(t("avgLbl"))}</span></div><div><b>${S.shows.filter(s=>s.date<=todayStr()).length}</b><span>shows</span></div></div>
+ ${syncHTML()}${hubHTML()}
  <h2>${esc(t("top5"))} <button class="linkbtn" data-act="pickTop" style="font:600 13px var(--sans)">${esc(t("choose"))}</button></h2>${shelf(top,"emptyTop5")}
  <h2>${esc(t("last5"))}</h2>${shelf(logged.slice(0,5),"emptyListened")}
  ${spinesHTML(logged)}
  <h2>${esc(t("ratings"))}</h2>
  <div class="hist" role="group" aria-label="${esc(t("filterStars"))}">${steps.map((v,i)=>`<button data-act="starF" data-v="${v}" aria-pressed="${starF===v}" aria-label="${fmtNum(v)} ★: ${cnt[i]}"><i style="height:${Math.max(4,cnt[i]/mx*100)}%"></i><span>${Number.isInteger(v)?v:fmtNum(v)}</span></button>`).join("")}</div>
  ${dnaHTML(logged)}
- <a class="ycard" href="#anio"><span>✦</span><b>${esc(t("yearOpen")(y))}</b></a>
- <a class="ycard" href="#shows"><span>◎</span><b>${esc(t("myShows"))}${S.shows.length?` · ${S.shows.length}`:""}</b></a>
  <div class="seg ptabs" id="ptabs">${profTabs.map(k=>`<button data-act="tmode" data-k="${k}" aria-pressed="${towerMode==k}">${esc(t(k=="backlog"?"toListen":k))}<b>${lists[k].length}</b></button>`).join("")}</div>
  ${body}`};
 const dnaHTML=logged=>{if(logged.length<2)return "";
@@ -134,15 +134,17 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  return `<div class="disc"><div class="head">${jc}<h1>${esc(a.title)}</h1><div class="sub">${a.artistId?`<a href="#artista-${esc(a.artistId)}" class="alink">${esc(a.artist)}</a>`:esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div><div id="pubmini">${typeof pubMini=="function"?pubMini(a):""}</div><div id="critics">${criticsHTML(a)}</div>${(()=>{const gs=a.info?.genres||[];const ag=!gs.length&&a.artistId?AC[a.artistId]?.genres||[]:[];
   return gs.length?`<div class="hgen">${gs.map(gchip).join("")}</div>`:ag.length?`<div class="hgen">${ag.map(gchip).join("")}<span class="small">${esc(t("artistGenres"))}</span></div>`:""})()}
  <div class="row" style="justify-content:center"><a class="btn solid" href="${esc(listenURL(a.artist,a.title,a.spid))}" target="_blank" rel="noopener">${esc(t("listen"))} · ${esc(platName())}</a>
- ${a.artistId?`<button class="btn" data-act="follow" data-k="${esc(a.artistId)}" data-n="${esc(a.artist)}" aria-pressed="${followed?"true":"false"}">${esc(followed?t("following"):t("follow"))}</button>`:""}</div></div>
+ ${a.artistId?`<button class="btn" data-act="follow" data-k="${esc(a.artistId)}" data-n="${esc(a.artist)}" aria-pressed="${followed?"true":"false"}">${esc(followed?t("following"):t("follow"))}</button>`:""}</div>
+ <div class="row hacts" id="hacts"><button class="btn sm" data-act="toList" data-k="${esc(a.id)}">＋ ${esc(t("addToList"))}</button>${saved&&(a.rating||a.review)?`<button class="btn sm" data-act="shareRev" data-k="${esc(a.id)}">↗ ${esc(t("shareRev"))}</button>`:""}</div></div>
  ${miniArtist(a)}
  <section class="panel" id="rpanel"><h3>${esc(t("yourRating"))}</h3><div class="row" style="justify-content:space-between">${stars(a.rating||0,"rate",a.id)}<span class="big">${a.rating?fmtNum(a.rating):"–"}</span></div>
  <div class="avg">${avg?`<span>${esc(t("tracksAvg"))}: <b>${fmtNum(avg)}</b> · ${esc(a.manual?t("usingManual"):t("usingAvg"))}</span>${a.manual?`<button class="btn sm" data-act="useAvg" data-k="${esc(a.id)}">${esc(t("backToAvg"))}</button>`:""}`:`<span>${esc(t("noTracksAvg"))}</span>`}</div>
  <div class="row" style="margin-top:12px"><button class="btn sm" data-act="logged" data-k="${esc(a.id)}" aria-pressed="${a.logged?"true":"false"}">${esc(a.logged?t("listenedChip"):t("markListened"))}</button>
  <button class="btn sm" data-act="backlog" data-k="${esc(a.id)}" aria-pressed="${a.backlog?"true":"false"}">${esc(a.backlog?t("saved"):t("save"))}</button>
  <button class="btn sm" data-act="fav" data-k="${esc(a.id)}" aria-pressed="${a.fav?"true":"false"}">${a.fav?"♥":"♡"} ${esc(t("favorite"))}</button></div>
- ${a.logged?`<label class="f" for="ldate">${esc(t("listenedOn"))}</label><input type="date" id="ldate" data-k="${esc(a.id)}" value="${esc(a.listened||"")}">${playsHTML(a)}`:""}${ownHTML(a)}</section>
+ ${a.logged?`<label class="f" for="ldate">${esc(t("listenedOn"))}</label><input type="date" id="ldate" data-k="${esc(a.id)}" value="${esc(a.listened||"")}">${playsHTML(a)}`:""}</section>
  <section class="panel"><h3>${esc(t("review"))}</h3><textarea id="review" data-k="${esc(a.id)}" placeholder="${esc(t("reviewPh"))}">${esc(a.review||"")}</textarea>${ME&&a.synced?`<p style="margin:8px 0 0"><a class="linkbtn" href="#resena-${ME.id}-${encodeURIComponent(a.id)}">💬 ${esc(t("seeComments"))} ›</a></p>`:""}</section>
+ <section class="panel" id="ownp">${ownHTML(a)}</section>
  ${communityHTML(a)}
  ${fichaHTML(a)}
  <section class="booklet" id="librito"><h2>${esc(t("booklet"))}</h2><p class="small">${esc(t("bookletSub"))}</p>
@@ -152,7 +154,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
   :(a.mbid&&!a.info&&!a.tracksErr)||a.resolving||(a.spid&&!a.spDone)?`<p class="sub">${esc(t("loadingTracks"))}</p>`
   :`<p class="small">${esc(t("noTracks"))}</p><details class="tn"><summary>✎ ${esc(t("pasteTracks"))}</summary><textarea id="tpaste" aria-label="${esc(t("pasteTracks"))}"></textarea><p><button class="btn sm" data-act="saveTracks" data-k="${esc(a.id)}">${esc(t("saveTracks"))}</button></p></details>`}
  </section>
- <div id="delp"><p class="row" style="gap:8px"><button class="btn sm" data-act="toList" data-k="${esc(a.id)}">＋ ${esc(t("addToList"))}</button>${saved&&(a.rating||a.review)?`<button class="btn sm" data-act="shareRev" data-k="${esc(a.id)}">↗ ${esc(t("shareRev"))}</button>`:""}${saved?`<button class="btn sm" data-act="delAlbum" data-k="${esc(a.id)}">${esc(t("del"))}</button>`:""}</p></div></div>`};
+ <div id="delp"><p class="row" style="gap:8px">${saved?`<button class="btn sm" data-act="delAlbum" data-k="${esc(a.id)}">${esc(t("del"))}</button>`:""}</p></div></div>`};
 
 let openedId="",jcClosed="";
 const cName=c=>{if(!c||c=="XW")return c=="XW"?(S.lang=="en"?"Worldwide":"Mundial"):"";try{return new Intl.DisplayNames([S.lang],{type:"region"}).of(c)}catch(e){return c}};

@@ -6,7 +6,7 @@ Object.assign(TX.es,{quotaErr:"No se pudo guardar: el almacenamiento del navegad
  reportT:"Denunciar",reportSub:"Contanos qué pasa. Lo revisamos a mano.",reportPh:"Spam, insultos, contenido inapropiado…",reportSent:"Gracias, recibimos la denuncia.",
  blockQ:"Si lo bloqueás, no vas a ver su actividad y no va a poder comentar ni dar me gusta a tus reseñas. ¿Bloquear?",blocked:"Usuario bloqueado.",unblocked:"Usuario desbloqueado.",
  legalPre:"Al crear una cuenta aceptás los",terms:"Términos",privacy:"Privacidad",legalT:"Legales",
- keepT:"Tu diario vive solo en este navegador.",keepSub:"En iPhone, Safari puede borrarlo si no abrís Audita durante una semana. Instalala en la pantalla de inicio o creá una cuenta para guardarlo en la nube.",
+ keepT:"Tu diario vive solo en este navegador.",keepShort:"Creá una cuenta o instalá la app para no perderlo.",keepSub:"En iPhone, Safari puede borrarlo si no abrís Audita durante una semana. Instalala en la pantalla de inicio o creá una cuenta para guardarlo en la nube.",
  keepAcc:"Crear cuenta",keepHow:"Cómo instalar",keepHide:"Ahora no",installT:"Instalar Audita",
  installSteps:["Abrí Audita en Safari.","Tocá el botón Compartir (el cuadrado con la flecha).","Elegí «Agregar a inicio» y confirmá.","Abrila desde el ícono: así no se borran tus datos y podés recibir avisos."],
  newTab:"Nuevos",newTitle:"Lo nuevo",newSub:"Discos salidos en los últimos dos meses. Abrilos, puntualos y mirá qué opina el resto.",seeAll:"Ver todo",
@@ -18,7 +18,7 @@ Object.assign(TX.en,{quotaErr:"Couldn't save: browser storage is full. Create an
  reportT:"Report",reportSub:"Tell us what's going on. We review it by hand.",reportPh:"Spam, insults, inappropriate content…",reportSent:"Thanks, we got your report.",
  blockQ:"If you block them, you won't see their activity and they won't be able to comment on or like your reviews. Block?",blocked:"User blocked.",unblocked:"User unblocked.",
  legalPre:"By creating an account you accept the",terms:"Terms",privacy:"Privacy",legalT:"Legal",
- keepT:"Your diary lives only in this browser.",keepSub:"On iPhone, Safari may erase it if you don't open Audita for a week. Install it on your Home Screen or create an account to back it up.",
+ keepT:"Your diary lives only in this browser.",keepShort:"Create an account or install the app so you don't lose it.",keepSub:"On iPhone, Safari may erase it if you don't open Audita for a week. Install it on your Home Screen or create an account to back it up.",
  keepAcc:"Sign up",keepHow:"How to install",keepHide:"Not now",installT:"Install Audita",
  installSteps:["Open Audita in Safari.","Tap the Share button (the square with the arrow).","Choose “Add to Home Screen” and confirm.","Open it from the icon: your data stays safe and you can get notifications."],
  newTab:"New",newTitle:"New releases",newSub:"Records released in the last two months. Open them, rate them and see what everyone thinks.",seeAll:"See all",
@@ -41,7 +41,7 @@ let BLK=null;const okU=id=>!BLK||!BLK.has(id);
 const loadBlocks=async()=>{if(!SB||!ME)return;const {data}=await SB.from("blocks").select("blocked").eq("blocker",ME.id);BLK=new Set((data||[]).map(r=>r.blocked))};
 
 // "No pierdas tu diario"
-const keepHTML=dismiss=>`<section class="note keep"><b>${esc(t("keepT"))}</b> ${esc(t("keepSub"))}<div class="row" style="margin-top:10px;gap:8px">
+const keepHTML=dismiss=>`<section class="note keep${dismiss?" compact":""}"><b>${esc(t("keepT"))}</b> ${esc(dismiss?t("keepShort"):t("keepSub"))}<div class="row">
  <a class="btn sm dark" href="#amigos">${esc(t("keepAcc"))}</a>${standalone()?"":`<button class="btn sm" data-act="howInstall">${esc(t("keepHow"))}</button>`}${dismiss?`<button class="linkbtn small" data-act="keepHide">${esc(t("keepHide"))}</button>`:""}</div></section>`;
 
 // Legales
@@ -51,13 +51,13 @@ const LEGAL={es:{terminos:[["Qué es Audita","Audita es un diario de discos grat
  ["Moderación","Podemos ocultar contenido o cerrar cuentas que no respeten estas reglas. Podés denunciar reseñas, comentarios y usuarios desde la app."],
  ["Datos de terceros","La información de discos viene de MusicBrainz, Cover Art Archive, Wikidata, Wikipedia, Apple y otras fuentes públicas. Las marcas y tapas pertenecen a sus dueños."]],
  privacidad:[["Qué guardamos","Sin cuenta, todo queda en tu dispositivo. Con cuenta guardamos en Supabase tu mail, usuario, nombre, foto, bio, tu diario (discos, puntajes, reseñas, fechas), a quién seguís, comentarios, me gusta, bloqueos, denuncias y, si los activás, los datos técnicos para mandarte avisos."],
- ["Quién lo ve","Tu perfil, tu diario y tus reseñas los pueden ver los demás usuarios con cuenta. Tu mail no se muestra."],
+ ["Quién lo ve","Si tu perfil es público, los usuarios con cuenta ven tu perfil, los discos que marcaste como escuchados o puntuaste, tus reseñas y tus notas por canción, tus listas públicas y a quién seguís. Si activás el perfil privado, eso solo lo ven las personas que se siguen mutuamente con vos. Tu lista de pendientes no se muestra a nadie, salvo los discos que también puntuaste o marcaste como escuchados. Tu mail nunca se muestra. Si bloqueás a alguien, deja de ver tu actividad y vos la suya."],
  ["Para qué","Solo para que la app funcione: sincronizar tu diario, mostrar la actividad social y mandarte avisos. No vendemos datos ni mostramos publicidad."],
- ["Servicios externos","Las búsquedas consultan a MusicBrainz, Wikidata, Wikipedia y Apple. Si conectás Spotify, se usa tu sesión de Spotify solo en tu dispositivo."],
- ["Tus derechos","Podés ver y editar tus datos en la app y borrar tu cuenta con todo su contenido desde Ajustes. Según la Ley 25.326 podés pedir acceso, rectificación o supresión escribiendo al responsable de Audita."]]}};
+ ["Servicios externos","Las búsquedas y fichas consultan a MusicBrainz, Cover Art Archive, Wikidata, Wikipedia, Discogs y Apple. Si conectás Spotify o ponés tu usuario de ListenBrainz, lo que escuchaste se lee solo desde tu dispositivo. Para los avisos de shows, una tarea automática busca en internet fechas anunciadas usando solo los nombres de los artistas seguidos; tus zonas se guardan en tu perfil para filtrar esos avisos."],
+ ["Tus derechos","Podés ver y editar tus datos en la app, descargar una copia completa de tu diario desde Ajustes y borrar tu cuenta con todo su contenido. Según la Ley 25.326 podés pedir acceso, rectificación o supresión escribiendo al responsable de Audita."]]}};
 LEGAL.en=LEGAL.es;
 const legalV=k=>()=>`<p><a class="bklink" href="#ajustes">‹ ${esc(t("settings"))}</a></p><h1>${esc(t(k=="terminos"?"terms":"privacy"))}</h1>
- ${LEGAL[S.lang=="en"?"en":"es"][k].map(([h,b])=>`<h3>${esc(h)}</h3><p>${esc(b)}</p>`).join("")}<p class="small">Última actualización: 17/12/2026</p>`;
+ ${LEGAL[S.lang=="en"?"en":"es"][k].map(([h,b])=>`<h3>${esc(h)}</h3><p>${esc(b)}</p>`).join("")}<p class="small">Última actualización: 17/12/2026 (v2)</p>`;
 V.terminos=legalV("terminos");V.privacidad=legalV("privacidad");
 
 // Pestaña Nuevos: lanzamientos recientes con lo que opina la comunidad

@@ -67,11 +67,11 @@ await pg.click('[data-act=shelfOwn][data-v="1"]');await W(300);console.log("  ow
 await pg.click('[data-act=tmode][data-k=own]');await W(300);console.log("  own list:",await pg.$$eval('#app .list .item',x=>x.map(e=>e.innerText.replace(/\n/g," ").slice(0,50))));
 await pg.goto('http://localhost:8765/#disco-a1');await W(1500);
 console.log("3 critics:",await pg.$eval('#critics',e=>e.innerText.replace(/\n/g," ")));
-await pg.click('[data-act=playAdd]');await W(400);await pg.click('[data-act=own][data-v=cd]');await W(400);
+await pg.$eval('[data-act=playAdd]',e=>e.click());await W(400);await pg.$eval('[data-act=own][data-v=cd]',e=>e.click());await W(400);
 console.log("  plays/own:",await pg.evaluate(()=>{const a=JSON.parse(localStorage.getItem('audita.v1')).albums.a1;return [a.plays,a.own]}),"chips",await pg.$$eval('.plays .chip',x=>x.length));
 await pg.evaluate(()=>document.getElementById('rpanel').scrollIntoView());await W(200);await pg.screenshot({path:(process.env.SHOTS||'/tmp')+'/p2disco.png'});
-await pg.click('[data-act=playRm]');await W(300);console.log("  after rm:",await pg.evaluate(()=>JSON.parse(localStorage.getItem('audita.v1')).albums.a1.plays));
-await pg.click('[data-act=own][data-v=vinyl]');await W(300);console.log("  multi own:",await pg.evaluate(()=>JSON.parse(localStorage.getItem('audita.v1')).albums.a1.own));
+await pg.$eval('[data-act=playRm]',e=>e.click());await W(300);console.log("  after rm:",await pg.evaluate(()=>JSON.parse(localStorage.getItem('audita.v1')).albums.a1.plays));
+await pg.$eval('[data-act=own][data-v=vinyl]',e=>e.click());await W(300);console.log("  multi own:",await pg.evaluate(()=>JSON.parse(localStorage.getItem('audita.v1')).albums.a1.own));
 await pg.goto('http://localhost:8765/#disco-a5');await W(800);console.log("6 feats:",await pg.$$eval('.track .tby',x=>x.map(e=>e.textContent)));
 await pg.goto('http://localhost:8765/#disco-a6');await W(800);console.log("  VA:",await pg.$$eval('.track .tby',x=>x.map(e=>e.textContent)));
 await pg.goto('http://localhost:8765/#ajustes');await W(600);console.log("4 lbuser:",await pg.$eval('#lbuser',e=>e.value));
