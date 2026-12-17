@@ -2,7 +2,7 @@
 // ---------- Textos (castellano / inglés) ----------
 const TX = {
 es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",settings:"Ajustes",
- picksTitle:"Cinco discos para hoy",picksSub:"Elegidos por lo que pasó un día como hoy en la historia de la música.",
+ picksTitle:"Cinco discos para hoy",picksSub:"Discos que salieron, artistas que nacieron, shows y canciones que tienen que ver con la fecha de hoy.",
  listen:"Escuchar",save:"Guardar para después",saved:"En la bandeja",open:"Puntuar",
  rel:"Salió el",born:"Nació el",died:"Murió el",gig:"Fue el",todayYears:n=>`hoy se cumplen ${n} años`,inDays:n=>n==1?"mañana":`en ${n} días`,agoDays:n=>n==1?"ayer":`hace ${n} días`,
  searchPh:"Disco, EP o artista",albums:"Discos y EPs",artistsTab:"Artistas",noRes:"No encontré nada con ese nombre.",
@@ -13,7 +13,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  emptyBacklog:"Nada en la bandeja. Guardá discos para escuchar después.",emptyFavs:"Marcá tus discos favoritos con el corazón.",
  yourRating:"Tu puntaje",tracks:"Canciones",tracksAvg:"Promedio de canciones",usingAvg:"Se usa el promedio",usingManual:"Usás tu propio puntaje",backToAvg:"Usar el promedio",
  noTracksAvg:"Puntuá canciones y el disco toma el promedio solo. También podés ponerle tu nota directamente.",
- review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",typeArtist:"Escribí y elegí de la lista",typeVenue:"Ej: Movistar Arena, Luna Park…",useNewVenue:"Usar",newVenueSub:"Lugar nuevo: queda guardado para la próxima",artistGenres:"(géneros del artista)",genre:"Género",genresTab:"Géneros",loadingGenre:"Buscando artistas y discos del género…",inYourTower:"En tu torre",seeArtist:"Ver perfil",yearsShort:"años de carrera",albumsShort:"discos",yourRated:"puntuados por vos",yourAvg:"tu promedio",loadingArtist:"Armando el perfil…",band:"Banda",soloist:"Solista",discography:"Discografía",collabs:"Colaboraciones",liveComp:"En vivo, compilados y otros",members:"Integrantes",memberOf:"Integró",workedWith:"Trabajó con",similar:"Artistas similares",noSimilar:"Todavía no hay similares para este artista.",spTxt:"Conectá tu cuenta para buscar en el catálogo de Spotify y abrir cada disco directo en la app.",spIn:"Conectar Spotify",spOut:"Desconectar",spConnected:"Spotify conectado",spOk:"Spotify conectado",spFail:"No se pudo conectar Spotify",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
+ review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",songDate:"Una canción nombra el",isToday:"es hoy",wdFallback:"Salió un día como hoy.",typeArtist:"Escribí y elegí de la lista",typeVenue:"Ej: Movistar Arena, Luna Park…",useNewVenue:"Usar",newVenueSub:"Lugar nuevo: queda guardado para la próxima",artistGenres:"(géneros del artista)",genre:"Género",genresTab:"Géneros",loadingGenre:"Buscando artistas y discos del género…",inYourTower:"En tu torre",seeArtist:"Ver perfil",yearsShort:"años de carrera",albumsShort:"discos",yourRated:"puntuados por vos",yourAvg:"tu promedio",loadingArtist:"Armando el perfil…",band:"Banda",soloist:"Solista",discography:"Discografía",collabs:"Colaboraciones",liveComp:"En vivo, compilados y otros",members:"Integrantes",memberOf:"Integró",workedWith:"Trabajó con",similar:"Artistas similares",noSimilar:"Todavía no hay similares para este artista.",spTxt:"Conectá tu cuenta para buscar en el catálogo de Spotify y abrir cada disco directo en la app.",spIn:"Conectar Spotify",spOut:"Desconectar",spConnected:"Spotify conectado",spOk:"Spotify conectado",spFail:"No se pudo conectar Spotify",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
  favorite:"Favorito",loadingTracks:"Buscando canciones…",noTracks:"No hay canciones cargadas.",pasteTracks:"Pegá las canciones, una por línea",saveTracks:"Guardar canciones",
  del:"Borrar de mi torre",delQ:"¿Borrar este disco y todo lo que escribiste?",yes:"Sí, borrar",cancel:"Cancelar",
  title:"Título",artist:"Artista",year:"Año",type:"Tipo",add:"Agregar",album:"Disco",ep:"EP",single:"Simple",
@@ -32,7 +32,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  credits:"Datos de discos: MusicBrainz y Cover Art Archive.",savedT:"Guardado",followedT:"Siguiendo a",addedBacklog:"Guardado en la bandeja",
  newsFound:n=>n==1?"1 lanzamiento nuevo":`${n} lanzamientos nuevos`,back:"Volver"},
 en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",settings:"Settings",
- picksTitle:"Five records for today",picksSub:"Picked for what happened on a day like today in music history.",
+ picksTitle:"Five records for today",picksSub:"Records released, artists born, shows and songs tied to today's date.",
  listen:"Listen",save:"Save for later",saved:"On deck",open:"Rate",
  rel:"Released",born:"Born",died:"Died",gig:"Played",todayYears:n=>`${n} years ago today`,inDays:n=>n==1?"tomorrow":`in ${n} days`,agoDays:n=>n==1?"yesterday":`${n} days ago`,
  searchPh:"Album, EP or artist",albums:"Albums & EPs",artistsTab:"Artists",noRes:"Nothing found with that name.",
@@ -43,7 +43,7 @@ en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",
  emptyBacklog:"Nothing on deck. Save records to listen later.",emptyFavs:"Mark your favorite records with the heart.",
  yourRating:"Your rating",tracks:"Tracks",tracksAvg:"Track average",usingAvg:"Using the average",usingManual:"Using your own rating",backToAvg:"Use the average",
  noTracksAvg:"Rate tracks and the record takes their average. You can also set your own rating.",
- review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",typeArtist:"Type and pick from the list",typeVenue:"E.g. Movistar Arena, Luna Park…",useNewVenue:"Use",newVenueSub:"New venue: saved for next time",artistGenres:"(artist genres)",genre:"Genre",genresTab:"Genres",loadingGenre:"Finding artists and records in this genre…",inYourTower:"In your tower",seeArtist:"See profile",yearsShort:"years active",albumsShort:"albums",yourRated:"rated by you",yourAvg:"your average",loadingArtist:"Building the profile…",band:"Band",soloist:"Solo artist",discography:"Discography",collabs:"Collaborations",liveComp:"Live, compilations and more",members:"Members",memberOf:"Member of",workedWith:"Worked with",similar:"Similar artists",noSimilar:"No similar artists for this one yet.",spTxt:"Connect your account to search Spotify's catalog and open each record straight in the app.",spIn:"Connect Spotify",spOut:"Disconnect",spConnected:"Spotify connected",spOk:"Spotify connected",spFail:"Couldn't connect Spotify",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
+ review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",songDate:"A song names",isToday:"that's today",wdFallback:"Released on a day like today.",typeArtist:"Type and pick from the list",typeVenue:"E.g. Movistar Arena, Luna Park…",useNewVenue:"Use",newVenueSub:"New venue: saved for next time",artistGenres:"(artist genres)",genre:"Genre",genresTab:"Genres",loadingGenre:"Finding artists and records in this genre…",inYourTower:"In your tower",seeArtist:"See profile",yearsShort:"years active",albumsShort:"albums",yourRated:"rated by you",yourAvg:"your average",loadingArtist:"Building the profile…",band:"Band",soloist:"Solo artist",discography:"Discography",collabs:"Collaborations",liveComp:"Live, compilations and more",members:"Members",memberOf:"Member of",workedWith:"Worked with",similar:"Similar artists",noSimilar:"No similar artists for this one yet.",spTxt:"Connect your account to search Spotify's catalog and open each record straight in the app.",spIn:"Connect Spotify",spOut:"Disconnect",spConnected:"Spotify connected",spOk:"Spotify connected",spFail:"Couldn't connect Spotify",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
  favorite:"Favorite",loadingTracks:"Finding tracks…",noTracks:"No tracks loaded.",pasteTracks:"Paste the tracks, one per line",saveTracks:"Save tracks",
  del:"Remove from my tower",delQ:"Remove this record and everything you wrote?",yes:"Yes, remove",cancel:"Cancel",
  title:"Title",artist:"Artist",year:"Year",type:"Type",add:"Add",album:"Album",ep:"EP",single:"Single",
@@ -195,10 +195,39 @@ const loadWiki=async a=>{const lang=S.lang;if(!a.info||a.info.wiki?.lang==lang||
 
 // ---------- Recomendaciones del día ----------
 const doy=(m,d)=>Math.round((Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5);
-const picks=()=>{const n=new Date(),td=doy(n.getMonth()+1,n.getDate());
+const mmdd=()=>{const n=new Date();return `${pad(n.getMonth()+1)}-${pad(n.getDate())}`};
+let WDP=null;try{WDP=JSON.parse(localStorage.getItem("audita.wdpicks")||"null")}catch(e){}
+let wdBusy=false;
+const wdToday=async()=>{const key=todayStr();if(WDP?.day==key&&(WDP.items.length||WDP.tried>2))return;if(wdBusy)return;wdBusy=true;
+ const [mo,da]=mmdd().split("-").map(Number);const L=S.lang=="en"?"en":"es";
+ const q=`SELECT ?album ?albumLabel ?artistLabel ?date ?sl ?title WHERE {
+ ?album wdt:P31 wd:Q482994; p:P577/psv:P577 [wikibase:timeValue ?date; wikibase:timePrecision 11]; wikibase:sitelinks ?sl.
+ FILTER(?sl > 12) FILTER(MONTH(?date) = ${mo} && DAY(?date) = ${da})
+ ?album wdt:P175 ?artist.
+ OPTIONAL { ?art schema:about ?album; schema:isPartOf <https://${L}.wikipedia.org/>; schema:name ?title. }
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "${L},es,en". } } ORDER BY DESC(?sl) LIMIT 40`;
+ const prev=WDP?.day==key?WDP.tried||0:0;
+ try{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),30000);
+  const r=await fetch("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(q),{headers:{Accept:"application/sparql-results+json"},signal:ac.signal});clearTimeout(tm);
+  const j=await r.json();const seen=new Set();const items=[];
+  for(const b of j.results?.bindings||[]){const artist=b.artistLabel?.value,title=b.albumLabel?.value,date=(b.date?.value||"").slice(0,10);
+   if(!artist||!title||/^Q\d+$/.test(title)||seen.has(norm(artist)))continue;seen.add(norm(artist));
+   items.push(["r",date,artist,title,+date.slice(0,4),"","",{wt:b.title?.value||"",wl:L}]);if(items.length>=8)break}
+  WDP={day:key,items,tried:prev+1};try{localStorage.setItem("audita.wdpicks",JSON.stringify(WDP))}catch(e){}
+  if(location.hash==""||location.hash=="#hoy")route();wdStories()}catch(e){WDP={day:key,items:WDP?.day==key?WDP.items:[],tried:prev+1}}
+ wdBusy=false};
+const wdStories=async()=>{if(!WDP)return;let ch=false;for(const it of WDP.items.slice(0,5)){const x=it[7];if(it[5]||!x?.wt)continue;
+ try{const sm=await (await fetch(`https://${x.wl}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(x.wt.replace(/ /g,"_"))}`)).json();
+  const txt=(sm.extract||"").split(/(?<=\.)\s+/).slice(0,2).join(" ");if(txt){it[5]=it[6]=txt;ch=true}}catch(e){}}
+ if(ch){try{localStorage.setItem("audita.wdpicks",JSON.stringify(WDP))}catch(e){}if(location.hash==""||location.hash=="#hoy")route()}};
+const picks=()=>{const n=new Date(),td=doy(n.getMonth()+1,n.getDate()),md=mmdd();
  const list=(window.AUDITA_RECOS||[]).map((r,i)=>{const [y,m,d]=r[1].split("-").map(Number);let diff=doy(m,d)-td;if(diff>182)diff-=365;if(diff<-182)diff+=365;return{r,i,diff,y}});
  list.sort((a,b)=>Math.abs(a.diff)-Math.abs(b.diff)||a.diff-b.diff);
- const out=[],seen=new Set();for(const x of list){const k=x.r[2]+x.r[3];if(seen.has(k))continue;seen.add(k);out.push(x);if(out.length==5)break}return out};
+ const exact=list.filter(x=>x.diff==0);const near=list.filter(x=>x.diff!=0);
+ const wd=(WDP?.day==todayStr()?WDP.items:[]).filter(r=>r[1].slice(5)==md).map(r=>({r,diff:0,y:+r[1].slice(0,4)}));
+ const out=[],seen=new Set(),arts=new Set();
+ for(const x of [...exact,...wd,...near]){const k=norm(x.r[2]+x.r[3]);if(seen.has(k)||(x.diff==0&&arts.has(norm(x.r[2]))&&out.length<4))continue;seen.add(k);arts.add(norm(x.r[2]));out.push(x);if(out.length==5)break}
+ return out};
 const recoAlbum=r=>{const id="r"+hash(r[2]+"|"+r[3]).toString(36);return{id,title:r[3],artist:r[2],year:String(r[4]),type:"Album",tracks:null,mbid:(S.recoMB||{})[id]||""}};
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
 const findRG=async(title,artist)=>{const j=await mb(`release-group?query=${encodeURIComponent(`releasegroup:"${title}" AND artist:"${artist}"`)}&limit=5`);
@@ -221,12 +250,12 @@ const renderTabs=cur=>{const unseen=S.news.filter(n=>!n.seen).length;
  return `<a href="#${k}" ${cur==k?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${lbl}${k=="artistas"&&unseen?` <span class="chip t" style="position:absolute;margin:-4px 0 0 28px;padding:0 6px">${unseen}</span>`:""}</a>`}).join("")};
 
 const V={};
-V.hoy=()=>{const p=picks();const verb={r:t("rel"),b:t("born"),d:t("died"),c:t("gig")};
+V.hoy=()=>{wdToday();const p=picks();const verb={r:t("rel"),b:t("born"),d:t("died"),c:t("gig"),s:t("songDate")};
  return `<div class="hero"><h1>${esc(t("picksTitle"))}</h1><p>${esc(fmtDate(todayStr()))} · ${esc(t("picksSub"))}</p></div>
  ${p.map(({r,diff,y})=>{const a=recoAlbum(r);const yrs=new Date().getFullYear()-y;const inBack=S.albums[a.id]?.backlog;
-  const rel=diff==0?t("todayYears")(yrs):diff>0?t("inDays")(diff):t("agoDays")(-diff);
-  return `<article class="reco" data-reco="${esc(a.id)}">${cover(a)}<div><div class="when">${esc(verb[r[0]])} ${esc(fmtDate(r[1]))} · ${esc(rel)}</div>
-  <h3>${esc(r[3])}</h3><div class="small">${esc(r[2])} · ${esc(r[4])}</div><p>${esc(S.lang=="en"?r[6]:r[5])}</p>
+  const rel=r[0]=="s"?(diff==0?t("isToday"):diff>0?t("inDays")(diff):t("agoDays")(-diff)):diff==0?t("todayYears")(yrs):diff>0?t("inDays")(diff):t("agoDays")(-diff);
+  return `<article class="reco" data-reco="${esc(a.id)}">${cover(a)}<div><div class="when">${diff==0?"● ":""}${esc(verb[r[0]])} ${esc(r[0]=="s"?fmtDate(r[1],{day:"numeric",month:"long"}):fmtDate(r[1]))} · ${esc(rel)}</div>
+  <h3>${esc(r[3])}</h3><div class="small">${esc(r[2])} · ${esc(r[4])}</div><p>${esc((S.lang=="en"?r[6]:r[5])||t("wdFallback"))}</p>
   <div class="row"><a class="btn solid sm" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))}</a>
   <button class="btn sm" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}">${esc(inBack?t("saved"):t("save"))}</button>
   <button class="btn sm" data-act="recoOpen" data-k="${esc(a.id)}">${esc(t("open"))}</button></div></div></article>`}).join("")}`};
@@ -537,7 +566,7 @@ addEventListener("hashchange",()=>{lastView="";route()});
 // ---------- Acciones ----------
 const setRating=(a,v)=>{a.rating=a.rating==v?0:v;a.manual=a.rating?true:false;if(!a.manual)a.rating=trackAvg(a);if(a.rating&&!a.logged){a.logged=true;a.listened=a.listened||todayStr();a.backlog=false}commit(a)};
 const resolveReco=async a=>{if(a.mbid&&a.artistId)return;a.resolving=1;try{const rg=await findRG(a.title,a.artist);if(rg){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId;a.type=m.type||a.type;if(!a.tracks?.length){a.tracks=null;a.tracksErr=0}if(S.albums[a.id])persist()}}catch(e){}a.resolving=0;if(location.hash=="#disco-"+a.id)route()};
-const recoFind=id=>{const r=(window.AUDITA_RECOS||[]).find(r=>recoAlbum(r).id==id);return r?recoAlbum(r):null};
+const recoFind=id=>{const r=[...(window.AUDITA_RECOS||[]),...(WDP?.items||[])].find(r=>recoAlbum(r).id==id);return r?recoAlbum(r):null};
 const A={
  recoSave(k){const a=S.albums[k]||recoFind(k);a.backlog=!a.backlog;commit(a);if(a.backlog)toast(t("addedBacklog"));route();resolveReco(a)},
  recoOpen(k){const a=S.albums[k]||tmp[k]||recoFind(k);if(!S.albums[k])tmp[k]=a;if(!a.mbid||!a.artistId)a.resolving=1;location.hash="disco-"+k;resolveReco(a)},

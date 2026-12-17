@@ -2,6 +2,13 @@
 // [tipo, fecha, artista, disco, año del disco, historia ES, historia EN]
 // tipo: r = salió el disco, b = nació, d = murió, c = show histórico
 window.AUDITA_RECOS = [
+["s","2013-11-04","Tan Biónica","Destinología",2013,"En «La melodía de Dios», Chano canta que con vos es 4 de noviembre.","In «La melodía de Dios», Chano sings that with you it's always November 4."],
+["s","1978-09-21","Earth, Wind & Fire","The Best of Earth, Wind & Fire, Vol. 1",1978,"«September» se pregunta si te acordás de la noche del 21 de septiembre. Salió por primera vez en este compilado.","«September» asks if you remember the 21st night of September. It first came out on this compilation."],
+["s","1973-07-04","Bruce Springsteen","The Wild, the Innocent & the E Street Shuffle",1973,"Trae «4th of July, Asbury Park (Sandy)», una noche de verano en la costa de Nueva Jersey.","It has «4th of July, Asbury Park (Sandy)», a summer night on the Jersey Shore."],
+["s","2015-07-04","Sufjan Stevens","Carrie & Lowell",2015,"«Fourth of July» es la canción más dura del disco que escribió tras la muerte de su madre.","«Fourth of July» is the hardest song on the record he wrote after his mother's death."],
+["s","1968-04-04","U2","The Unforgettable Fire",1984,"«Pride (In the Name of Love)» recuerda el asesinato de Martin Luther King, el 4 de abril de 1968.","«Pride (In the Name of Love)» remembers Martin Luther King's assassination on April 4, 1968."],
+["s","1972-01-30","U2","War",1983,"«Sunday Bloody Sunday» habla del Domingo Sangriento de Derry, el 30 de enero de 1972.","«Sunday Bloody Sunday» is about Bloody Sunday in Derry, January 30, 1972."],
+["s","1959-02-03","Don McLean","American Pie",1971,"«American Pie» llama «el día que murió la música» al 3 de febrero de 1959, cuando murió Buddy Holly.","«American Pie» calls February 3, 1959, when Buddy Holly died, «the day the music died»."],
 ["b","1950-01-23","Luis Alberto Spinetta","Artaud",1973,"El Flaco nació en Buenos Aires. Artaud salió con una tapa de forma irregular que no entraba en ninguna batea.","Spinetta was born in Buenos Aires. Artaud came out in an irregular sleeve that fit no record rack."],
 ["r","2025-01-05","Bad Bunny","DeBÍ TiRAR MáS FOToS",2025,"Salió el día de Reyes y convirtió la música jíbara y la salsa en un disco sobre Puerto Rico y lo que se pierde.","Released on Three Kings' Day, it turned jíbaro music and salsa into a record about Puerto Rico and what gets lost."],
 ["b","1947-01-08","David Bowie","Blackstar",2016,"Bowie nació un 8 de enero, y ese mismo día de 2016 publicó Blackstar. Murió dos días después.","Bowie was born on January 8, and on that date in 2016 he released Blackstar. He died two days later."],
