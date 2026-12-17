@@ -8,7 +8,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  searchPh:"Disco, EP o artista",albums:"Discos y EPs",artistsTab:"Artistas",noRes:"No encontré nada con ese nombre.",
  offline:"No pude conectarme con la base de discos (MusicBrainz). En la vista previa la búsqueda no funciona; en la app instalada sí. Mientras tanto podés agregarlo a mano.",
  addManual:"Agregar a mano",follow:"Seguir",following:"Siguiendo",unfollow:"Dejar de seguir",
- towerTitle:"Tu torre",profile:"Perfil",dna:"Tu ADN musical",topArtists:"Tus artistas más escuchados",rec1:"disco",recN:"discos",decades:"Tus décadas",yourYear:"Tu año",yourName:"Tu nombre",editProfile:"Editar perfil",addBio:"Agregá una mini bio",top5:"Tus 5 favoritos",choose:"Elegir",emptyTop5:"Marcá discos como favoritos o elegí tus 5.",last5:"Últimos escuchados",ratings:"Tus puntajes",toListen:"Por escuchar",followed:"Artistas",changePhoto:"Cambiar foto",remove:"Quitar",nameLbl:"Nombre",userLbl:"Usuario",bioLbl:"Mini bio",pickTopSub:"Elegí hasta 5 discos para mostrar en tu perfil.",max5:"Máximo 5 discos",listened:"Escuchados",backlog:"En la bandeja",favs:"Favoritos",
+ towerTitle:"Tu torre",profile:"Perfil",friends:"Amigos",friendsSub:"Lo que escuchan tus amigos: sus puntajes, reseñas y comentarios.",friendsSoonT:"Se activa con las cuentas de usuario.",friendsSoon:"Para ver la actividad de tus amigos cada uno necesita una cuenta en Audita. Estoy preparando esa parte.",ofYourArtists:"de tus artistas",dna:"Tu ADN musical",topArtists:"Tus artistas más escuchados",rec1:"disco",recN:"discos",decades:"Tus décadas",yourYear:"Tu año",yourName:"Tu nombre",editProfile:"Editar perfil",addBio:"Agregá una mini bio",top5:"Tus 5 favoritos",choose:"Elegir",emptyTop5:"Marcá discos como favoritos o elegí tus 5.",last5:"Últimos escuchados",ratings:"Tus puntajes",toListen:"Por escuchar",followed:"Artistas",changePhoto:"Cambiar foto",remove:"Quitar",nameLbl:"Nombre",userLbl:"Usuario",bioLbl:"Mini bio",pickTopSub:"Elegí hasta 5 discos para mostrar en tu perfil.",max5:"Máximo 5 discos",listened:"Escuchados",backlog:"En la bandeja",favs:"Favoritos",
  thisYear:"este año",avgLbl:"promedio",favCount:"favoritos",emptyListened:"Todavía no puntuaste ningún disco. Buscá uno o arrancá por las recomendaciones de hoy.",
  emptyBacklog:"Nada en la bandeja. Guardá discos para escuchar después.",emptyFavs:"Marcá tus discos favoritos con el corazón.",
  yourRating:"Tu puntaje",tracks:"Canciones",tracksAvg:"Promedio de canciones",usingAvg:"Se usa el promedio",usingManual:"Usás tu propio puntaje",backToAvg:"Usar el promedio",
@@ -38,7 +38,7 @@ en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",
  searchPh:"Album, EP or artist",albums:"Albums & EPs",artistsTab:"Artists",noRes:"Nothing found with that name.",
  offline:"Couldn't reach the record database (MusicBrainz). Search doesn't work in the preview, only in the installed app. You can add it by hand meanwhile.",
  addManual:"Add by hand",follow:"Follow",following:"Following",unfollow:"Unfollow",
- towerTitle:"Your tower",profile:"Profile",dna:"Your music DNA",topArtists:"Your most listened artists",rec1:"record",recN:"records",decades:"Your decades",yourYear:"Your year",yourName:"Your name",editProfile:"Edit profile",addBio:"Add a short bio",top5:"Your top 5",choose:"Choose",emptyTop5:"Mark records as favorites or choose your 5.",last5:"Recently listened",ratings:"Your ratings",toListen:"To listen",followed:"Artists",changePhoto:"Change photo",remove:"Remove",nameLbl:"Name",userLbl:"Username",bioLbl:"Short bio",pickTopSub:"Pick up to 5 records to show on your profile.",max5:"5 records max",listened:"Listened",backlog:"On deck",favs:"Favorites",
+ towerTitle:"Your tower",profile:"Profile",friends:"Friends",friendsSub:"What your friends are listening to: their ratings, reviews and comments.",friendsSoonT:"Turns on with user accounts.",friendsSoon:"To see your friends' activity everyone needs an Audita account. That part is in progress.",ofYourArtists:"from your artists",dna:"Your music DNA",topArtists:"Your most listened artists",rec1:"record",recN:"records",decades:"Your decades",yourYear:"Your year",yourName:"Your name",editProfile:"Edit profile",addBio:"Add a short bio",top5:"Your top 5",choose:"Choose",emptyTop5:"Mark records as favorites or choose your 5.",last5:"Recently listened",ratings:"Your ratings",toListen:"To listen",followed:"Artists",changePhoto:"Change photo",remove:"Remove",nameLbl:"Name",userLbl:"Username",bioLbl:"Short bio",pickTopSub:"Pick up to 5 records to show on your profile.",max5:"5 records max",listened:"Listened",backlog:"On deck",favs:"Favorites",
  thisYear:"this year",avgLbl:"average",favCount:"favorites",emptyListened:"You haven't rated any records yet. Search one or start with today's picks.",
  emptyBacklog:"Nothing on deck. Save records to listen later.",emptyFavs:"Mark your favorite records with the heart.",
  yourRating:"Your rating",tracks:"Tracks",tracksAvg:"Track average",usingAvg:"Using the average",usingManual:"Using your own rating",backToAvg:"Use the average",
@@ -249,15 +249,16 @@ const fillRecoCovers=async()=>{if(recoBusy)return;recoBusy=true;S.recoMB=S.recoM
 // ---------- Vistas ----------
 const ICONS={hoy:'<path d="M4 7h16M4 12h16M4 17h10"/>',buscar:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
  perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
- artistas:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+ amigos:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5M15 15c2.8 0 5 1.6 6 4.5"/>',
  shows:'<path d="M4 7a2 2 0 0 0 0 4v6h16v-6a2 2 0 0 0 0-4V5H4z"/><path d="M14 5v12" stroke-dasharray="2 2"/>'};
 const renderTabs=cur=>{const unseen=S.news.filter(n=>!n.seen).length;
- $("tabs").innerHTML=["hoy","buscar","perfil","artistas","shows"].map(k=>{const lbl={hoy:t("today"),buscar:t("search"),perfil:t("profile"),artistas:t("artists"),shows:t("shows")}[k];
- return `<a href="#${k}" ${cur==k?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${lbl}${k=="artistas"&&unseen?` <span class="chip t" style="position:absolute;margin:-4px 0 0 28px;padding:0 6px">${unseen}</span>`:""}</a>`}).join("")};
+ $("tabs").innerHTML=["hoy","buscar","amigos","shows","perfil"].map(k=>{const lbl={hoy:t("today"),buscar:t("search"),perfil:t("profile"),amigos:t("friends"),artistas:t("artists"),shows:t("shows")}[k];
+ return `<a href="#${k}" ${cur==k?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${lbl}${k=="perfil"&&unseen?` <span class="chip t" style="position:absolute;margin:-4px 0 0 28px;padding:0 6px">${unseen}</span>`:""}</a>`}).join("")};
 
 const V={};
 V.hoy=()=>{wdToday();const p=picks();const verb={r:t("rel"),b:t("born"),d:t("died"),c:t("gig"),s:t("songDate")};
- return `<div class="hero"><h1>${esc(t("picksTitle"))}</h1><p>${esc(fmtDate(todayStr()))} · ${esc(t("picksSub"))}</p></div>
+ const nn=S.news.filter(n=>!n.seen).length;
+ return `${nn?`<a class="note" href="#artistas" style="display:block;text-decoration:none;color:inherit;margin-top:8px"><b>${esc(t("newsFound")(nn))}</b> ${esc(t("ofYourArtists"))} ›</a>`:""}<div class="hero"><h1>${esc(t("picksTitle"))}</h1><p>${esc(fmtDate(todayStr()))} · ${esc(t("picksSub"))}</p></div>
  ${p.map(({r,diff,y})=>{const a=recoAlbum(r);const yrs=new Date().getFullYear()-y;const inBack=S.albums[a.id]?.backlog;
   const rel=r[0]=="s"?(diff==0?t("isToday"):diff>0?t("inDays")(diff):t("agoDays")(-diff)):diff==0?t("todayYears")(yrs):diff>0?t("inDays")(diff):t("agoDays")(-diff);
   return `<article class="reco" data-reco="${esc(a.id)}">${cover(a)}<div><div class="when">${diff==0?"● ":""}${esc(verb[r[0]])} ${esc(r[0]=="s"?fmtDate(r[1],{day:"numeric",month:"long"}):fmtDate(r[1]))} · ${esc(rel)}</div>
@@ -271,7 +272,7 @@ V.buscar=()=>`<h1>${esc(t("search"))}</h1>
  <form id="sform" class="row" style="flex-wrap:nowrap"><input type="search" id="q" placeholder="${esc(t("searchPh"))}" value="${esc(searchQ)}" autocomplete="off" enterkeyhint="search"><button class="btn dark">${esc(t("search"))}</button></form>
  <div class="seg"><button data-act="smode" data-k="rg" aria-pressed="${searchMode=="rg"}">${esc(t("albums"))}</button><button data-act="smode" data-k="ar" aria-pressed="${searchMode=="ar"}">${esc(t("artistsTab"))}</button><button data-act="smode" data-k="ge" aria-pressed="${searchMode=="ge"}">${esc(t("genresTab"))}</button></div>
  <div id="sres">${searchHTML()}</div>
- ${searchMode=="ge"?"":`<p><button class="btn" data-act="manual">${esc(t("addManual"))}</button>`}${searchMode=="ar"&&searchQ?` <button class="btn" data-act="followName">${esc(t("followByName"))}: ${esc(searchQ)}</button>`:""}${searchMode=="ge"?"":"</p>"}`;
+ ${searchMode=="ar"&&!searchQ?`<p><a class="btn dark" href="#top">${esc(t("exploreTop"))} ›</a></p>`:""}${searchMode=="ge"?"":`<p><button class="btn" data-act="manual">${esc(t("addManual"))}</button>`}${searchMode=="ar"&&searchQ?` <button class="btn" data-act="followName">${esc(t("followByName"))}: ${esc(searchQ)}</button>`:""}${searchMode=="ge"?"":"</p>"}`;
 const searchHTML=()=>{if(searchMode=="ge")return `<div class="row" style="gap:8px;margin-top:6px">${genreMatches(searchQ).map(gchip).join("")||`<p class="sub">${esc(t("noRes"))}</p>`}</div>`;if(searchErr)return `<div class="note">${esc(t("offline"))}</div>`;if(searchRes==="…")return `<p class="sub">${esc(t("checking"))}</p>`;
  if(!searchRes)return "";if(!searchRes.length)return `<p class="sub">${esc(t("noRes"))}</p>`;
  if(searchMode=="rg")return `<div class="list">${searchRes.map(a=>itemHTML(a)).join("")}</div>`;
@@ -291,6 +292,8 @@ const doSearch=async()=>{searchErr=false;if(searchMode=="ge"){try{await loadGenr
 let towerMode="backlog";
 let starF=null;
 const profTabs=["backlog","listened","favs","followed"];
+V.amigos=()=>`<h1>${esc(t("friends"))}</h1><p class="sub">${esc(t("friendsSub"))}</p>
+ <div class="empty" style="text-align:left"><b>${esc(t("friendsSoonT"))}</b><br>${esc(t("friendsSoon"))}</div>`;
 V.perfil=()=>{const P=S.profile||{};const all=Object.values(S.albums);const y=String(new Date().getFullYear());
  const logged=all.filter(a=>a.logged||a.rating).sort((a,b)=>(b.listened||"").localeCompare(a.listened||"")||(b.updated||0)-(a.updated||0));
  const rated=logged.filter(a=>a.rating);const avg=rated.length?rated.reduce((s,a)=>s+a.rating,0)/rated.length:0;
@@ -302,7 +305,7 @@ V.perfil=()=>{const P=S.profile||{};const all=Object.values(S.albums);const y=St
  const steps=[.5,1,1.5,2,2.5,3,3.5,4,4.5,5];const cnt=steps.map(v=>logged.filter(a=>a.rating==v).length);const mx=Math.max(1,...cnt);
  const shelf=(L,emptyK)=>L.length?`<div class="shelf">${L.map(a=>`<a href="#disco-${esc(a.id)}" class="dcell">${cover(a)}${a.rating?`<div class="small" style="color:var(--tomInk);font-weight:700">★ ${fmtNum(a.rating)}</div>`:""}</a>`).join("")}${Array(5-L.length).fill('<div class="cover ghost"></div>').join("")}</div>`:`<p class="small">${esc(t(emptyK))}</p>`;
  let body="";
- if(towerMode=="followed")body=ars.length?`<div class="list">${ars.map(ar=>{const c=AC[ar.mbid];return `<a class="item" style="grid-template-columns:56px minmax(0,1fr) auto" href="${ar.mbid?"#artista-"+esc(ar.mbid):"#artistas"}">${artPhoto({name:ar.name,img:c?.img,spImg:c?.spImg})}<div><div class="t">${esc(ar.name)}</div></div><span class="chev">›</span></a>`}).join("")}</div>`:`<div class="empty">${esc(t("noArtists"))}</div>`;
+ if(towerMode=="followed")body=`<p><a class="btn sm dark" href="#artistas">${esc(t("news"))}${S.news.some(n=>!n.seen)?` · ${S.news.filter(n=>!n.seen).length}`:""} ›</a> <a class="btn sm" href="#top">${esc(t("exploreTop"))} ›</a></p>`+(ars.length?`<div class="list">${ars.map(ar=>{const c=AC[ar.mbid];return `<a class="item" style="grid-template-columns:56px minmax(0,1fr) auto" href="${ar.mbid?"#artista-"+esc(ar.mbid):"#artistas"}">${artPhoto({name:ar.name,img:c?.img,spImg:c?.spImg})}<div><div class="t">${esc(ar.name)}</div></div><span class="chev">›</span></a>`}).join("")}</div>`:`<div class="empty">${esc(t("noArtists"))}</div>`);
  else{const base=lists[towerMode];const L=starF===null?base:base.filter(a=>starF==0?!a.rating:a.rating==starF);
   const em={listened:"emptyListened",backlog:"emptyBacklog",favs:"emptyFavs"}[towerMode];
   body=`${starF!==null?`<div class="row" style="gap:6px;margin:4px 0"><span class="small">${esc(t("showing"))} ${starF?"★ "+fmtNum(starF):esc(t("noStars"))} · ${L.length}</span><button class="chip2" data-act="starF" data-v="-1">${esc(t("allStars"))} ✕</button></div>`:""}
@@ -650,7 +653,7 @@ const confirmDlg=(q,act,k)=>openDlg(`<h3 style="margin-bottom:14px">${esc(q)}</h
 const cur=()=>{const h=location.hash.slice(1)||"hoy";return h=="torre"?"perfil":h.startsWith("disco-")?"disco":h.startsWith("artista-")?"artista":h.startsWith("genero-")?"genero":h};
 const route=()=>{const h=location.hash.slice(1)||"hoy";const c=cur();document.documentElement.lang=S.lang;$("gear").setAttribute("aria-label",t("settings"));
  const y=c==lastView?scrollY:0;
- $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):c=="artista"?V.artista(h.slice(8)):c=="genero"?V.genero(h.slice(7)):(V[c]||V.hoy)();renderTabs(c=="disco"?"perfil":c=="artista"||c=="top"?"artistas":c=="genero"?"buscar":c);if(c=="hoy")fillRecoCovers();if(c=="disco"){const j=$("jc");if(j&&!j.classList.contains("open"))setTimeout(()=>j.classList.add("open"),350)}else openedId="";
+ $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):c=="artista"?V.artista(h.slice(8)):c=="genero"?V.genero(h.slice(7)):(V[c]||V.hoy)();renderTabs(c=="disco"?"perfil":c=="artista"||c=="top"||c=="artistas"?"perfil":c=="genero"?"buscar":c);if(c=="hoy")fillRecoCovers();if(c=="disco"){const j=$("jc");if(j&&!j.classList.contains("open"))setTimeout(()=>j.classList.add("open"),350)}else openedId="";
  if(c!=lastView)scrollTo(0,0);else scrollTo(0,y);lastView=c};
 let lastView="";
 addEventListener("hashchange",()=>{lastView="";route()});
