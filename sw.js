@@ -1,4 +1,4 @@
-const C="audita-v31";const SHELL=["./","index.html","app.js","recos.js","venues.js","vendor/supabase.js","manifest.webmanifest","icons/icon-192.png","icons/apple-touch-icon.png"];
+const C="audita-v32";const SHELL=["./","index.html","js/01-textos.js","js/02-estado.js","js/03-hoy.js","js/04-vistas.js","js/05-artistas.js","js/06-acciones.js","js/07-cuentas.js","js/08-comunidad.js","js/09-p0.js","js/10-p1.js","js/11-p2.js","js/12-inicio.js","fonts/fonts.css","fonts/Inter-latin-85f3b6.woff2","fonts/InstrumentSerif-latin-99cc6e.woff2","fonts/InstrumentSerif-latin-a20ac7.woff2","recos.js","venues.js","vendor/supabase.js","manifest.webmanifest","icons/icon-192.png","icons/apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;

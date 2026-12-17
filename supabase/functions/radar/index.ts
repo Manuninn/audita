@@ -66,5 +66,25 @@ Deno.serve(async (req) => {
       catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) await sb.from("push_subs").delete().eq("endpoint", s.endpoint); }
     }
   }
-  return new Response(JSON.stringify({ checked: batch?.length || 0, found: found.length, fresh, sent }), { headers: { "Content-Type": "application/json" } });
+  // shows anunciados (los carga la tarea semanal): avisar a quien sigue al artista y tiene esa zona
+  let shows = 0;
+  const { data: ann } = await sb.from("show_alerts").select("id,artist,artist_key,date,venue,city,zone").eq("pushed", false).gte("date", today.toISOString().slice(0, 10)).limit(40);
+  for (const s of ann || []) {
+    await sb.from("show_alerts").update({ pushed: true }).eq("id", s.id);
+    const users = [...(byKey.get(s.artist_key)?.users || [])];
+    if (!users.length) continue;
+    const { data: profs } = await sb.from("profiles").select("id,zones").in("id", users);
+    const ok = (profs || []).filter((p) => !s.zone || (p.zones || []).includes(s.zone)).map((p) => p.id);
+    if (!ok.length) continue;
+    const { data: subs } = await sb.from("push_subs").select("endpoint,p256dh,auth,lang").in("user_id", ok);
+    const d = new Date(s.date + "T12:00:00Z");
+    for (const x of subs || []) {
+      const en = x.lang === "en";
+      const when = d.toLocaleDateString(en ? "en-US" : "es-AR", { day: "numeric", month: "long", timeZone: "UTC" });
+      const payload = { title: en ? `${s.artist} announced a show` : `${s.artist} anunció un show`, body: `${when} · ${[s.venue, s.city].filter(Boolean).join(", ")}`, url: "https://manuninn.github.io/audita/#shows" };
+      try { await webpush.sendNotification({ endpoint: x.endpoint, keys: { p256dh: x.p256dh, auth: x.auth } }, JSON.stringify(payload), { TTL: 86400 }); shows++; }
+      catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) await sb.from("push_subs").delete().eq("endpoint", x.endpoint); }
+    }
+  }
+  return new Response(JSON.stringify({ checked: batch?.length || 0, found: found.length, fresh, sent, shows }), { headers: { "Content-Type": "application/json" } });
 });

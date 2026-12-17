@@ -201,3 +201,10 @@ grant execute on function public.popular_reviews(int, int) to authenticated;
 -- daily_picks, artist_follows + radar (Edge Function radar, cron horario).
 -- Recordatorio: cada tabla nueva necesita GRANT explícito.
 -- ============================================================
+
+-- ============================================================
+-- Parte 7 (P2, 17 dic 2026): ver supabase/p2.sql
+-- profiles.zones, akey(), show_alerts (la llena una tarea semanal de Claude con búsqueda web),
+-- my_show_alerts(). La función radar avisa por push los shows nuevos a quien sigue al artista en esa zona.
+-- Re-escuchas (plays) y colección física (own) viajan dentro de logs.data, sin columnas nuevas.
+-- ============================================================

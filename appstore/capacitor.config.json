@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.manuninn.audita",
+  "appName": "Audita: Music Diary",
+  "webDir": "www",
+  "server": { "iosScheme": "https", "hostname": "manuninn.github.io" },
+  "ios": { "contentInset": "never", "backgroundColor": "#F3ECDF" }
+}

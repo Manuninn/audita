@@ -1,0 +1,7 @@
+{
+  "name": "audita-tests",
+  "private": true,
+  "description": "Pruebas de punta a punta de Audita (Chrome sin pantalla + Supabase simulado)",
+  "scripts": { "test": "node run.js" },
+  "dependencies": { "puppeteer-core": "^23.11.1" }
+}

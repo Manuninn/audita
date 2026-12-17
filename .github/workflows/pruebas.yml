@@ -1,0 +1,30 @@
+name: Pruebas
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Revisar sintaxis
+        run: for f in js/*.js recos.js venues.js sw.js; do node --check "$f"; done
+      - name: Instalar
+        run: cd test && npm install --no-audit --no-fund
+      - name: Servir el sitio
+        run: python3 -m http.server 8765 >/dev/null 2>&1 &
+      - name: Pruebas en Chrome
+        env:
+          CHROME: /usr/bin/google-chrome
+          SHOTS: ${{ runner.temp }}
+        run: cd test && npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas
+          path: ${{ runner.temp }}/*.png
