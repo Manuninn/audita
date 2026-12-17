@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>Audita</title>
-<meta name="claude:search" content="Audita is a music diary app, like Letterboxd for albums. You rate albums and EPs with half stars, rate single tracks, write reviews, keep a listen-later list and favorites, follow artists for new releases and shows, log the concerts you went to, and get five daily album picks tied to music history anniversaries. Cream, tomato red and ink colors with a CD jewel case look.">
+<meta name="description" content="Audita es tu diario de discos: puntuá álbumes con medias estrellas, escribí reseñas, armá tu lista para escuchar, seguí a tus artistas y mirá qué escuchan tus amigos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Audita">
+<meta property="og:title" content="Audita · Tu diario de discos">
+<meta property="og:description" content="Puntuá, reseñá y descubrí música con amigos. Un diario de discos con estética de CD.">
+<meta property="og:url" content="https://manuninn.github.io/audita/">
+<meta property="og:image" content="https://manuninn.github.io/audita/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Audita: una caja de CD color tomate con una a cursiva">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audita · Tu diario de discos">
+<meta name="twitter:description" content="Puntuá, reseñá y descubrí música con amigos.">
+<meta name="twitter:image" content="https://manuninn.github.io/audita/icons/og.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3ECDF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141216" media="(prefers-color-scheme: dark)">
@@ -236,12 +250,20 @@ input[type=email],input[type=password]{width:100%;font-size:16px;padding:12px 14
 .yhero{background:var(--tom);color:#17161A;border-radius:24px;padding:20px;margin:4px 0 14px}.yhero h1{margin:4px 0;font-size:clamp(36px,10vw,48px);line-height:1}.yhero p{margin:0;font-size:14px}.yhero select{width:auto;min-height:32px;padding:2px 8px;background:rgba(255,255,255,.5);border:0;color:#17161A;font-weight:700}
 .ystats b{font-size:34px}.ytop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.ytop .dcell{position:relative}.yrk{position:absolute;z-index:2;top:-8px;left:-6px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px/24px var(--sans);text-align:center}
 .yfacts{display:grid;gap:10px;margin-top:18px}.yfacts div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid}.yfacts span{font-size:12px;color:var(--soft);font-weight:600}.yfacts b{font:italic 30px/1.15 var(--serif);overflow-wrap:anywhere}.yfacts i{font-style:normal;font-size:13px;color:var(--soft)}
+header.top .home{display:flex;align-items:center;gap:10px;flex:1;color:inherit;text-decoration:none}
+nav.tabs a{position:relative}.tbadge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--tom);color:#17161A;font:700 11px/18px var(--sans);text-align:center}
+.savedtick{display:inline-block;font-size:12px;font-weight:600;color:var(--soft);opacity:0;transition:opacity .25s;margin-top:4px}.savedtick.on{opacity:1}
+.jc .front,.jc .base{cursor:pointer}.jc .front:focus-visible,.jc .base:focus-visible{outline:2px solid var(--tom);outline-offset:3px}
+.jc:not(.open) .front::after{content:"";position:absolute;right:8px;bottom:8px;width:10px;height:10px;border-radius:50%;background:rgba(243,236,223,.85);box-shadow:0 0 0 3px rgba(23,22,26,.25);z-index:3;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.6}}
+.lbanner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-decoration:none;color:inherit;margin:8px 0 4px}.lbanner .chev{color:var(--tomInk);font-weight:700;font-size:22px}
+@media (max-width:390px){.racts{gap:6px}.racts .btn{font-size:13px;padding:8px 4px;min-height:40px}}
+@media (max-width:340px){.racts{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <header class="top">
-  <img src="icons/icon-192.png" alt="">
-  <div class="wm">audita</div>
+  <a class="home" href="#hoy" id="homelink" aria-label="Audita, ir a Hoy"><img src="icons/icon-192.png" alt=""><span class="wm">audita</span></a>
   <button class="iconbtn" id="gear" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <main id="app"><p class="sub">Cargando…</p></main>

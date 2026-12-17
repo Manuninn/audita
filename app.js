@@ -2,7 +2,7 @@
 // ---------- Textos (castellano / inglés) ----------
 const TX = {
 es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",settings:"Ajustes",
- picksTitle:"Cinco discos para hoy",saveShort:"Guardar",picksSub:"Discos que salieron, artistas que nacieron, shows y canciones que tienen que ver con la fecha de hoy.",
+ picksTitle:"Cinco discos para hoy",savedTick:"Guardado ✓",jcOpen:"Abrir la caja",jcClose:"Cerrar la caja",localOnly:"Tus discos viven solo en este teléfono.",localCta:"Creá una cuenta o entrá para guardarlos en la nube y ver a tus amigos.",saveShort:"Guardar",picksSub:"Discos que salieron, artistas que nacieron, shows y canciones que tienen que ver con la fecha de hoy.",
  listen:"Escuchar",save:"Guardar para después",saved:"En la bandeja",open:"Puntuar",
  rel:"Salió el",born:"Nació el",died:"Murió el",gig:"Fue el",todayYears:n=>`hoy se cumplen ${n} años`,inDays:n=>n==1?"mañana":`en ${n} días`,agoDays:n=>n==1?"ayer":`hace ${n} días`,
  searchPh:"Disco, EP o artista",albums:"Discos y EPs",artistsTab:"Artistas",noRes:"No encontré nada con ese nombre.",
@@ -32,7 +32,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  credits:"Datos de discos: MusicBrainz y Cover Art Archive.",savedT:"Guardado",followedT:"Siguiendo a",addedBacklog:"Guardado en la bandeja",
  newsFound:n=>n==1?"1 lanzamiento nuevo":`${n} lanzamientos nuevos`,back:"Volver"},
 en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",settings:"Settings",
- picksTitle:"Five records for today",saveShort:"Save",picksSub:"Records released, artists born, shows and songs tied to today's date.",
+ picksTitle:"Five records for today",savedTick:"Saved ✓",jcOpen:"Open the case",jcClose:"Close the case",localOnly:"Your records live only on this phone.",localCta:"Sign up or log in to back them up and see your friends.",saveShort:"Save",picksSub:"Records released, artists born, shows and songs tied to today's date.",
  listen:"Listen",save:"Save for later",saved:"On deck",open:"Rate",
  rel:"Released",born:"Born",died:"Died",gig:"Played",todayYears:n=>`${n} years ago today`,inDays:n=>n==1?"tomorrow":`in ${n} days`,agoDays:n=>n==1?"yesterday":`${n} days ago`,
  searchPh:"Album, EP or artist",albums:"Albums & EPs",artistsTab:"Artists",noRes:"Nothing found with that name.",
@@ -258,7 +258,7 @@ const ICONS={hoy:'<path d="M4 7h16M4 12h16M4 17h10"/>',buscar:'<circle cx="11" c
  shows:'<path d="M4 7a2 2 0 0 0 0 4v6h16v-6a2 2 0 0 0 0-4V5H4z"/><path d="M14 5v12" stroke-dasharray="2 2"/>'};
 const renderTabs=cur=>{const unseen=S.news.filter(n=>!n.seen).length;
  $("tabs").innerHTML=["hoy","buscar","amigos","shows","perfil"].map(k=>{const lbl={hoy:t("today"),buscar:t("search"),perfil:t("profile"),amigos:t("friends"),artistas:t("artists"),shows:t("shows")}[k];
- return `<a href="#${k}" ${cur==k?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${lbl}${k=="amigos"&&typeof unseenC=="function"&&unseenC()?` <span class="chip t" style="position:absolute;margin:-4px 0 0 28px;padding:0 6px">${unseenC()}</span>`:""}${k=="perfil"&&unseen?` <span class="chip t" style="position:absolute;margin:-4px 0 0 28px;padding:0 6px">${unseen}</span>`:""}</a>`}).join("")};
+ return `<a href="#${k}" ${cur==k?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${lbl}${k=="amigos"&&typeof unseenC=="function"&&unseenC()?`<span class="tbadge">${unseenC()}</span>`:""}${k=="perfil"&&unseen?`<span class="tbadge">${unseen}</span>`:""}</a>`}).join("")};
 
 const V={};
 V.hoy=()=>{wdToday();const p=picks();const verb={r:t("rel"),b:t("born"),d:t("died"),c:t("gig"),s:t("songDate")};
@@ -306,9 +306,7 @@ const doSearch=async()=>{searchErr=false;if(searchMode=="ge"){try{await loadGenr
 let towerMode="backlog";
 let starF=null;
 const profTabs=["backlog","listened","favs","followed"];
-V.amigos=()=>`<h1>${esc(t("friends"))}</h1><p class="sub">${esc(t("friendsSub"))}</p>
- <div class="empty" style="text-align:left"><b>${esc(t("friendsSoonT"))}</b><br>${esc(t("friendsSoon"))}</div>`;
-V.perfil=()=>{if(!ME)return `<h1>${esc(t("profile"))}</h1><p class="sub">${esc(t("profileLocked"))}</p>${authHash||!authReady?`<p class="sub">${esc(t("loading"))}</p>`:SB?authHTML():`<div class="empty">${esc(t("friendsOff"))}</div>`}`;const P=S.profile||{};const all=Object.values(S.albums);const y=String(new Date().getFullYear());
+V.perfil=()=>{const P=S.profile||{};const banner=!ME&&authReady&&!authHash?`<a class="note lbanner" href="#amigos"><span><b>${esc(t("localOnly"))}</b> ${esc(t("localCta"))}</span><span class="chev">›</span></a>`:"";const all=Object.values(S.albums);const y=String(new Date().getFullYear());
  const logged=all.filter(a=>a.logged||a.rating).sort((a,b)=>(b.listened||"").localeCompare(a.listened||"")||(b.updated||0)-(a.updated||0));
  const rated=logged.filter(a=>a.rating);const avg=rated.length?rated.reduce((s,a)=>s+a.rating,0)/rated.length:0;
  const favs=all.filter(a=>a.fav).sort((a,b)=>(b.rating||0)-(a.rating||0));
@@ -324,7 +322,7 @@ V.perfil=()=>{if(!ME)return `<h1>${esc(t("profile"))}</h1><p class="sub">${esc(t
   const em={listened:"emptyListened",backlog:"emptyBacklog",favs:"emptyFavs"}[towerMode];
   body=`${starF!==null?`<div class="row" style="gap:6px;margin:4px 0"><span class="small">${esc(t("showing"))} ${starF?"★ "+fmtNum(starF):esc(t("noStars"))} · ${L.length}</span><button class="chip2" data-act="starF" data-v="-1">${esc(t("allStars"))} ✕</button></div>`:""}
   ${L.length?`<div class="list">${L.map(a=>itemHTML(a,towerMode=="listened"&&a.listened?`<div style="text-align:right">${a.rating?`<span class="chip t">★ ${fmtNum(a.rating)}</span>`:""}<div class="small">${esc(fmtDate(a.listened,{day:"numeric",month:"short"}))}</div></div>`:"")).join("")}</div>`:`<div class="empty">${esc(t(em))}</div>`}`}
- return `<section class="phead">
+ return `${banner}<section class="phead">
   <button class="pav" data-act="editProfile" aria-label="${esc(t("editProfile"))}">${P.photo?`<img alt="" src="${esc(P.photo)}">`:`<span>${esc((P.name||P.user||"a").charAt(0))}</span>`}</button>
   <div><h1>${esc(P.name||t("yourName"))}</h1><div class="handle">@${esc(P.user||"usuario")}</div></div>
   <button class="btn sm" data-act="editProfile">${esc(t("edit"))}</button></section>
@@ -371,10 +369,10 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  if(a.spid&&!a.spDone)spDetails(a);else if(a.itid&&!a.mbid&&!a.itDone)itDetails(a);else if(a.mbid&&!a.info&&!a.tracksErr&&!a.loading)loadDetails(a).then(()=>{if(location.hash=="#disco-"+id)route()});else if(a.info?.wd&&!a.info.wiki)loadWiki(a);
  const tr=a.tracks;
  const ratedN=(tr||[]).filter(x=>x.r).length;const wasOpen=openedId==a.id;openedId=a.id;
- const jc=`<div class="jc ${wasOpen?"open still":""}" id="jc"><div class="stage">
-  <div class="base"><div class="tray"><div class="cd">${(()=>{const src=a.img||(a.mbid?`https://coverartarchive.org/release-group/${a.mbid}/front-500`:"");const [bg,fg]=PAL[hash((a.title||"")+(a.artist||""))%PAL.length];
+ const jc=`<div class="jc ${wasOpen&&jcClosed!=a.id?"open still":""}" id="jc" data-id="${esc(a.id)}"><div class="stage">
+  <div class="base" data-act="jcToggle" role="button" tabindex="0" aria-label="${esc(t("jcClose"))}"><div class="tray"><div class="cd">${(()=>{const src=a.img||(a.mbid?`https://coverartarchive.org/release-group/${a.mbid}/front-500`:"");const [bg,fg]=PAL[hash((a.title||"")+(a.artist||""))%PAL.length];
    return `<div class="cdface" style="background:${bg};color:${fg}"><b>${esc((a.title||"?").charAt(0))}</b>${src?`<img alt="" src="${esc(src)}" onerror="this.remove()">`:""}</div><i class="cdshine"></i><i class="cdhub"></i>`})()}</div></div></div>
-  <div class="lid"><div class="face front">${cover(a,500)}<i class="sheen"></i></div>
+  <div class="lid"><div class="face front" data-act="jcToggle" role="button" tabindex="0" aria-label="${esc(t("jcOpen"))}">${cover(a,500)}<i class="sheen"></i></div>
   <a class="face back" href="#librito" data-act="toBooklet"><div class="bk-t">${esc(t("booklet"))}</div><div class="bk-s">${esc(a.title)}</div>
    <ol>${(tr||[]).slice(0,8).map(x=>`<li><span>${esc(x.title)}</span>${x.r?`<b>★${fmtNum(x.r)}</b>`:""}</li>`).join("")}</ol>
    <div class="bk-f">${tr&&tr.length?`${ratedN}/${tr.length} ${esc(t("rated"))} · `:""}${esc(t("openBooklet"))} →</div></a></div></div></div>`;
@@ -383,7 +381,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  <div class="row" style="justify-content:center"><a class="btn solid" href="${esc(listenURL(a.artist,a.title,a.spid))}" target="_blank" rel="noopener">${esc(t("listen"))} · ${esc(platName())}</a>
  ${a.artistId?`<button class="btn" data-act="follow" data-k="${esc(a.artistId)}" data-n="${esc(a.artist)}" aria-pressed="${followed?"true":"false"}">${esc(followed?t("following"):t("follow"))}</button>`:""}</div></div>
  ${miniArtist(a)}
- <section class="panel"><h3>${esc(t("yourRating"))}</h3><div class="row" style="justify-content:space-between">${stars(a.rating||0,"rate",a.id)}<span class="big">${a.rating?fmtNum(a.rating):"–"}</span></div>
+ <section class="panel" id="rpanel"><h3>${esc(t("yourRating"))}</h3><div class="row" style="justify-content:space-between">${stars(a.rating||0,"rate",a.id)}<span class="big">${a.rating?fmtNum(a.rating):"–"}</span></div>
  <div class="avg">${avg?`<span>${esc(t("tracksAvg"))}: <b>${fmtNum(avg)}</b> · ${esc(a.manual?t("usingManual"):t("usingAvg"))}</span>${a.manual?`<button class="btn sm" data-act="useAvg" data-k="${esc(a.id)}">${esc(t("backToAvg"))}</button>`:""}`:`<span>${esc(t("noTracksAvg"))}</span>`}</div>
  <div class="row" style="margin-top:12px"><button class="btn sm" data-act="logged" data-k="${esc(a.id)}" aria-pressed="${a.logged?"true":"false"}">${esc(a.logged?t("listenedChip"):t("markListened"))}</button>
  <button class="btn sm" data-act="backlog" data-k="${esc(a.id)}" aria-pressed="${a.backlog?"true":"false"}">${esc(a.backlog?t("saved"):t("save"))}</button>
@@ -393,15 +391,15 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  ${communityHTML(a)}
  ${fichaHTML(a)}
  <section class="booklet" id="librito"><h2>${esc(t("booklet"))}</h2><p class="small">${esc(t("bookletSub"))}</p>
- ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}</span>${stars(x.r||0,"trate",a.id+"|"+i,"mini")}
+ ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}</span><span class="tst" id="tst${i}">${stars(x.r||0,"trate",a.id+"|"+i,"mini")}</span>
   ${`<div class="tmeta">${[msLen(x.len),x.writers?.length?esc(t("wrote"))+" "+esc(x.writers.join(", ")):"",x.prod?.length?esc(t("prodBy"))+" "+esc(x.prod.join(", ")):"",...(x.samples||[]).map(sm=>`<span class="smp">${esc(t("samples"))}: ${esc(sm.title)} · ${esc(sm.artist)}</span>`)].filter(Boolean).join(" · ")}${x.len||x.writers?.length||x.prod?.length?" · ":""}<a href="${esc(wsURL(a.artist,x.title))}" target="_blank" rel="noopener">WhoSampled</a> · <a href="${esc(geniusURL(a.artist,x.title))}" target="_blank" rel="noopener">Genius</a></div>`}
   <details class="tn" ${x.note?"open":""}><summary>✎ ${esc(t("trackNote"))}</summary><textarea class="tnote" data-k="${esc(a.id+"|"+i)}" placeholder="${esc(t("trackNotePh"))}">${esc(x.note||"")}</textarea></details></div>`).join("")
   :(a.mbid&&!a.info&&!a.tracksErr)||a.resolving||(a.spid&&!a.spDone)?`<p class="sub">${esc(t("loadingTracks"))}</p>`
   :`<p class="small">${esc(t("noTracks"))}</p><details class="tn"><summary>✎ ${esc(t("pasteTracks"))}</summary><textarea id="tpaste" aria-label="${esc(t("pasteTracks"))}"></textarea><p><button class="btn sm" data-act="saveTracks" data-k="${esc(a.id)}">${esc(t("saveTracks"))}</button></p></details>`}
  </section>
- ${saved?`<p><button class="btn sm" data-act="delAlbum" data-k="${esc(a.id)}">${esc(t("del"))}</button></p>`:""}</div>`};
+ <div id="delp">${saved?`<p><button class="btn sm" data-act="delAlbum" data-k="${esc(a.id)}">${esc(t("del"))}</button></p>`:""}</div></div>`};
 
-let openedId="";
+let openedId="",jcClosed="";
 const cName=c=>{if(!c||c=="XW")return c=="XW"?(S.lang=="en"?"Worldwide":"Mundial"):"";try{return new Intl.DisplayNames([S.lang],{type:"region"}).of(c)}catch(e){return c}};
 const fichaHTML=a=>{const i=a.info;if(!a.mbid)return "";if(!i)return a.tracksErr?"":`<section class="panel ficha"><h3>${esc(t("info"))}</h3><p class="sub">${esc(t("loadingInfo"))}</p></section>`;
  const facts=[[t("released"),fmtDate(i.date||a.date||a.year)],[t("label"),(i.labels||[]).join(" / ")],[t("country"),cName(i.country)],[t("duration"),i.length?`${Math.round(i.length/60000)} min`:""]].filter(x=>x[1]);
@@ -629,7 +627,7 @@ V.shows=()=>{const td=todayStr();const went=S.shows.filter(s=>s.date<=td).sort((
   <button class="btn sm" data-act="editShow" data-k="${esc(s.id)}">${esc(t("edit"))}</button></div>`}).join(""):`<div class="empty">${esc(t(showMode=="went"?"emptyWent":"emptyGoing"))}</div>`}`};
 
 V.ajustes=()=>{let bk="";try{bk=JSON.stringify(S)}catch(e){}
- return `<h1>${esc(t("settings"))}</h1><div style="margin-top:12px">${accountHTML()}</div>
+ return `<h1>${esc(t("settings"))}</h1><div style="margin-top:12px">${accountHTML()}${pushHTML()}</div>
  <label class="f" for="stheme">${esc(t("theme"))}</label><select id="stheme">${["auto","light","dark"].map(k=>`<option value="${k}" ${(S.theme||"auto")==k?"selected":""}>${esc(t({auto:"themeAuto",light:"themeLight",dark:"themeDark"}[k]))}</option>`).join("")}</select>
  <label class="f" for="slang">${esc(t("lang"))}</label><select id="slang"><option value="es" ${S.lang=="es"?"selected":""}>Castellano</option><option value="en" ${S.lang=="en"?"selected":""}>English</option></select>
  <label class="f" for="splat">${esc(t("platform"))}</label><select id="splat">${Object.entries(PLATFORMS).map(([k,[n]])=>`<option value="${k}" ${S.platform==k?"selected":""}>${n}</option>`).join("")}</select>
@@ -670,7 +668,7 @@ const confirmDlg=(q,act,k)=>openDlg(`<h3 style="margin-bottom:14px">${esc(q)}</h
 const cur=()=>{const h=location.hash.slice(1)||"hoy";return h.includes("=")?"amigos":h.startsWith("usuario-")?"usuario":h.startsWith("resena-")?"resena":h=="torre"?"perfil":h.startsWith("disco-")?"disco":h.startsWith("artista-")?"artista":h.startsWith("genero-")?"genero":h};
 const route=()=>{const h=location.hash.slice(1)||"hoy";const c=cur();document.documentElement.lang=S.lang;$("gear").setAttribute("aria-label",t("settings"));
  const y=c==lastView?scrollY:0;
- $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):c=="artista"?V.artista(h.slice(8)):c=="genero"?V.genero(h.slice(7)):c=="usuario"?V.usuario(h.slice(8)):c=="resena"?V.resena(h.slice(7)):(V[c]||V.hoy)();renderTabs(TABOF(c));if(c=="hoy")fillRecoCovers();if(c=="disco"){const j=$("jc");if(j&&!j.classList.contains("open"))setTimeout(()=>j.classList.add("open"),350)}else openedId="";
+ $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):c=="artista"?V.artista(h.slice(8)):c=="genero"?V.genero(h.slice(7)):c=="usuario"?V.usuario(h.slice(8)):c=="resena"?V.resena(h.slice(7)):(V[c]||V.hoy)();renderTabs(TABOF(c));if(c=="hoy")fillRecoCovers();if(c=="disco"){const j=$("jc");if(j&&!j.classList.contains("open")&&jcClosed!=j.dataset.id)setTimeout(()=>j.classList.add("open"),350)}else{openedId="";jcClosed=""}
  if(c!=lastView)scrollTo(0,0);else scrollTo(0,y);lastView=c};
 let lastView="";
 addEventListener("hashchange",()=>{lastView="";route()});
@@ -679,15 +677,22 @@ addEventListener("hashchange",()=>{lastView="";route()});
 const setRating=(a,v)=>{a.rating=a.rating==v?0:v;a.manual=a.rating?true:false;if(!a.manual)a.rating=trackAvg(a);if(a.rating&&!a.logged){a.logged=true;a.listened=a.listened||todayStr();a.backlog=false}commit(a)};
 const resolveReco=async a=>{if(a.mbid&&a.artistId)return;a.resolving=1;try{const rg=await findRG(a.title,a.artist);if(rg){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId;a.type=m.type||a.type;if(!a.tracks?.length){a.tracks=null;a.tracksErr=0}if(S.albums[a.id])persist()}}catch(e){}a.resolving=0;if(location.hash=="#disco-"+a.id)route()};
 const recoFind=id=>{const r=[...(window.AUDITA_RECOS||[]),...Object.values(WDC).flatMap(w=>w.items||[])].find(r=>recoAlbum(r).id==id);return r?recoAlbum(r):null};
+// Actualiza solo partes de la vista de disco, sin redibujar todo (evita parpadeos y saltos)
+const patchDisco=(id,ti)=>{if(cur()!="disco"||location.hash.slice(7)!=id)return route();const d=document.createElement("div");d.innerHTML=V.disco(id);
+ const sw=sel=>{const n=d.querySelector(sel),o=document.querySelector("#app "+sel);if(n&&o)o.replaceWith(n)};
+ sw("#rpanel");sw("#delp");sw(".jc .back ol");sw(".jc .bk-f");if(ti!=null)sw("#tst"+ti);renderTabs("perfil")};
+const flashSaved=el=>{let s=el.parentElement.querySelector(":scope > .savedtick");if(!s){s=document.createElement("span");s.className="savedtick";s.setAttribute("role","status");el.after(s)}
+ s.textContent=t("savedTick");s.classList.add("on");clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove("on"),1600)};
 const A={
  recoSave(k){const a=S.albums[k]||recoFind(k);a.backlog=!a.backlog;commit(a);if(a.backlog)toast(t("addedBacklog"));route();resolveReco(a)},
  recoOpen(k){const a=S.albums[k]||tmp[k]||recoFind(k);if(!S.albums[k])tmp[k]=a;if(!a.mbid||!a.artistId)a.resolving=1;location.hash="disco-"+k;resolveReco(a)},
- rate(k,v){setRating(getA(k),v);route()},
- trate(k,v){const [id,i]=k.split("|");const a=getA(id);const tr=a.tracks[+i];tr.r=tr.r==v?0:v;if(!a.manual)a.rating=trackAvg(a);if(a.rating&&!a.logged){a.logged=true;a.listened=todayStr();a.backlog=false}commit(a);route()},
- useAvg(k){const a=getA(k);a.manual=false;a.rating=trackAvg(a);commit(a);route()},
- logged(k){const a=getA(k);a.logged=!a.logged;if(a.logged){a.listened=a.listened||todayStr();a.backlog=false}commit(a);route()},
- backlog(k){const a=getA(k);a.backlog=!a.backlog;commit(a);route()},
- fav(k){const a=getA(k);a.fav=!a.fav;commit(a);route()},
+ rate(k,v){setRating(getA(k),v);patchDisco(k)},
+ jcToggle(){const j=$("jc");if(!j)return;j.classList.remove("still");const open=j.classList.toggle("open");jcClosed=open?"":j.dataset.id},
+ trate(k,v){const [id,i]=k.split("|");const a=getA(id);const tr=a.tracks[+i];tr.r=tr.r==v?0:v;if(!a.manual)a.rating=trackAvg(a);if(a.rating&&!a.logged){a.logged=true;a.listened=todayStr();a.backlog=false}commit(a);patchDisco(id,+i)},
+ useAvg(k){const a=getA(k);a.manual=false;a.rating=trackAvg(a);commit(a);patchDisco(k)},
+ logged(k){const a=getA(k);a.logged=!a.logged;if(a.logged){a.listened=a.listened||todayStr();a.backlog=false}commit(a);patchDisco(k)},
+ backlog(k){const a=getA(k);a.backlog=!a.backlog;commit(a);patchDisco(k)},
+ fav(k){const a=getA(k);a.fav=!a.fav;commit(a);patchDisco(k)},
  saveTracks(k){const a=getA(k);const lines=$("tpaste").value.split("\n").map(s=>s.trim()).filter(Boolean);if(!lines.length)return;a.tracks=lines.map((x,i)=>({n:i+1,title:x.replace(/^\d+[\.\-\)]\s*/,""),r:0}));commit(a);route()},
  delAlbum(k){confirmDlg(t("delQ"),"delAlbumYes",k)},
  delAlbumYes(k){delete S.albums[k];if(ME){SY().dels.push(k);flush()}persist();closeDlg();location.hash="perfil"},
@@ -719,8 +724,10 @@ const A={
  toBooklet(){$("librito")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},
  async copyBk(){try{await navigator.clipboard.writeText($("bk").value);toast(t("copied"))}catch(e){$("bk").select()}},
  restore(){try{const o=JSON.parse($("rs").value);if(!o||o.v!==1||typeof o.albums!="object")throw 0;S=Object.assign(blank(),o);persist();toast(t("restored"));route()}catch(e){toast(t("badBackup"))}}};
+document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches?.("[role=button][data-act]")){e.preventDefault();e.target.click()}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;e.preventDefault();const f=A[b.dataset.act];if(f)f(b.dataset.k,+b.dataset.v||0,b)});
 $("gear").addEventListener("click",()=>{location.hash="ajustes"});
+$("homelink").addEventListener("click",e=>{if(location.hash=="#hoy"||location.hash==""){e.preventDefault();dayOff=0;route()}scrollTo({top:0,behavior:"smooth"})});
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
  if(f.id=="pform"){S.profile={...(S.profile||{}),name:$("pname").value.trim(),user:$("puser").value.trim().replace(/^@/,"").replace(/\s+/g,"").toLowerCase(),bio:$("pbio").value.trim(),photo:newPhoto,updated:Date.now()};persist();pushProfile();closeDlg();route()}
  if(f.id=="tform"){S.profile={...(S.profile||{}),top5:[...document.querySelectorAll(".tpick:checked")].map(x=>x.value).slice(0,5),updated:Date.now()};persist();pushProfile();closeDlg();route()}
@@ -732,8 +739,8 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
   if(!s.artist||!s.date)return;if(s.venue&&!allVenues().some(v=>norm(v.name)==norm(s.venue))){S.venues=S.venues||[];S.venues.push({name:s.venue,area:s.city,zone:""})}S.shows=S.shows.filter(x=>x.id!=s.id);S.shows.push(s);persist();showMode=s.date>todayStr()?"going":"went";closeDlg();route()}});
 let revT;
 document.addEventListener("input",e=>{const el=e.target;
- if(el.id=="review"){const a=getA(el.dataset.k);a.review=el.value;clearTimeout(revT);revT=setTimeout(()=>{commit(a)},400)}
- if(el.classList.contains("tnote")){const [id,i]=el.dataset.k.split("|");const a=getA(id);a.tracks[+i].note=el.value;clearTimeout(revT);revT=setTimeout(()=>commit(a),400)}
+ if(el.id=="review"){const a=getA(el.dataset.k);a.review=el.value;clearTimeout(revT);revT=setTimeout(()=>{commit(a);flashSaved(el)},400)}
+ if(el.classList.contains("tnote")){const [id,i]=el.dataset.k.split("|");const a=getA(id);a.tracks[+i].note=el.value;clearTimeout(revT);revT=setTimeout(()=>{commit(a);flashSaved(el)},400)}
  if(el.id=="q"&&searchMode=="ge"){searchQ=el.value;$("sres").innerHTML=searchHTML()}
  if(el.id=="sa"){el.dataset.id="";suggArtist(el)}
  if(el.id=="sv")suggVenue(el)
@@ -1110,6 +1117,30 @@ Object.assign(A,{async shareYear(k){toast(t("makingImg"));try{const blob=await y
  if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:t("yearTitle")(k)});else{const u=URL.createObjectURL(blob);const l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e?.name!="AbortError")toast(t("netErr"))}}});
 document.addEventListener("change",e=>{const el=e.target;if(el.id=="ysel"){yearSel=el.value;route()}if(el.id=="stheme"){S.theme=el.value;persist();applyTheme()}});
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",applyTheme);
+
+// ---------- Avisos al celular (Web Push) ----------
+Object.assign(TX.es,{pushT:"Avisos",pushSub:"Recibí un aviso en el celular cuando alguien comenta o le da me gusta a tus reseñas.",pushOn:"Activar avisos",pushOff:"Desactivar avisos",
+ pushActive:"Avisos activados en este dispositivo.",pushInstall:"En iPhone los avisos funcionan solo con Audita instalada en la pantalla de inicio (Compartir → «Agregar a inicio»). Abrila desde ahí y activalos.",
+ pushDenied:"Los avisos están bloqueados. Activalos en Ajustes del iPhone → Notificaciones → Audita.",pushNo:"Este navegador no permite avisos."});
+Object.assign(TX.en,{pushT:"Notifications",pushSub:"Get a notification when someone comments on or likes your reviews.",pushOn:"Turn on notifications",pushOff:"Turn off notifications",
+ pushActive:"Notifications are on for this device.",pushInstall:"On iPhone, notifications only work with Audita installed on the Home Screen (Share → “Add to Home Screen”). Open it from there and turn them on.",
+ pushDenied:"Notifications are blocked. Turn them on in iPhone Settings → Notifications → Audita.",pushNo:"This browser doesn't support notifications."});
+const VAPID="BDn6NQvNuBIcGY1Q1IkZTXWlfC9HQ8Nr_M476Hm9vPM2MqhJEKYQ9P0V8MSv92YLia4GGcAevOfmn3E_LwYOtWU";
+let pushState=null;
+const b64k=s=>{const p="=".repeat((4-s.length%4)%4);const r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const pushCheck=async()=>{if(!("serviceWorker" in navigator)||!("PushManager" in window)){pushState=/iPhone|iPad/.test(navigator.userAgent)&&!standalone()?"install":"no";return}
+ if(Notification.permission=="denied"){pushState="denied";return}try{const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(0),4000))]);const s=await reg.pushManager.getSubscription();pushState=s?"on":"off"}catch(e){pushState="off"}};
+const PUSH_READY=false;
+const pushHTML=()=>{if(!PUSH_READY||!SB||!ME)return "";if(pushState==null){pushCheck().then(()=>{if(cur()=="ajustes")route()});return ""}
+ const msg={install:"pushInstall",denied:"pushDenied",no:"pushNo",on:"pushActive",off:"pushSub"}[pushState];
+ return `<section class="panel" style="margin-top:12px"><h3>${esc(t("pushT"))}</h3><p class="small">${esc(t(msg))}</p>${pushState=="on"?`<p><button class="btn sm" data-act="pushOff">${esc(t("pushOff"))}</button></p>`:pushState=="off"?`<p><button class="btn sm dark" data-act="pushOn">🔔 ${esc(t("pushOn"))}</button></p>`:""}</section>`};
+Object.assign(A,{
+ async pushOn(){try{const perm=await Notification.requestPermission();if(perm!="granted"){pushState=perm=="denied"?"denied":"off";route();return}
+  const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64k(VAPID)});const j=sub.toJSON();
+  const {error}=await SB.from("push_subs").upsert({endpoint:j.endpoint,user_id:ME.id,p256dh:j.keys.p256dh,auth:j.keys.auth,lang:S.lang},{onConflict:"endpoint"});if(error)throw error;pushState="on";route()}
+  catch(e){toast(errMsg(e))}},
+ async pushOff(){try{const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription();if(s){await SB.from("push_subs").delete().eq("endpoint",s.endpoint);await s.unsubscribe()}pushState="off";route()}catch(e){toast(errMsg(e))}}});
 
 route();spCallback();
 if(Object.keys(S.artists).length&&Date.now()-S.lastCheck>12*36e5)setTimeout(()=>checkNews(true),1500);
