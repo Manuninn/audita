@@ -38,7 +38,7 @@ const spineCol=a=>PAL[hash((a.title||"")+(a.artist||""))%PAL.length];
 let shelfOwn=false;
 const spinesHTML=logged=>{const owned=Object.values(S.albums).filter(a=>ownL(a).length);const base=shelfOwn&&owned.length?owned:logged;if(base.length<(base===owned?1:3))return "";
  const L=[...base].sort((a,b)=>norm(mainArtist(a.artist||"")).localeCompare(norm(mainArtist(b.artist||"")))||(a.year||"").localeCompare(b.year||"")).slice(0,120);
- return `<h2>${esc(t("shelfT"))}${owned.length?` <span class="seg mini" style="display:inline-flex;vertical-align:middle"><button data-act="shelfOwn" data-v="0" aria-pressed="${!shelfOwn}">${esc(t("shelfAll"))}</button><button data-act="shelfOwn" data-v="1" aria-pressed="${shelfOwn}">${esc(t("shelfOwn"))}</button></span>`:""}</h2><p class="small">${esc(t("shelfSub"))}</p>
+ return `<h2>${esc(t("shelfT"))}</h2>${owned.length?`<div class="seg shelfseg" role="group" aria-label="${esc(t("shelfT"))}"><button data-act="shelfOwn" data-v="0" aria-pressed="${!shelfOwn}">${esc(t("shelfAll"))}</button><button data-act="shelfOwn" data-v="1" aria-pressed="${shelfOwn}">${esc(t("shelfOwn"))}</button></div>`:""}<p class="small">${esc(t("shelfSub"))}</p>
  <div class="spines" role="list">${L.map(a=>{const [bg,fg]=spineCol(a);const h=a.type=="EP"||a.type=="Single"?84:ownL(a).includes("vinyl")?100:92;
   return `<a role="listitem" class="spine${ownL(a).length?" owned":""}" href="#disco-${esc(a.id)}" style="--sb:${bg};--sf:${fg};--h:${h}%" title="${esc(a.artist+" · "+a.title)}"><span>${esc(a.artist)} <i>${esc(a.title)}</i></span></a>`}).join("")}</div>`};
 const towerHTML=items=>{const L=items.slice(0,9);if(!L.length)return stackHTML(items);
