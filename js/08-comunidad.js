@@ -108,7 +108,7 @@ const itDetails=async a=>{if(a.itBusy)return;a.itBusy=1;a.resolving=1;
  try{const rg=await findRG(cleanTitle(a.title),mainArtist(a.artist));if(rg&&norm(rg.title)==norm(cleanTitle(a.title))){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId}}catch(e){}
  if(!a.mbid){try{const j=await itGet("lookup",`id=${encodeURIComponent(a.itid)}&entity=song&country=${itCountry()}`);
   const tr=(j.results||[]).filter(x=>x.wrapperType=="track").sort((x,y)=>(x.discNumber-y.discNumber)||(x.trackNumber-y.trackNumber));
-  if(tr.length&&!a.tracks?.length)a.tracks=tr.map((x,i)=>({n:i+1,title:x.trackName,r:0,len:x.trackTimeMillis}));a.info=a.info||{genres:a.itGenre?[a.itGenre]:[]}}catch(e){a.tracksErr=1}}
+  if(tr.length&&!a.tracks?.length)a.tracks=tr.map((x,i)=>({n:i+1,title:x.trackName,by:x.artistName||"",r:0,len:x.trackTimeMillis}));a.info=a.info||{genres:a.itGenre?[a.itGenre]:[]}}catch(e){a.tracksErr=1}}
  a.itDone=1;a.resolving=0;a.itBusy=0;if(S.albums[a.id])commit(a);if(location.hash=="#disco-"+a.id)route()};
 
 // ---------- Tema y "Tu año en discos" ----------

@@ -1,6 +1,6 @@
 // ---------- P2: re-escuchas, colección física, estante de lomos, crítica, registro asistido, shows anunciados ----------
 Object.assign(TX.es,{own:"Colección",emptyOwn:"Marcá en cada disco si lo tenés en CD, vinilo o casete y armá tu colección.",vinyl:"Vinilo",cassette:"Casete",
- ownT:"¿Lo tenés?",discogsEd:"Ver ediciones en Discogs",playsT:"Re-escuchas",playAgain:"＋ Lo volví a escuchar",playsN:n=>n==1?"1 vez":`${n} veces`,
+ ownT:"¿Lo tenés? (podés marcar varios)",digital:"Digital",discogsEd:"Ver ediciones en Discogs",playsT:"Re-escuchas",playAgain:"＋ Lo volví a escuchar",playsN:n=>n==1?"1 vez":`${n} veces`,
  shelfT:"Tu estante",shelfSub:"Tus discos como lomos de CD, ordenados por artista.",shelfOwn:"Solo lo que tenés",shelfAll:"Todo",
  criticsT:"La crítica",criticsAvg:"promedio de la crítica",criticsSrc:"Puntajes de medios cargados en Wikidata.",
  scrobT:"Escuchaste esto",scrobSub:"Lo vimos en tu historial. ¿Lo puntuás?",scrobTracks:n=>`${n} canciones`,scrobDismiss:"No es un disco que quiera anotar",scrobOpen:"Abrir",
@@ -8,7 +8,7 @@ Object.assign(TX.es,{own:"Colección",emptyOwn:"Marcá en cada disco si lo tené
  lbHelp:"Si usás Last.fm, podés conectarlo a ListenBrainz (listenbrainz.org) y queda todo junto.",spScope:"Para ver lo que escuchaste en Spotify, volvé a conectar Spotify.",spReconnect:"Volver a conectar Spotify",
  spScrobOk:"Spotify: listo, se usa tu historial reciente.",annT:"Anunciados para tus artistas",annSub:"Shows en tus zonas de artistas que seguís. Se actualiza cada semana.",annGo:"Voy",annGoing:"Anotado",annLogin:"Iniciá sesión y seguí artistas para recibir avisos de shows en tus zonas.",annNone:"Todavía no hay shows anunciados de tus artistas en tus zonas."});
 Object.assign(TX.en,{own:"Collection",emptyOwn:"Mark whether you own each record on CD, vinyl or cassette to build your collection.",vinyl:"Vinyl",cassette:"Cassette",
- ownT:"Do you own it?",discogsEd:"See editions on Discogs",playsT:"Re-listens",playAgain:"＋ I listened again",playsN:n=>n==1?"once":`${n} times`,
+ ownT:"Do you own it? (pick any)",digital:"Digital",discogsEd:"See editions on Discogs",playsT:"Re-listens",playAgain:"＋ I listened again",playsN:n=>n==1?"once":`${n} times`,
  shelfT:"Your shelf",shelfSub:"Your records as CD spines, sorted by artist.",shelfOwn:"Only what you own",shelfAll:"All",
  criticsT:"Critics",criticsAvg:"critics' average",criticsSrc:"Press scores from Wikidata.",
  scrobT:"You listened to this",scrobSub:"We saw it in your history. Want to rate it?",scrobTracks:n=>`${n} tracks`,scrobDismiss:"Not a record I want to log",scrobOpen:"Open",
@@ -23,20 +23,21 @@ const playsHTML=a=>{const P=(a.plays||[]).slice().sort().reverse();
  ${P.length?`<div class="pchips">${P.map(d=>`<span class="chip">${esc(fmtDate(d,{day:"numeric",month:"short",year:"numeric"}))}<button class="x" data-act="playRm" data-k="${esc(a.id+"|"+d)}" aria-label="✕">✕</button></span>`).join("")}</div>`:""}</div>`};
 
 // Colección física
-const FMTS=["cd","vinyl","cassette"];
-const fmtLbl=f=>f=="cd"?"CD":f?t(f):"";
+const FMTS=["cd","vinyl","cassette","digital"];
+const ownL=a=>Array.isArray(a.own)?a.own:a.own?[a.own]:[];
+const fmtLbl=f=>Array.isArray(f)?f.map(fmtLbl).join(" · "):f=="cd"?"CD":f?t(f):"";
 const dcURL=a=>a.info?.dcUrl||`https://www.discogs.com/search/?type=release&q=${encodeURIComponent((a.artist||"")+" "+(a.title||""))}`;
-const ownHTML=a=>`<div class="ownrow"><span class="small"><b>${esc(t("ownT"))}</b></span><div class="seg mini">${FMTS.map(f=>`<button data-act="own" data-k="${esc(a.id)}" data-v="${f}" aria-pressed="${a.own==f}">${esc(fmtLbl(f))}</button>`).join("")}</div>
+const ownHTML=a=>`<div class="ownrow"><span class="small"><b>${esc(t("ownT"))}</b></span><div class="seg mini">${FMTS.map(f=>`<button data-act="own" data-k="${esc(a.id)}" data-v="${f}" aria-pressed="${ownL(a).includes(f)}">${esc(fmtLbl(f))}</button>`).join("")}</div>
  <a class="small" href="${esc(dcURL(a))}" target="_blank" rel="noopener">${esc(t("discogsEd"))} ↗</a></div>`;
 
 // Estante de lomos y torres
 const spineCol=a=>PAL[hash((a.title||"")+(a.artist||""))%PAL.length];
 let shelfOwn=false;
-const spinesHTML=logged=>{const owned=Object.values(S.albums).filter(a=>a.own);const base=shelfOwn&&owned.length?owned:logged;if(base.length<(base===owned?1:3))return "";
+const spinesHTML=logged=>{const owned=Object.values(S.albums).filter(a=>ownL(a).length);const base=shelfOwn&&owned.length?owned:logged;if(base.length<(base===owned?1:3))return "";
  const L=[...base].sort((a,b)=>norm(mainArtist(a.artist||"")).localeCompare(norm(mainArtist(b.artist||"")))||(a.year||"").localeCompare(b.year||"")).slice(0,120);
  return `<h2>${esc(t("shelfT"))}${owned.length?` <span class="seg mini" style="display:inline-flex;vertical-align:middle"><button data-act="shelfOwn" data-v="0" aria-pressed="${!shelfOwn}">${esc(t("shelfAll"))}</button><button data-act="shelfOwn" data-v="1" aria-pressed="${shelfOwn}">${esc(t("shelfOwn"))}</button></span>`:""}</h2><p class="small">${esc(t("shelfSub"))}</p>
- <div class="spines" role="list">${L.map(a=>{const [bg,fg]=spineCol(a);const h=a.type=="EP"||a.type=="Single"?84:a.own=="vinyl"?100:92;
-  return `<a role="listitem" class="spine${a.own?" owned":""}" href="#disco-${esc(a.id)}" style="--sb:${bg};--sf:${fg};--h:${h}%" title="${esc(a.artist+" · "+a.title)}"><span>${esc(a.artist)} <i>${esc(a.title)}</i></span></a>`}).join("")}</div>`};
+ <div class="spines" role="list">${L.map(a=>{const [bg,fg]=spineCol(a);const h=a.type=="EP"||a.type=="Single"?84:ownL(a).includes("vinyl")?100:92;
+  return `<a role="listitem" class="spine${ownL(a).length?" owned":""}" href="#disco-${esc(a.id)}" style="--sb:${bg};--sf:${fg};--h:${h}%" title="${esc(a.artist+" · "+a.title)}"><span>${esc(a.artist)} <i>${esc(a.title)}</i></span></a>`}).join("")}</div>`};
 const towerHTML=items=>{const L=items.slice(0,9);if(!L.length)return stackHTML(items);
  return `<div class="tower" aria-hidden="true">${L.map(x=>{const [bg,fg]=spineCol(x);return `<span style="--sb:${bg};--sf:${fg}">${esc(x.artist||"")} <i>${esc(x.title||"")}</i></span>`}).join("")}${items.length>9?`<span class="more">+${items.length-9}</span>`:""}</div>`};
 
@@ -96,7 +97,7 @@ const annHTML=()=>{if(!SB||!ME)return `<p class="small">${esc(t("annLogin"))}</p
 Object.assign(A,{
  playAdd(k){const a=getA(k);a.plays=[...(a.plays||[]),todayStr()];commit(a);patchDisco(k);toast("✓ "+t("playsN")((a.plays.length)+1))},
  playRm(k){const i=k.lastIndexOf("|");const id=k.slice(0,i),d=k.slice(i+1);const a=getA(id);const j=(a.plays||[]).indexOf(d);if(j>=0)a.plays.splice(j,1);commit(a);patchDisco(id)},
- own(k,v,el){const a=getA(k);const f=el.dataset.v;a.own=a.own==f?"":f;commit(a);patchDisco(k)},
+ own(k,v,el){const a=getA(k);const f=el.dataset.v;const L=ownL(a);const n=L.includes(f)?L.filter(x=>x!=f):[...L,f];a.own=n.length?FMTS.filter(x=>n.includes(x)):"";commit(a);patchDisco(k)},
  shelfOwn(k,v,el){shelfOwn=el.dataset.v=="1";route()},
  scrobRate(k,v,el){const x=SCROB?.items?.[+k];if(!x)return;const r=+el.dataset.v;const id=x.id;const now=Date.now();
   const a=S.albums[id]||{id,title:x.title,artist:x.artist,year:x.year||"",type:x.type||"Album",tracks:null,mbid:x.mbid||"",img:x.img||"",spid:x.spid||"",date:x.date||"",imported:x.spid?0:1};
@@ -105,3 +106,13 @@ Object.assign(A,{
  scrobX(k){const x=SCROB?.items?.[+k];if(!x)return;S.scrobX=[...(S.scrobX||[]),x.k].slice(-200);persist();SCROB.items.splice(+k,1);route()},
  annGo(k){const s=(ANN||[]).find(x=>x.id==k);if(!s)return;S.shows.push({id:"s"+Date.now().toString(36),artist:s.artist,date:s.date,venue:s.venue||"",city:s.city||"",notes:"",rating:0});persist();route()}
 });
+
+// Artista por canción: en discos de varios artistas se muestra siempre; si no, solo los invitados (feat.)
+const VA=/^(various artists|varios artistas|various|varios|artistas varios)$/i;
+const trackBy=(a,x)=>{const by=(x.by||"").trim();if(!by)return "";const al=(a.artist||"").trim();
+ const va=VA.test(al)||a.type=="Compilation"||(a.tracks||[]).filter(y=>y.by&&!norm(y.by).startsWith(norm(al))).length>(a.tracks||[]).length/2;
+ let s="";if(va)s=by;else if(norm(by)==norm(al))return "";
+ else if(by.toLowerCase().startsWith(al.toLowerCase())){s=by.slice(al.length).trim();if(!/^(feat|ft|featuring|con|with)\b/i.test(s))s=(S.lang=="en"?"with ":"con ")+s.replace(/^(,|&|\+|x|y|and|e)\s*/i,"")}
+ else s=by;
+ if(!va&&/\(\s*(feat|ft)\.?\s/i.test(x.title||"")&&norm(x.title).includes(norm(s.replace(/^(feat\.?|ft\.?|featuring|con|with)\s*/i,""))))return "";
+ return s?`<span class="tby">${esc(s)}</span>`:""};

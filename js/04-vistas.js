@@ -62,7 +62,7 @@ V.perfil=()=>{const P=S.profile||{};const banner=!ME&&authReady&&!authHash?keepH
  const favs=all.filter(a=>a.fav).sort((a,b)=>(b.rating||0)-(a.rating||0));
  const top5=(P.top5||[]).map(id=>S.albums[id]).filter(Boolean);const top=(top5.length?top5:favs).slice(0,5);
  const ars=Object.values(S.artists).sort((a,b)=>a.name.localeCompare(b.name));
- const lists={listened:logged,backlog:all.filter(a=>a.backlog).sort((a,b)=>(b.added||0)-(a.added||0)),favs,own:all.filter(a=>a.own).sort((a,b)=>(a.artist||"").localeCompare(b.artist||"")),followed:ars,lists:Object.values(S.lists||{})};
+ const lists={listened:logged,backlog:all.filter(a=>a.backlog).sort((a,b)=>(b.added||0)-(a.added||0)),favs,own:all.filter(a=>ownL(a).length).sort((a,b)=>(a.artist||"").localeCompare(b.artist||"")),followed:ars,lists:Object.values(S.lists||{})};
  if(!profTabs.includes(towerMode))towerMode="backlog";
  const steps=[.5,1,1.5,2,2.5,3,3.5,4,4.5,5];const cnt=steps.map(v=>logged.filter(a=>a.rating==v).length);const mx=Math.max(1,...cnt);
  const shelf=(L,emptyK)=>L.length?`<div class="shelf">${L.map(a=>`<a href="#disco-${esc(a.id)}" class="dcell">${cover(a)}${a.rating?`<div class="small" style="color:var(--tomInk);font-weight:700">★ ${fmtNum(a.rating)}</div>`:""}</a>`).join("")}${Array(5-L.length).fill('<div class="cover ghost"></div>').join("")}</div>`:`<p class="small">${esc(t(emptyK))}</p>`;
@@ -119,6 +119,8 @@ const pickTopForm=()=>{const P=S.profile||{};const sel=new Set(P.top5||[]);const
  <div class="row" style="margin-top:14px"><button class="btn solid">${esc(t("saveBtn"))}</button><button type="button" class="btn" data-act="closeDlg">${esc(t("cancel"))}</button></div></form>`)};
 V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p><a class="btn" href="#perfil">${esc(t("back"))}</a>`;
  const avg=trackAvg(a);const saved=!!S.albums[a.id];const followed=a.artistId&&S.artists[a.artistId];
+ if(a.mbid&&a.info&&a.info.tv!=2&&!a.loading)a.info=null;
+ if(a.spid&&a.spDone&&a.tracks?.length&&a.tracks.every(x=>x.by===undefined))a.spDone=0;
  if(a.spid&&!a.spDone)spDetails(a);else if(a.itid&&!a.mbid&&!a.itDone)itDetails(a);else if(a.mbid&&!a.info&&!a.tracksErr&&!a.loading)loadDetails(a).then(()=>{if(location.hash=="#disco-"+id)route()});else if(a.info?.wd&&!a.info.wiki)loadWiki(a);
  const tr=a.tracks;
  const ratedN=(tr||[]).filter(x=>x.r).length;const wasOpen=openedId==a.id;openedId=a.id;
@@ -144,7 +146,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  ${communityHTML(a)}
  ${fichaHTML(a)}
  <section class="booklet" id="librito"><h2>${esc(t("booklet"))}</h2><p class="small">${esc(t("bookletSub"))}</p>
- ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}</span><span class="tst" id="tst${i}">${stars(x.r||0,"trate",a.id+"|"+i,"mini")}</span>
+ ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}${trackBy(a,x)}</span><span class="tst" id="tst${i}">${stars(x.r||0,"trate",a.id+"|"+i,"mini")}</span>
   ${`<div class="tmeta">${[msLen(x.len),x.writers?.length?esc(t("wrote"))+" "+esc(x.writers.join(", ")):"",x.prod?.length?esc(t("prodBy"))+" "+esc(x.prod.join(", ")):"",...(x.samples||[]).map(sm=>`<span class="smp">${esc(t("samples"))}: ${esc(sm.title)} · ${esc(sm.artist)}</span>`)].filter(Boolean).join(" · ")}${x.len||x.writers?.length||x.prod?.length?" · ":""}<a href="${esc(wsURL(a.artist,x.title))}" target="_blank" rel="noopener">WhoSampled</a> · <a href="${esc(geniusURL(a.artist,x.title))}" target="_blank" rel="noopener">Genius</a></div>`}
   <details class="tn" ${x.note?"open":""}><summary>✎ ${esc(t("trackNote"))}</summary><textarea class="tnote" data-k="${esc(a.id+"|"+i)}" placeholder="${esc(t("trackNotePh"))}">${esc(x.note||"")}</textarea></details></div>`).join("")
   :(a.mbid&&!a.info&&!a.tracksErr)||a.resolving||(a.spid&&!a.spDone)?`<p class="sub">${esc(t("loadingTracks"))}</p>`

@@ -52,7 +52,7 @@ const mk=async()=>{const pg=await b.newPage();await pg.setViewport({width:360,he
 
 const MB="11111111-2222-4333-8444-555555555555";
 const AL={};const add=(id,title,artist,o={})=>AL[id]={id,title,artist,year:"1990",type:"Album",tracks:[],mbid:"",logged:true,listened:"2026-12-0"+(Object.keys(AL).length+1),rating:4,added:1,updated:1,...o};
-add("a1","Artaud","Pescado Rabioso",{mbid:MB});add("a2","Clics modernos","Charly García",{own:"vinyl"});add("a3","Bocanada","Gustavo Cerati",{own:"cd"});add("a4","Oktubre","Patricio Rey");
+add("a1","Artaud","Pescado Rabioso",{mbid:MB});add("a2","Clics modernos","Charly García",{own:"vinyl"});add("a3","Bocanada","Gustavo Cerati",{own:"cd"});add("a4","Oktubre","Patricio Rey");add("a5","Mil coros","Duki",{tracks:[{n:1,title:"Intro",by:"Duki",r:0},{n:2,title:"Tumbando",by:"Duki feat. Bizarrap",r:0},{n:3,title:"Remix",by:"Duki & Nicki Nicole",r:0}],info:{tv:2,credits:{},samples:[],sampledBy:[],genres:[]}});add("a6","Tributo","Varios artistas",{tracks:[{n:1,title:"Uno",by:"Fito Páez",r:0},{n:2,title:"Dos",by:"Charly García",r:0}],info:{tv:2,credits:{},samples:[],sampledBy:[],genres:[]}});
 let pg=await mk();await pg.goto('http://localhost:8765/#hoy');
 await pg.evaluate(al=>{const s={v:1,lang:"es",platform:"spotify",zones:["caba"],zoneOther:"",albums:al,artists:{},shows:[],news:[],onb:1,lbUser:"manu",profile:{name:"Manu",user:"manu"}};localStorage.clear();localStorage.setItem('audita.v1',JSON.stringify(s))},AL);
 await pg.reload();await W(800);await pg.goto("http://localhost:8765/#hoy");await W(2000);
@@ -71,6 +71,9 @@ await pg.click('[data-act=playAdd]');await W(400);await pg.click('[data-act=own]
 console.log("  plays/own:",await pg.evaluate(()=>{const a=JSON.parse(localStorage.getItem('audita.v1')).albums.a1;return [a.plays,a.own]}),"chips",await pg.$$eval('.plays .chip',x=>x.length));
 await pg.evaluate(()=>document.getElementById('rpanel').scrollIntoView());await W(200);await pg.screenshot({path:(process.env.SHOTS||'/tmp')+'/p2disco.png'});
 await pg.click('[data-act=playRm]');await W(300);console.log("  after rm:",await pg.evaluate(()=>JSON.parse(localStorage.getItem('audita.v1')).albums.a1.plays));
+await pg.click('[data-act=own][data-v=vinyl]');await W(300);console.log("  multi own:",await pg.evaluate(()=>JSON.parse(localStorage.getItem('audita.v1')).albums.a1.own));
+await pg.goto('http://localhost:8765/#disco-a5');await W(800);console.log("6 feats:",await pg.$$eval('.track .tby',x=>x.map(e=>e.textContent)));
+await pg.goto('http://localhost:8765/#disco-a6');await W(800);console.log("  VA:",await pg.$$eval('.track .tby',x=>x.map(e=>e.textContent)));
 await pg.goto('http://localhost:8765/#ajustes');await W(600);console.log("4 lbuser:",await pg.$eval('#lbuser',e=>e.value));
 await pg.goto('http://localhost:8765/#amigos');await W(600);await pg.click('[data-act=amode][data-k=login]');await W(200);
 await pg.type('#ae','manu@example.com');await pg.type('#ap','12345678');await pg.evaluate(()=>document.getElementById('aform').requestSubmit());await W(3000);

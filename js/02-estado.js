@@ -57,7 +57,8 @@ const fromSP=al=>({id:"s"+al.id,spid:al.id,title:al.name,artist:(al.artists||[])
  type:al.album_type=="single"?(al.total_tracks>3?"EP":"Single"):al.album_type=="compilation"?"Compilation":"Album",img:al.images?.[0]?.url||"",mbid:"",tracks:null});
 const spDetails=async a=>{if(!a.spid||a.spDone||a.spBusy)return;a.spBusy=1;try{
  const al=await sp(`albums/${a.spid}`);a.img=al.images?.[0]?.url||a.img;
- if(!a.tracks?.length)a.tracks=(al.tracks?.items||[]).map(x=>({n:(al.tracks.items.some(y=>y.disc_number>1)?x.disc_number+"-":"")+x.track_number,title:x.name,len:x.duration_ms,r:0}));
+ const its=al.tracks?.items||[];if(a.tracks?.length==its.length)a.tracks.forEach((x,i)=>{if(x.by===undefined)x.by=(its[i].artists||[]).map(y=>y.name).join(", ")});
+ if(!a.tracks?.length)a.tracks=(al.tracks?.items||[]).map(x=>({n:(al.tracks.items.some(y=>y.disc_number>1)?x.disc_number+"-":"")+x.track_number,title:x.name,by:(x.artists||[]).map(y=>y.name).join(", "),len:x.duration_ms,r:0}));
  const upc=al.external_ids?.upc;
  if(upc)try{const j=await mb(`release?query=barcode:${encodeURIComponent(upc)}&limit=1`);const rel=(j.releases||[])[0];if(rel?.["release-group"]?.id){a.mbid=rel["release-group"].id;a.mbRel=rel.id}}catch(e){}
  if(!a.mbid)try{const rg=await findRG(a.title,a.artist.split(", ")[0]);if(rg&&norm(rg.title)==norm(a.title)){a.mbid=rg.id;a.artistId=rg["artist-credit"]?.[0]?.artist?.id||""}}catch(e){}
@@ -101,7 +102,7 @@ const loadDetailsMB=async a=>{if(!a.mbid||a.info||a.loading)return;a.loading=1;t
  const rels=(j.releases||[]).filter(r=>r.media?.some(m=>m["track-count"]));
  const rank=r=>(r.status=="Official"?"0":"1")+(r.date||"9999-99-99").padEnd(10,"9");
  rels.sort((x,y)=>rank(x).localeCompare(rank(y)));const rel0=rels[0];
- const info={credits:{},samples:[],sampledBy:[],genres:[]};
+ const info={credits:{},samples:[],sampledBy:[],genres:[],tv:2};
  if(rel0){const r=await mb(`release/${rel0.id}?inc=artist-credits+labels+recordings+artist-rels+recording-rels+recording-level-rels+work-rels+work-level-rels`);
   info.date=r.date||"";info.country=r.country||"";
   info.labels=[...new Set((r["label-info"]||[]).map(l=>[l.label?.name,l["catalog-number"]].filter(Boolean).join(" · ")).filter(Boolean))];
@@ -109,7 +110,7 @@ const loadDetailsMB=async a=>{if(!a.mbid||a.info||a.loading)return;a.loading=1;t
   for(const rl of r.relations||[])if(rl["target-type"]=="artist"&&rl.artist)add(rl.type,rl.artist.name,rl.attributes);
   let total=0;const tracks=[];
   for(const m of r.media||[])for(const tr of m.tracks||[]){const rec=tr.recording||{};const len=tr.length||rec.length||0;total+=len;
-   const tx={n:(r.media.length>1?m.position+"-":"")+(tr.number||tr.position),title:tr.title,len,r:0,prod:[],writers:[],samples:[]};
+   const tx={n:(r.media.length>1?m.position+"-":"")+(tr.number||tr.position),title:tr.title,by:credit(tr["artist-credit"]||rec["artist-credit"]),len,r:0,prod:[],writers:[],samples:[]};
    for(const rl of rec.relations||[]){
     if(rl["target-type"]=="artist"&&rl.artist){add(rl.type,rl.artist.name,rl.attributes);if(rl.type=="producer"&&!tx.prod.includes(rl.artist.name))tx.prod.push(rl.artist.name)}
     if(rl.type=="samples material"&&rl.recording){const it={title:rl.recording.title,artist:credit(rl.recording["artist-credit"])};
@@ -128,7 +129,7 @@ const loadDetailsMB=async a=>{if(!a.mbid||a.info||a.loading)return;a.loading=1;t
 // Primero la ficha compartida en Supabase (la llenó otro usuario); si no está, MusicBrainz y se guarda para el resto
 const loadDetails=async a=>{if(!a.mbid||a.info||a.loading)return;
  if(SB){a.loading=1;try{const {data}=await SB.from("album_cache").select("data").eq("mbid",a.mbid).maybeSingle();const c=data?.data;
-  if(c?.info){a.info=c.info;const old=a.tracks||[];if(c.tracks?.length)a.tracks=c.tracks.map((x,i)=>({...x,r:old[i]?.r||0,note:old[i]?.note||""}));
+  if(c?.info&&c.info.tv==2){a.info=c.info;const old=a.tracks||[];if(c.tracks?.length)a.tracks=c.tracks.map((x,i)=>({...x,r:old[i]?.r||0,note:old[i]?.note||""}));
    if(!a.manual&&trackAvg(a))a.rating=trackAvg(a);if(S.albums[a.id])persist();a.loading=0;if(a.info?.wd)loadWiki(a);return}}catch(e){}a.loading=0}
  await loadDetailsMB(a);
  if(a.info&&!a.tracksErr&&SB&&ME&&a.tracks?.length)SB.from("album_cache").upsert({mbid:a.mbid,data:{info:a.info,tracks:a.tracks.map(({r,note,...x})=>x)}}).then(()=>{},()=>{})};
