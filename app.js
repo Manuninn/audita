@@ -290,8 +290,14 @@ const itemHTML=(a,right="")=>{const s=S.albums[a.id];const r=right||(s?.rating?`
 const doSearch=async()=>{searchErr=false;if(searchMode=="ge"){try{await loadGenreList()}catch(e){}if($("sres"))$("sres").innerHTML=searchHTML();return}if(!searchQ.trim()){searchRes=null;return route()}searchRes="…";$("sres").innerHTML=searchHTML();
  try{if(searchMode=="rg"&&spOn()){const j=await sp(`search?type=album&limit=10&q=${encodeURIComponent(searchQ)}`);
   searchRes=(j.albums?.items||[]).map(fromSP);searchRes.forEach(a=>{if(!S.albums[a.id])tmp[a.id]=a})}
- else if(searchMode=="rg"){const j=await mb(`release-group?query=${encodeURIComponent(searchQ+" AND (primarytype:album OR primarytype:ep)")}&limit=20`);
-  searchRes=(j["release-groups"]||[]).map(fromRG);searchRes.forEach(a=>{if(!S.albums[a.id])tmp[a.id]=a})}
+ else if(searchMode=="rg"){const q0=searchQ;const [m,i]=await Promise.allSettled([mb(`release-group?query=${encodeURIComponent(searchQ+" AND (primarytype:album OR primarytype:ep)")}&limit=20`),itSearch(searchQ)]);
+  if(q0!=searchQ)return;if(m.status=="rejected"&&i.status=="rejected")throw m.reason;
+  const mbL=m.status=="fulfilled"?(m.value["release-groups"]||[]).map(fromRG):[];const itL=i.status=="fulfilled"?i.value:[];
+  const key=x=>norm(mainArtist(x.artist))+"|"+norm(cleanTitle(x.title));const have=new Map(mbL.map(x=>[key(x),x]));
+  itL.forEach(x=>{const h=have.get(key(x));if(h){if(!h.img)h.img=x.img}});
+  const extra=itL.filter(x=>!have.has(key(x))&&x.type!="Single");
+  const qn=norm(searchQ);const good=x=>norm(x.title+x.artist).includes(qn.slice(0,5))||qn.includes(norm(x.title).slice(0,5));
+  searchRes=[...mbL.filter(good),...extra,...mbL.filter(x=>!good(x))];searchRes.forEach(a=>{if(!S.albums[a.id])tmp[a.id]=a})}
  else{const j=await mb(`artist?query=${encodeURIComponent(searchQ)}&limit=15`);searchRes=j.artists||[]}}
  catch(e){searchErr=true;searchRes=null}
  if(location.hash=="#buscar"&&$("sres"))$("sres").innerHTML=searchHTML()};
@@ -360,7 +366,7 @@ const pickTopForm=()=>{const P=S.profile||{};const sel=new Set(P.top5||[]);const
  <div class="row" style="margin-top:14px"><button class="btn solid">${esc(t("saveBtn"))}</button><button type="button" class="btn" data-act="closeDlg">${esc(t("cancel"))}</button></div></form>`)};
 V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p><a class="btn" href="#perfil">${esc(t("back"))}</a>`;
  const avg=trackAvg(a);const saved=!!S.albums[a.id];const followed=a.artistId&&S.artists[a.artistId];
- if(a.spid&&!a.spDone)spDetails(a);else if(a.mbid&&!a.info&&!a.tracksErr&&!a.loading)loadDetails(a).then(()=>{if(location.hash=="#disco-"+id)route()});else if(a.info?.wd&&!a.info.wiki)loadWiki(a);
+ if(a.spid&&!a.spDone)spDetails(a);else if(a.itid&&!a.mbid&&!a.itDone)itDetails(a);else if(a.mbid&&!a.info&&!a.tracksErr&&!a.loading)loadDetails(a).then(()=>{if(location.hash=="#disco-"+id)route()});else if(a.info?.wd&&!a.info.wiki)loadWiki(a);
  const tr=a.tracks;
  const ratedN=(tr||[]).filter(x=>x.r).length;const wasOpen=openedId==a.id;openedId=a.id;
  const jc=`<div class="jc ${wasOpen?"open still":""}" id="jc"><div class="stage">
@@ -752,7 +758,7 @@ Object.assign(TX.es,{signup:"Crear cuenta",login:"Entrar",logout:"Cerrar sesión
  badLogin:"Mail o contraseña incorrectos.",notConfirmed:"Todavía no confirmaste el mail. Buscá el mensaje de Audita en tu casilla.",netErr:"No pude conectarme. Probá de nuevo en un rato.",
  confirmedOk:"Mail confirmado. Ya podés entrar.",findFriends:"Buscar amigos",findPh:"Nombre o @usuario",noUsers:"No encontré a nadie con ese nombre.",
  activity:"Actividad",noFollows:"Todavía no seguís a nadie. Buscá a tus amigos por su @usuario.",noActivity:"Tus amigos todavía no puntuaron discos.",
- loading:"Cargando…",newComments:"Comentarios en tus reseñas",commentedOn:"comentó",comments:"Comentarios",noComments:"Todavía no hay comentarios.",
+ loading:"Cargando…",newComments:"Novedades de tus reseñas",likedYour:"le dio me gusta a tu reseña de",commentedOn:"comentó",comments:"Comentarios",noComments:"Todavía no hay comentarios.",
  commentPh:"Escribí un comentario…",send:"Enviar",delComment:"Borrar",reviewBy:"Reseña de",noReview:"Sin reseña escrita, solo puntaje.",
  followers:"seguidores",followingN:"siguiendo",recent:"Lo último que escuchó",syncing:"Sincronizando…",synced:"Sincronizado",account:"Cuenta",
  accountOn:"Tus discos se guardan en la nube con esta cuenta.",seeComments:"Ver comentarios",noAccountShort:"Creá una cuenta para ver a tus amigos.",
@@ -766,7 +772,7 @@ Object.assign(TX.en,{signup:"Sign up",login:"Log in",logout:"Log out",email:"Ema
  badLogin:"Wrong email or password.",notConfirmed:"You haven't confirmed your email yet. Look for the Audita message in your inbox.",netErr:"Couldn't connect. Try again in a bit.",
  confirmedOk:"Email confirmed. You can log in now.",findFriends:"Find friends",findPh:"Name or @username",noUsers:"Nobody found with that name.",
  activity:"Activity",noFollows:"You don't follow anyone yet. Look your friends up by @username.",noActivity:"Your friends haven't rated any records yet.",
- loading:"Loading…",newComments:"Comments on your reviews",commentedOn:"commented on",comments:"Comments",noComments:"No comments yet.",
+ loading:"Loading…",newComments:"On your reviews",likedYour:"liked your review of",commentedOn:"commented on",comments:"Comments",noComments:"No comments yet.",
  commentPh:"Write a comment…",send:"Send",delComment:"Delete",reviewBy:"Review by",noReview:"No written review, just a rating.",
  followers:"followers",followingN:"following",recent:"Recently listened",syncing:"Syncing…",synced:"Synced",account:"Account",
  accountOn:"Your records are saved to the cloud with this account.",seeComments:"See comments",noAccountShort:"Create an account to see your friends.",
@@ -827,8 +833,9 @@ const loadFeed=async()=>{if(!ME||!FOL||feedBusy)return;feedBusy=true;try{const i
  if(error)throw error;await getProfiles(data.map(r=>r.user_id));
  const cc={};if(data.length){const {data:cs}=await SB.from("comments").select("owner,album_id").in("owner",[...new Set(data.map(r=>r.user_id))]).limit(2000);(cs||[]).forEach(c=>{const k=c.owner+c.album_id;cc[k]=(cc[k]||0)+1})}
  await loadLikes(data);FEED=data.map(r=>({...r,nc:cc[r.user_id+r.album_id]||0}))}catch(e){FEED=FEED||"err"}finally{feedBusy=false;if(cur()=="amigos")route()}};
-const loadInbox=async()=>{if(!ME)return;const {data}=await SB.from("comments").select("id,user_id,owner,album_id,body,created_at").eq("owner",ME.id).neq("user_id",ME.id).order("created_at",{ascending:false}).limit(8);
- if(!data)return;await getProfiles(data.map(c=>c.user_id));INBOX=data;const titles=await SB.from("logs").select("album_id,title").eq("user_id",ME.id).in("album_id",[...new Set(data.map(c=>c.album_id))]);
+const loadInbox=async()=>{if(!ME)return;const [{data:cm},{data:lk}]=await Promise.all([SB.from("comments").select("id,user_id,owner,album_id,body,created_at").eq("owner",ME.id).neq("user_id",ME.id).order("created_at",{ascending:false}).limit(8),
+  SB.from("likes").select("user_id,owner,album_id,created_at").eq("owner",ME.id).neq("user_id",ME.id).order("created_at",{ascending:false}).limit(8)]);
+ if(!cm&&!lk)return;const data=[...(cm||[]),...(lk||[]).map(l=>({...l,like:1,body:""}))].sort((x,y)=>y.created_at.localeCompare(x.created_at)).slice(0,10);await getProfiles(data.map(c=>c.user_id));INBOX=data;const titles=await SB.from("logs").select("album_id,title").eq("user_id",ME.id).in("album_id",[...new Set(data.map(c=>c.album_id))]);
  const tt={};(titles.data||[]).forEach(r=>tt[r.album_id]=r.title);INBOX.forEach(c=>c.title=tt[c.album_id]||"");renderTabs(TABOF(cur()))};
 const unseenC=()=>INBOX?INBOX.filter(c=>c.created_at>(SY().seenC||"")).length:0;
 let userT;const findUsers=q=>{UQ=q;clearTimeout(userT);if(!q.trim()){URES=null;$("ures")&&($("ures").innerHTML="");return}
@@ -853,7 +860,7 @@ V.amigos=()=>{if(authHash)return `<h1>${esc(t("friends"))}</h1><p class="sub">${
  if(!ME)return `<h1>${esc(t("friends"))}</h1><p class="sub">${esc(t("friendsSub"))}</p>${authHTML()}`;
  if(!FOL)loadFollows();const nC=unseenC();const tab=amTab||(FOL&&!FOL.size?"comm":"friends");
  const inbox=INBOX&&INBOX.length?`<h2>${esc(t("newComments"))}${nC?` <span class="chip t">${nC}</span>`:""}</h2><div class="list">${INBOX.slice(0,5).map(c=>{const p=PC[c.user_id]||{};
-  return `<a class="item" style="grid-template-columns:44px minmax(0,1fr)" href="#resena-${ME.id}-${encodeURIComponent(c.album_id)}">${av(p)}<div><div class="small"><b>@${esc(p.username||"")}</b> ${esc(t("commentedOn"))} <b>${esc(c.title)}</b> · ${esc(ago(c.created_at))}</div><div class="fexc">${esc(c.body.slice(0,140))}</div></div></a>`}).join("")}</div>`:"";
+  return `<a class="item" style="grid-template-columns:44px minmax(0,1fr)" href="#resena-${ME.id}-${encodeURIComponent(c.album_id)}">${av(p)}<div><div class="small"><b>@${esc(p.username||"")}</b> ${esc(t(c.like?"likedYour":"commentedOn"))} <b>${esc(c.title)}</b> · ${esc(ago(c.created_at))}</div>${c.body?`<div class="fexc">${esc(c.body.slice(0,140))}</div>`:""}</div></a>`}).join("")}</div>`:"";
  if(nC){SY().seenC=INBOX[0].created_at;persist();setTimeout(()=>renderTabs("amigos"),0)}
  return `<h1>${esc(t("friends"))}</h1><p class="sub">${esc(t("friendsSub"))}</p>
  <form id="uform" role="search"><input id="uq" type="search" autocomplete="off" autocapitalize="none" placeholder="${esc(t("findPh"))}" aria-label="${esc(t("findFriends"))}" value="${esc(UQ)}"></form><div id="ures">${usersHTML()}</div>
@@ -1021,6 +1028,22 @@ const nrHTML=()=>{loadNR();if(!NR?.items?.length)return "";
   return `<a class="dcell" href="#disco-${esc(a.id)}" data-act="nrOpen" data-k="${esc(a.id)}" data-nr="1">${cover(a)}<div class="dt">${esc(x.title)}</div><div class="small">${esc(x.artist)}</div><div class="small">${esc(fmtDate(x.date,{day:"numeric",month:"short"}))}</div></a>`}).join("")}</div>`};
 Object.assign(A,{nrOpen(k){const a=getA(k);if(!a)return;if(!S.albums[k])tmp[k]=a;if(!a.mbid||!a.artistId)a.resolving=1;location.hash="disco-"+k;
  resolveReco(a).then(()=>{if(a.mbid){S.recoMB=S.recoMB||{};S.recoMB[k]=a.mbid;persist()}})}});
+
+// Catálogo de Apple Music (iTunes Search API, gratis y sin clave) como segunda fuente de discos
+let jpN=0;const jsonp=(url,ms=9000)=>new Promise((res,rej)=>{const cb="__itcb"+(++jpN);const s=document.createElement("script");
+ const done=(e,d)=>{clearTimeout(tm);delete window[cb];s.remove();e?rej(e):res(d)};const tm=setTimeout(()=>done(new Error("timeout")),ms);
+ window[cb]=d=>done(null,d);s.onerror=()=>done(new Error("load"));s.src=url+(url.includes("?")?"&":"?")+"callback="+cb;document.head.appendChild(s)});
+const itCountry=()=>S.lang=="en"?"US":"AR";
+const fromIT=c=>{const nm=c.collectionName||"";const type=/ - EP$/.test(nm)?"EP":/ - Single$/.test(nm)?"Single":"Album";
+ return {id:"i"+c.collectionId,itid:String(c.collectionId),title:nm.replace(/ - (EP|Single)$/,""),artist:c.artistName||"",year:(c.releaseDate||"").slice(0,4),date:(c.releaseDate||"").slice(0,10),
+  type,img:(c.artworkUrl100||"").replace(/\/\d+x\d+bb\./,"/600x600bb."),tracks:null,itGenre:c.primaryGenreName||"",mbid:""}};
+const itSearch=async q=>{const j=await jsonp(`https://itunes.apple.com/search?media=music&entity=album&limit=20&country=${itCountry()}&term=${encodeURIComponent(q)}`);return (j.results||[]).filter(c=>c.collectionId).map(fromIT)};
+const itDetails=async a=>{if(a.itBusy)return;a.itBusy=1;a.resolving=1;
+ try{const rg=await findRG(cleanTitle(a.title),mainArtist(a.artist));if(rg&&norm(rg.title)==norm(cleanTitle(a.title))){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId}}catch(e){}
+ if(!a.mbid){try{const j=await jsonp(`https://itunes.apple.com/lookup?id=${a.itid}&entity=song&country=${itCountry()}`);
+  const tr=(j.results||[]).filter(x=>x.wrapperType=="track").sort((x,y)=>(x.discNumber-y.discNumber)||(x.trackNumber-y.trackNumber));
+  if(tr.length&&!a.tracks?.length)a.tracks=tr.map((x,i)=>({n:i+1,title:x.trackName,r:0,len:x.trackTimeMillis}));a.info=a.info||{genres:a.itGenre?[a.itGenre]:[]}}catch(e){a.tracksErr=1}}
+ a.itDone=1;a.resolving=0;a.itBusy=0;if(S.albums[a.id])commit(a);if(location.hash=="#disco-"+a.id)route()};
 
 route();spCallback();
 if(Object.keys(S.artists).length&&Date.now()-S.lastCheck>12*36e5)setTimeout(()=>checkNews(true),1500);
