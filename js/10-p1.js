@@ -10,7 +10,7 @@ Object.assign(TX.es,{searchingMore:"Buscando en más catálogos…",retry:"Reint
  obHi:"Bienvenido a Audita",obHiSub:"Tu diario de discos. En un minuto lo dejamos listo.",obG:"¿Qué escuchás?",obGSub:"Elegí algunos géneros (los podés cambiar después).",
  obR:"Puntuá discos que conozcas",obRSub:"Tocá las estrellas. Así tu perfil arranca con vida.",obRated:n=>n==1?"1 disco puntuado":`${n} discos puntuados`,
  obF:"Casi listo",obFSub:"Seguí a otras personas para ver qué escuchan, o creá tu cuenta para no perder tu diario.",obNext:"Siguiente",obSkip:"Saltear",obStart:"Empezar",obAcc:"Crear cuenta",
- impT:"Importar tu historial",impSub:"Traé lo que ya escuchaste desde Spotify, Last.fm o Rate Your Music.",impHow:"Spotify: en spotify.com/account/privacy pedí el «Historial de reproducción extendido» y subí los .json. Last.fm: exportá tus scrobbles a CSV (por ejemplo en lastfm.ghan.nl/export). RYM: exportá tu colección en CSV.",
+ impT:"Importar tu historial",impSub:"Traé lo que ya escuchaste desde Spotify, Apple Music, Last.fm o Rate Your Music.",impHow:"Spotify: en spotify.com/account/privacy pedí el «Historial de reproducción extendido» y subí los .json. Last.fm: exportá tus scrobbles a CSV (por ejemplo en lastfm.ghan.nl/export). RYM: exportá tu colección en CSV. Apple Music: en privacy.apple.com pedí una copia de tus datos (Servicios multimedia de Apple), descomprimí lo que te mandan y subí «Apple Music Play Activity.csv» o «Apple Music Library Tracks.json».",
  impPick:"Elegir archivos",impFound:(n,r)=>`Encontramos ${n} discos${r?` (${r} con puntaje)`:""}.`,impMin:"Importar los que escuchaste al menos",impTimes:"veces",impGo:n=>`Importar ${n} discos`,impDone:n=>`Listo: ${n} discos agregados a tu diario.`,impNone:"No encontramos discos en esos archivos. Si es el historial común de Spotify (sin álbumes), pedí el extendido.",
  dupMerged:n=>n==1?"Se unió 1 disco repetido en tu diario.":`Se unieron ${n} discos repetidos en tu diario.`,errGeneric:"No se pudo cargar."});
 Object.assign(TX.en,{searchingMore:"Searching more catalogs…",retry:"Retry",loadMore:"Load more",
@@ -24,7 +24,7 @@ Object.assign(TX.en,{searchingMore:"Searching more catalogs…",retry:"Retry",lo
  obHi:"Welcome to Audita",obHiSub:"Your record diary. Let's set it up in a minute.",obG:"What do you listen to?",obGSub:"Pick a few genres (you can change them later).",
  obR:"Rate records you know",obRSub:"Tap the stars. Your profile starts with some life.",obRated:n=>n==1?"1 record rated":`${n} records rated`,
  obF:"Almost there",obFSub:"Follow people to see what they listen to, or sign up so you don't lose your diary.",obNext:"Next",obSkip:"Skip",obStart:"Start",obAcc:"Sign up",
- impT:"Import your history",impSub:"Bring what you've already listened to from Spotify, Last.fm or Rate Your Music.",impHow:"Spotify: at spotify.com/account/privacy request your “Extended streaming history” and upload the .json files. Last.fm: export your scrobbles to CSV (e.g. at lastfm.ghan.nl/export). RYM: export your collection as CSV.",
+ impT:"Import your history",impSub:"Bring what you've already listened to from Spotify, Apple Music, Last.fm or Rate Your Music.",impHow:"Spotify: at spotify.com/account/privacy request your “Extended streaming history” and upload the .json files. Last.fm: export your scrobbles to CSV (e.g. at lastfm.ghan.nl/export). RYM: export your collection as CSV. Apple Music: at privacy.apple.com request a copy of your data (Apple Media Services), unzip it and upload “Apple Music Play Activity.csv” or “Apple Music Library Tracks.json”.",
  impPick:"Choose files",impFound:(n,r)=>`We found ${n} records${r?` (${r} with ratings)`:""}.`,impMin:"Import the ones you played at least",impTimes:"times",impGo:n=>`Import ${n} records`,impDone:n=>`Done: ${n} records added to your diary.`,impNone:"We didn't find records in those files. If it's Spotify's basic history (no albums), request the extended one.",
  dupMerged:n=>n==1?"1 duplicate record was merged in your diary.":`${n} duplicate records were merged in your diary.`,errGeneric:"Couldn't load."});
 
@@ -146,10 +146,14 @@ const parseImport=async files=>{const agg={};const add=(artist,title,date,rating
   const x=agg[k]=agg[k]||{artist,title,plays:0,last:"",rating:0};x.plays+=plays;if(date&&date>x.last)x.last=date;if(rating)x.rating=rating};
  for(const f of files){const txt=await f.text();
   if(/\.json$/i.test(f.name)||/^\s*[\[{]/.test(txt)){let j;try{j=JSON.parse(txt)}catch(e){continue}
-   if(Array.isArray(j))j.forEach(r=>{if(r.master_metadata_album_album_name&&(r.ms_played||0)>=30000)add(r.master_metadata_album_artist_name,r.master_metadata_album_album_name,isoDate(r.ts),0)});
+   if(Array.isArray(j))j.forEach(r=>{if(r.master_metadata_album_album_name&&(r.ms_played||0)>=30000)add(r.master_metadata_album_artist_name,r.master_metadata_album_album_name,isoDate(r.ts),0);
+    else if(r.Album&&(r["Album Artist"]||r.Artist)&&!r["Is Podcast"])add(r["Album Artist"]||r.Artist,r.Album,isoDate(r["Last Played Date"]||""),0,+r["Play Count"]||0)});
    else if(Array.isArray(j.albums))j.albums.forEach(r=>add(r.artist,r.album,"",0,99))}
   else{const rows=parseCSV(txt);if(!rows.length)continue;const h=rows[0].map(x=>x.trim().toLowerCase());
-   if(h.includes("rym album")||h.includes("title")&&h.includes("rating")){const ix=n=>h.indexOf(n);const fn=ix("first name"),ln=ix("last name"),ti=ix("title"),ra=ix("rating");
+   const hi=n=>h.indexOf(n);
+   if(hi("album name")>=0&&(hi("artist name")>=0||hi("container artist name")>=0)){const b=hi("album name"),a=hi("artist name")>=0?hi("artist name"):hi("container artist name"),d=hi("event start timestamp")>=0?hi("event start timestamp"):hi("event end timestamp"),ms=hi("play duration milliseconds");
+    rows.slice(1).forEach(r=>{if(ms>=0&&(+r[ms]||0)<30000)return;add(r[a],r[b],isoDate(r[d]||""),0)})}
+   else if(h.includes("rym album")||h.includes("title")&&h.includes("rating")){const ix=n=>h.indexOf(n);const fn=ix("first name"),ln=ix("last name"),ti=ix("title"),ra=ix("rating");
     rows.slice(1).forEach(r=>{const art=[r[fn],r[ln]].filter(Boolean).join(" ")||r[ix("first name localized")]||"";const rt=Math.round((+r[ra]||0))/2;add(art,r[ti],"",rt>0?Math.min(5,rt):0,rt>0?99:1)})}
    else if(h.includes("artist")&&h.includes("album")){const a=h.indexOf("artist"),b=h.indexOf("album"),d=Math.max(h.indexOf("date"),h.indexOf("uts"));rows.slice(1).forEach(r=>add(r[a],r[b],isoDate(r[d]),0))}
    else rows.forEach(r=>add(r[0],r[1],isoDate(r[3]),0))}}
