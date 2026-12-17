@@ -13,7 +13,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  emptyBacklog:"Nada en la bandeja. Guardá discos para escuchar después.",emptyFavs:"Marcá tus discos favoritos con el corazón.",
  yourRating:"Tu puntaje",tracks:"Canciones",tracksAvg:"Promedio de canciones",usingAvg:"Se usa el promedio",usingManual:"Usás tu propio puntaje",backToAvg:"Usar el promedio",
  noTracksAvg:"Puntuá canciones y el disco toma el promedio solo. También podés ponerle tu nota directamente.",
- review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",filterStars:"Filtrar por estrellas",allStars:"Todas",noStars:"Sin puntaje",showing:"Mostrando",songDate:"Una canción nombra el",isToday:"es hoy",wdFallback:"Salió un día como hoy.",typeArtist:"Escribí y elegí de la lista",typeVenue:"Ej: Movistar Arena, Luna Park…",useNewVenue:"Usar",newVenueSub:"Lugar nuevo: queda guardado para la próxima",artistGenres:"(géneros del artista)",genre:"Género",genresTab:"Géneros",loadingGenre:"Buscando artistas y discos del género…",inYourTower:"En tu torre",seeArtist:"Ver perfil",yearsShort:"años de carrera",albumsShort:"discos",yourRated:"puntuados por vos",yourAvg:"tu promedio",loadingArtist:"Armando el perfil…",band:"Banda",soloist:"Solista",discography:"Discografía",collabs:"Colaboraciones",liveComp:"En vivo, compilados y otros",members:"Integrantes",memberOf:"Integró",workedWith:"Trabajó con",similar:"Artistas similares",noSimilar:"Todavía no hay similares para este artista.",spTxt:"Conectá tu cuenta para buscar en el catálogo de Spotify y abrir cada disco directo en la app.",spIn:"Conectar Spotify",spOut:"Desconectar",spConnected:"Spotify conectado",spOk:"Spotify conectado",spFail:"No se pudo conectar Spotify",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
+ review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",ranking:"Ranking",topTitle:"Los 1000 artistas más importantes",topTitleAr:"Los 1000 artistas argentinos más importantes",world:"Mundo",topSub:"Ordenados por su presencia en Wikipedia en todos los idiomas (datos de Wikidata). Tocá uno para ver su perfil completo.",loadingTop:"Armando el ranking… puede tardar hasta un minuto la primera vez.",filterName:"Filtrar por nombre",allCountries:"Todos los países",showMore:"Mostrar más",retry:"Reintentar",exploreTop:"Explorar los 1000 más importantes",filterStars:"Filtrar por estrellas",allStars:"Todas",noStars:"Sin puntaje",showing:"Mostrando",songDate:"Una canción nombra el",isToday:"es hoy",wdFallback:"Salió un día como hoy.",typeArtist:"Escribí y elegí de la lista",typeVenue:"Ej: Movistar Arena, Luna Park…",useNewVenue:"Usar",newVenueSub:"Lugar nuevo: queda guardado para la próxima",artistGenres:"(géneros del artista)",genre:"Género",genresTab:"Géneros",loadingGenre:"Buscando artistas y discos del género…",inYourTower:"En tu torre",seeArtist:"Ver perfil",yearsShort:"años de carrera",albumsShort:"discos",yourRated:"puntuados por vos",yourAvg:"tu promedio",loadingArtist:"Armando el perfil…",band:"Banda",soloist:"Solista",discography:"Discografía",collabs:"Colaboraciones",liveComp:"En vivo, compilados y otros",members:"Integrantes",memberOf:"Integró",workedWith:"Trabajó con",similar:"Artistas similares",noSimilar:"Todavía no hay similares para este artista.",spTxt:"Conectá tu cuenta para buscar en el catálogo de Spotify y abrir cada disco directo en la app.",spIn:"Conectar Spotify",spOut:"Desconectar",spConnected:"Spotify conectado",spOk:"Spotify conectado",spFail:"No se pudo conectar Spotify",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
  favorite:"Favorito",loadingTracks:"Buscando canciones…",noTracks:"No hay canciones cargadas.",pasteTracks:"Pegá las canciones, una por línea",saveTracks:"Guardar canciones",
  del:"Borrar de mi torre",delQ:"¿Borrar este disco y todo lo que escribiste?",yes:"Sí, borrar",cancel:"Cancelar",
  title:"Título",artist:"Artista",year:"Año",type:"Tipo",add:"Agregar",album:"Disco",ep:"EP",single:"Simple",
@@ -43,7 +43,7 @@ en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",
  emptyBacklog:"Nothing on deck. Save records to listen later.",emptyFavs:"Mark your favorite records with the heart.",
  yourRating:"Your rating",tracks:"Tracks",tracksAvg:"Track average",usingAvg:"Using the average",usingManual:"Using your own rating",backToAvg:"Use the average",
  noTracksAvg:"Rate tracks and the record takes their average. You can also set your own rating.",
- review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",filterStars:"Filter by stars",allStars:"All",noStars:"Unrated",showing:"Showing",songDate:"A song names",isToday:"that's today",wdFallback:"Released on a day like today.",typeArtist:"Type and pick from the list",typeVenue:"E.g. Movistar Arena, Luna Park…",useNewVenue:"Use",newVenueSub:"New venue: saved for next time",artistGenres:"(artist genres)",genre:"Genre",genresTab:"Genres",loadingGenre:"Finding artists and records in this genre…",inYourTower:"In your tower",seeArtist:"See profile",yearsShort:"years active",albumsShort:"albums",yourRated:"rated by you",yourAvg:"your average",loadingArtist:"Building the profile…",band:"Band",soloist:"Solo artist",discography:"Discography",collabs:"Collaborations",liveComp:"Live, compilations and more",members:"Members",memberOf:"Member of",workedWith:"Worked with",similar:"Similar artists",noSimilar:"No similar artists for this one yet.",spTxt:"Connect your account to search Spotify's catalog and open each record straight in the app.",spIn:"Connect Spotify",spOut:"Disconnect",spConnected:"Spotify connected",spOk:"Spotify connected",spFail:"Couldn't connect Spotify",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
+ review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",ranking:"Ranking",topTitle:"The 1000 most important artists",topTitleAr:"The 1000 most important Argentine artists",world:"World",topSub:"Ranked by their presence on Wikipedia across languages (Wikidata data). Tap one for the full profile.",loadingTop:"Building the ranking… it can take up to a minute the first time.",filterName:"Filter by name",allCountries:"All countries",showMore:"Show more",retry:"Retry",exploreTop:"Explore the top 1000",filterStars:"Filter by stars",allStars:"All",noStars:"Unrated",showing:"Showing",songDate:"A song names",isToday:"that's today",wdFallback:"Released on a day like today.",typeArtist:"Type and pick from the list",typeVenue:"E.g. Movistar Arena, Luna Park…",useNewVenue:"Use",newVenueSub:"New venue: saved for next time",artistGenres:"(artist genres)",genre:"Genre",genresTab:"Genres",loadingGenre:"Finding artists and records in this genre…",inYourTower:"In your tower",seeArtist:"See profile",yearsShort:"years active",albumsShort:"albums",yourRated:"rated by you",yourAvg:"your average",loadingArtist:"Building the profile…",band:"Band",soloist:"Solo artist",discography:"Discography",collabs:"Collaborations",liveComp:"Live, compilations and more",members:"Members",memberOf:"Member of",workedWith:"Worked with",similar:"Similar artists",noSimilar:"No similar artists for this one yet.",spTxt:"Connect your account to search Spotify's catalog and open each record straight in the app.",spIn:"Connect Spotify",spOut:"Disconnect",spConnected:"Spotify connected",spOk:"Spotify connected",spFail:"Couldn't connect Spotify",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
  favorite:"Favorite",loadingTracks:"Finding tracks…",noTracks:"No tracks loaded.",pasteTracks:"Paste the tracks, one per line",saveTracks:"Save tracks",
  del:"Remove from my tower",delQ:"Remove this record and everything you wrote?",yes:"Yes, remove",cancel:"Cancel",
  title:"Title",artist:"Artist",year:"Year",type:"Type",add:"Add",album:"Album",ep:"EP",single:"Single",
@@ -464,7 +464,7 @@ V.genero=slug=>{const g=GSLUG[slug]||slug.replace(/-/g," ");const o=GC[g];
  const mine=Object.values(S.albums).filter(a=>(a.info?.genres||[]).some(x=>x.toLowerCase()==g.toLowerCase()));
  const spNames=new Set((o?.sp||[]).map(x=>norm(x.name)));
  const arts=[...(o?.sp||[]).map(x=>{const m=(o.ar||[]).find(y=>norm(y.name)==norm(x.name));return{...x,id:m?.id||""}}),...(o?.ar||[]).filter(x=>!spNames.has(norm(x.name)))];
- return `<div class="ghero"><div class="small">${esc(t("genre"))}</div><h1>${esc(g)}</h1></div>
+ return `<div class="ghero"><div class="small">${esc(t("genre"))}</div><h1 style="text-transform:capitalize">${esc(g)}</h1></div>
  ${!o||o.busy?`<p class="sub">${esc(t("loadingGenre"))}</p>`:o.err&&!arts.length&&!o.al.length?`<div class="note">${esc(t("offline"))}</div>`:""}
  ${mine.length?`<h2>${esc(t("inYourTower"))}</h2><div class="dgrid">${mine.map(a=>`<a href="#disco-${esc(a.id)}" class="dcell">${cover(a)}<div class="dt">${esc(a.title)}</div><div class="small">${esc(a.artist)}</div></a>`).join("")}</div>`:""}
  ${arts.length?`<h2>${esc(t("artistsTab"))}</h2><div class="glist">${arts.map(x=>{const c=AC[x.id];const ph=artPhoto({name:x.name,img:x.img||c?.img||"",spImg:c?.spImg});
@@ -493,10 +493,47 @@ const suggVenue=inp=>{const n=norm(inp.value);if(!n){suggBox(inp,[],()=>{});retu
  if(!L.some(v=>norm(v.name)==n))items.push({label:`${t("useNewVenue")} «${inp.value.trim()}»`,sub:t("newVenueSub"),manual:1});
  suggBox(inp,items,it=>{if(it.manual){inp.focus();return}inp.value=it.v.name;const c=$("sc");if(c)c.value=[it.v.area,zoneLabel(it.v.zone)].filter((x,i,a)=>x&&a.indexOf(x)==i).join(", ")})};
 
+// ---------- Los 1000 artistas más importantes (Wikidata, por presencia en Wikipedia) ----------
+const TOPS={};try{TOPS.world=JSON.parse(localStorage.getItem("audita.top")||"null");TOPS.ar=JSON.parse(localStorage.getItem("audita.top.ar")||"null")}catch(e){}
+let topScope="world",topBusy={},topErr={},topQ="",topC="";
+const loadTop=async(sc=topScope)=>{const T0=TOPS[sc];if(T0&&Date.now()-T0.at<30*864e5)return;if(topBusy[sc])return;topBusy[sc]=true;topErr[sc]=false;
+ const L=S.lang=="en"?"en":"es";
+ const q=`SELECT ?a ?mbid ?sl (SAMPLE(?img) AS ?im) (SAMPLE(?cl) AS ?c) (SAMPLE(?lb) AS ?name) WHERE {
+ ?a wdt:P434 ?mbid; wikibase:sitelinks ?sl. ${sc=="ar"?"{ ?a wdt:P27 wd:Q414 } UNION { ?a wdt:P495 wd:Q414 } FILTER(?sl > 2)":"FILTER(?sl > 35)"}
+ { ?a wdt:P106 ?occ. VALUES ?occ { wd:Q177220 wd:Q639669 wd:Q488205 wd:Q2252262 wd:Q36834 wd:Q183945 wd:Q130857 wd:Q855091 wd:Q753110 } }
+ UNION { ?a wdt:P31 ?ty. VALUES ?ty { wd:Q215380 wd:Q5741069 wd:Q216337 wd:Q641066 wd:Q2088357 } }
+ OPTIONAL { ?a wdt:P18 ?img }
+ OPTIONAL { ?a wdt:P27|wdt:P495 ?co. ?co rdfs:label ?cl. FILTER(LANG(?cl) = "${L}") }
+ OPTIONAL { ?a rdfs:label ?lb. FILTER(LANG(?lb) = "en") }
+ } GROUP BY ?a ?mbid ?sl ORDER BY DESC(?sl) LIMIT 1000`;
+ try{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),55000);
+  const r=await fetch("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(q),{headers:{Accept:"application/sparql-results+json"},signal:ac.signal});clearTimeout(tm);
+  if(!r.ok)throw new Error("wd "+r.status);const j=await r.json();const seen=new Set();const list=[];
+  for(const b of j.results?.bindings||[]){const id=b.mbid?.value;if(!id||seen.has(id))continue;seen.add(id);
+   const im=b.im?.value?b.im.value.replace(/^http:/,"https:")+"?width=240":"";
+   list.push({id,n:b.name?.value||"",c:b.c?.value||"",im});
+   if(im&&!AC[id])AC[id]={id,name:b.name?.value||"",img:im.replace("width=240","width=480"),at:0}}
+  TOPS[sc]={at:Date.now(),list};try{localStorage.setItem(sc=="ar"?"audita.top.ar":"audita.top",JSON.stringify(TOPS[sc]))}catch(e){}}catch(e){topErr[sc]=true}
+ topBusy[sc]=false;if(location.hash=="#top")route()};
+let topLimit=60;
+V.top=()=>{const TOP=TOPS[topScope];if(!TOP)loadTop();const list=TOP?.list||[];
+ const countries=[...list.reduce((m,x)=>x.c?m.set(x.c,(m.get(x.c)||0)+1):m,new Map())].sort((a,b)=>b[1]-a[1]).slice(0,30);
+ const n=norm(topQ);const f=list.map((x,i)=>({...x,rk:i+1})).filter(x=>(!n||norm(x.n).includes(n))&&(!topC||x.c==topC));
+ return `<div class="ghero"><div class="small">${esc(t("ranking"))}</div><h1>${esc(t(topScope=="ar"?"topTitleAr":"topTitle"))}</h1></div>
+ <div class="seg"><button data-act="topScope" data-k="world" aria-pressed="${topScope=="world"}">${esc(t("world"))}</button><button data-act="topScope" data-k="ar" aria-pressed="${topScope=="ar"}">Argentina</button></div>
+ <p class="sub">${esc(t("topSub"))}</p>
+ ${!TOP?(topErr[topScope]?`<div class="note">${esc(t("offline"))}</div><p><button class="btn" data-act="topRetry">${esc(t("retry"))}</button></p>`:`<p class="sub">${esc(t("loadingTop"))}</p>`):`
+ <div class="row" style="flex-wrap:nowrap"><input type="search" id="topq" placeholder="${esc(t("filterName"))}" value="${esc(topQ)}" autocomplete="off">
+ ${topScope=="ar"?"":`<select id="topc" style="max-width:44%"><option value="">${esc(t("allCountries"))}</option>${countries.map(([c,k])=>`<option value="${esc(c)}" ${topC==c?"selected":""}>${esc(c)} · ${k}</option>`).join("")}</select>`}</div>
+ <div class="glist top" id="toplist">${topCells(f)}</div>
+ ${f.length>topLimit?`<p style="text-align:center"><button class="btn" data-act="topMore">${esc(t("showMore"))} (${f.length-topLimit})</button></p>`:""}`}`};
+const topCells=f=>f.slice(0,topLimit).map(x=>`<a class="gart" href="#artista-${esc(x.id)}"><span class="rk">${x.rk}</span>${artPhoto({name:x.n,img:x.im})}<span>${esc(x.n)}</span></a>`).join("")||`<p class="sub">${esc(t("noRes"))}</p>`;
+
 let checking=false;
 V.artistas=()=>{const ars=Object.values(S.artists).sort((a,b)=>a.name.localeCompare(b.name));const news=[...S.news].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
  setTimeout(()=>{if(S.news.some(n=>!n.seen)){S.news.forEach(n=>n.seen=1);persist()}},1500);
  return `<h1>${esc(t("artistsTitle"))}</h1><p class="sub">${esc(t("artistsSub"))}</p>
+ <a class="btn dark" href="#top">${esc(t("exploreTop"))} ›</a>
  <h2>${esc(t("news"))}</h2><div class="row"><button class="btn dark" data-act="check" ${checking||!ars.length?"disabled":""}>${esc(checking?t("checking"):t("checkNow"))}</button>
  <span class="small">${esc(t("lastCheck"))}: ${S.lastCheck?esc(new Date(S.lastCheck).toLocaleString(S.lang=="en"?"en-US":"es-AR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})):esc(t("never"))}</span></div>
  ${news.length?`<div class="list" style="margin-top:8px">${news.slice(0,40).map(n=>{tmp[n.id]=tmp[n.id]||S.albums[n.id]||{id:n.id,mbid:n.id,title:n.title,artist:n.artist,artistId:n.artistId,year:(n.date||"").slice(0,4),type:n.type,tracks:null};
@@ -569,7 +606,7 @@ const confirmDlg=(q,act,k)=>openDlg(`<h3 style="margin-bottom:14px">${esc(q)}</h
 const cur=()=>{const h=location.hash.slice(1)||"hoy";return h.startsWith("disco-")?"disco":h.startsWith("artista-")?"artista":h.startsWith("genero-")?"genero":h};
 const route=()=>{const h=location.hash.slice(1)||"hoy";const c=cur();document.documentElement.lang=S.lang;$("gear").setAttribute("aria-label",t("settings"));
  const y=c==lastView?scrollY:0;
- $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):c=="artista"?V.artista(h.slice(8)):c=="genero"?V.genero(h.slice(7)):(V[c]||V.hoy)();renderTabs(c=="disco"?"torre":c=="artista"?"artistas":c=="genero"?"buscar":c);if(c=="hoy")fillRecoCovers();if(c=="disco"){const j=$("jc");if(j&&!j.classList.contains("open"))setTimeout(()=>j.classList.add("open"),350)}else openedId="";
+ $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):c=="artista"?V.artista(h.slice(8)):c=="genero"?V.genero(h.slice(7)):(V[c]||V.hoy)();renderTabs(c=="disco"?"torre":c=="artista"||c=="top"?"artistas":c=="genero"?"buscar":c);if(c=="hoy")fillRecoCovers();if(c=="disco"){const j=$("jc");if(j&&!j.classList.contains("open"))setTimeout(()=>j.classList.add("open"),350)}else openedId="";
  if(c!=lastView)scrollTo(0,0);else scrollTo(0,y);lastView=c};
 let lastView="";
 addEventListener("hashchange",()=>{lastView="";route()});
@@ -598,6 +635,9 @@ const A={
  smode(k){searchMode=k;searchRes=null;route();if(searchQ||k=="ge")doSearch()},
  artByName:async(k)=>{try{const j=await mb(`artist?query=${encodeURIComponent(`artist:"${k}"`)}&limit=5`);const m=(j.artists||[]).find(x=>norm(x.name)==norm(k))||(j.artists||[])[0];if(m)location.hash="artista-"+m.id;else toast(t("noRes"))}catch(e){toast(t("offline").split(".")[0])}},
  tmode(k){towerMode=k;route()},
+ topMore(){topLimit+=120;route()},
+ topRetry(){topErr[topScope]=false;loadTop();route()},
+ topScope(k){topScope=k;topQ="";topC="";topLimit=60;route()},
  starF(k,v,el){const n=+el.dataset.v;starF=n<0||starF===n?null:n;route()},
  shmode(k){showMode=k;route()},
  manual(){manualForm()},
@@ -627,9 +667,11 @@ document.addEventListener("input",e=>{const el=e.target;
  if(el.id=="q"&&searchMode=="ge"){searchQ=el.value;$("sres").innerHTML=searchHTML()}
  if(el.id=="sa"){el.dataset.id="";suggArtist(el)}
  if(el.id=="sv")suggVenue(el)
+ if(el.id=="topq"){topQ=el.value;topLimit=60;const n=norm(topQ);$("toplist").innerHTML=topCells((TOPS[topScope]?.list||[]).map((x,i)=>({...x,rk:i+1})).filter(x=>(!n||norm(x.n).includes(n))&&(!topC||x.c==topC)))}
  if(el.id=="szone"){S.zoneOther=el.value;persist()}});
 document.addEventListener("change",e=>{const el=e.target;
  if(el.id=="ldate"){const a=getA(el.dataset.k);a.listened=el.value;commit(a)}
+ if(el.id=="topc"){topC=el.value;topLimit=60;route()}
  if(el.id=="slang"){S.lang=el.value;persist();route()}
  if(el.id=="splat"){S.platform=el.value;persist();toast(t("savedT"))}
  if(el.classList.contains("zone")){S.zones=[...document.querySelectorAll(".zone:checked")].map(x=>x.value);persist()}});
