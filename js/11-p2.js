@@ -80,7 +80,7 @@ const loadScrob=async()=>{if(scrobBusy||(SCROB&&Date.now()-SCROB.t<30*60e3))retu
  scrobBusy=false;if(cur()=="hoy"&&SCROB.items.length)softRoute()};
 const scrobHTML=()=>{setTimeout(loadScrob,0);const L=SCROB?.items||[];if(!L.length)return "";
  return `<section class="panel scrob"><h3 style="margin:0">${esc(t("scrobT"))}</h3><p class="small" style="margin:2px 0 8px">${esc(t("scrobSub"))}</p>
- ${L.map((x,i)=>`<div class="item" style="grid-template-columns:56px minmax(0,1fr) auto">${cover(x)}<div><div class="t">${esc(x.title)}</div><div class="a">${esc(x.artist)} · ${esc(t("scrobTracks")(x.n))} · ${esc(fmtDate(dstr(new Date(x.last)),{day:"numeric",month:"short"}))}</div>${stars(0,"scrobRate",String(i),"mini")}</div>
+ ${L.map((x,i)=>`<div class="item" style="grid-template-columns:56px minmax(0,1fr) auto"><button class="rcov" data-act="scrobOpen" data-k="${i}" aria-label="${esc(t("open"))}: ${esc(x.title)}">${cover(x)}</button><div><button class="pvt" data-act="scrobOpen" data-k="${i}"><span class="t">${esc(x.title)}</span><span class="a">${esc(x.artist)} · ${esc(t("scrobTracks")(x.n))} · ${esc(fmtDate(dstr(new Date(x.last)),{day:"numeric",month:"short"}))}</span></button>${stars(0,"scrobRate",String(i),"mini")}</div>
   <button class="iconbtn" data-act="scrobX" data-k="${i}" aria-label="${esc(t("scrobDismiss"))}" title="${esc(t("scrobDismiss"))}">✕</button></div>`).join("")}</section>`};
 const scrobSetHTML=()=>`<section class="panel"><h3>${esc(t("scrobSetT"))}</h3><p class="small">${esc(t("scrobSetTxt"))}</p>
  <label class="f" for="lbuser">${esc(t("lbLbl"))}</label><input id="lbuser" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.lbUser||"")}" placeholder="usuario">
@@ -106,6 +106,8 @@ Object.assign(A,{
   const a=S.albums[id]||{id,title:x.title,artist:x.artist,year:x.year||"",type:x.type||"Album",tracks:null,mbid:x.mbid||"",img:x.img||"",spid:x.spid||"",date:x.date||"",imported:x.spid?0:1};
   a.rating=r;a.manual=true;a.logged=true;a.listened=a.listened||dstr(new Date(x.last));a.backlog=false;commit(a);if(!a.mbid&&typeof resolveReco=="function")resolveReco(a).then(()=>{persist();if(typeof markDirty=="function")markDirty(a.id)}).catch(()=>{});
   SCROB.items.splice(+k,1);toast(t("savedTick"));route()},
+ scrobOpen(k){const x=SCROB?.items?.[+k];if(!x)return;const c=canonOf({id:x.id,mbid:x.mbid||"",title:x.title,artist:x.artist});
+  const a=S.albums[c.id]||(tmp[x.id]=tmp[x.id]||{id:x.id,title:x.title,artist:x.artist,year:x.year||"",type:x.type||"Album",tracks:null,mbid:x.mbid||"",img:x.img||"",spid:x.spid||"",date:x.date||""});location.hash="#disco-"+a.id},
  scrobX(k){const x=SCROB?.items?.[+k];if(!x)return;S.scrobX=[...(S.scrobX||[]),x.k].slice(-200);persist();SCROB.items.splice(+k,1);route()},
  annGo(k){const s=(ANN||[]).find(x=>x.id==k);if(!s)return;S.shows.push({id:"s"+Date.now().toString(36),artist:s.artist,date:s.date,venue:s.venue||"",city:s.city||"",notes:"",rating:0});persist();route()}
 });
