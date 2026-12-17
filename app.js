@@ -130,6 +130,12 @@ const spDetails=async a=>{if(!a.spid||a.spDone||a.spBusy)return;a.spBusy=1;try{
  if(a.mbid&&!a.artistId)try{const g=await mb(`release-group/${a.mbid}?inc=artist-credits`);a.artistId=g["artist-credit"]?.[0]?.artist?.id||""}catch(e){}
  a.spDone=1;if(S.albums[a.id])persist()}catch(e){a.spDone=1}a.spBusy=0;if(location.hash=="#disco-"+a.id)route()};
 
+const cleanTitle=t2=>(t2||"").replace(/\s+-\s+.*(remaster|version|live|mono|stereo|edit|mix).*$/i,"").replace(/\s*[\(\[](feat|ft|with|remaster|live|mono|stereo|bonus|demo|edit)[^\)\]]*[\)\]]/ig,"").trim();
+const mainArtist=a=>(a||"").split(/,|\s+(?:feat\.?|ft\.?)\s+/i)[0].trim();
+const wsSeg=x=>encodeURIComponent(x.trim().replace(/\s+/g,"-")).replace(/%2C/g,",").replace(/%27/g,"'");
+const wsURL=(artist,title)=>`https://www.whosampled.com/${wsSeg(mainArtist(artist))}/${wsSeg(cleanTitle(title))}/`;
+const gSlug=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase();
+const geniusURL=(artist,title)=>{const sl=gSlug(mainArtist(artist)+" "+cleanTitle(title));return `https://genius.com/${sl.charAt(0).toUpperCase()+sl.slice(1)}-lyrics`};
 // ---------- Tapas ----------
 const PAL=[["#FF4A1C","#17161A"],["#17161A","#F3ECDF"],["#CFD3DC","#17161A"],["#F3ECDF","#FF4A1C"],["#2E4BFF","#F3ECDF"],["#F2C14E","#17161A"],["#0F7B6C","#F3ECDF"],["#E8B4C8","#17161A"]];
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
@@ -320,7 +326,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  ${fichaHTML(a)}
  <section class="booklet" id="librito"><h2>${esc(t("booklet"))}</h2><p class="small">${esc(t("bookletSub"))}</p>
  ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}</span>${stars(x.r||0,"trate",a.id+"|"+i,"mini")}
-  ${`<div class="tmeta">${[msLen(x.len),x.writers?.length?esc(t("wrote"))+" "+esc(x.writers.join(", ")):"",x.prod?.length?esc(t("prodBy"))+" "+esc(x.prod.join(", ")):"",...(x.samples||[]).map(sm=>`<span class="smp">${esc(t("samples"))}: ${esc(sm.title)} · ${esc(sm.artist)}</span>`)].filter(Boolean).join(" · ")}${x.len||x.writers?.length||x.prod?.length?" · ":""}<a href="https://www.whosampled.com/search/?q=${encodeURIComponent(a.artist.split(",")[0]+" "+x.title)}" target="_blank" rel="noopener">WhoSampled</a> · <a href="https://genius.com/search?q=${encodeURIComponent(a.artist.split(",")[0]+" "+x.title)}" target="_blank" rel="noopener">Genius</a></div>`}
+  ${`<div class="tmeta">${[msLen(x.len),x.writers?.length?esc(t("wrote"))+" "+esc(x.writers.join(", ")):"",x.prod?.length?esc(t("prodBy"))+" "+esc(x.prod.join(", ")):"",...(x.samples||[]).map(sm=>`<span class="smp">${esc(t("samples"))}: ${esc(sm.title)} · ${esc(sm.artist)}</span>`)].filter(Boolean).join(" · ")}${x.len||x.writers?.length||x.prod?.length?" · ":""}<a href="${esc(wsURL(a.artist,x.title))}" target="_blank" rel="noopener">WhoSampled</a> · <a href="${esc(geniusURL(a.artist,x.title))}" target="_blank" rel="noopener">Genius</a></div>`}
   <details class="tn" ${x.note?"open":""}><summary>✎ ${esc(t("trackNote"))}</summary><textarea class="tnote" data-k="${esc(a.id+"|"+i)}" placeholder="${esc(t("trackNotePh"))}">${esc(x.note||"")}</textarea></details></div>`).join("")
   :(a.mbid&&!a.info&&!a.tracksErr)||a.resolving||(a.spid&&!a.spDone)?`<p class="sub">${esc(t("loadingTracks"))}</p>`
   :`<p class="small">${esc(t("noTracks"))}</p><label class="f" for="tpaste">${esc(t("pasteTracks"))}</label><textarea id="tpaste"></textarea><p><button class="btn sm" data-act="saveTracks" data-k="${esc(a.id)}">${esc(t("saveTracks"))}</button></p>`}
