@@ -354,7 +354,8 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  const tr=a.tracks;
  const ratedN=(tr||[]).filter(x=>x.r).length;const wasOpen=openedId==a.id;openedId=a.id;
  const jc=`<div class="jc ${wasOpen?"open still":""}" id="jc"><div class="stage">
-  <div class="base"><div class="tray"><div class="cd"><div class="lbl">${esc(a.title)}</div></div></div></div>
+  <div class="base"><div class="tray"><div class="cd">${(()=>{const src=a.img||(a.mbid?`https://coverartarchive.org/release-group/${a.mbid}/front-500`:"");const [bg,fg]=PAL[hash((a.title||"")+(a.artist||""))%PAL.length];
+   return `<div class="cdface" style="background:${bg};color:${fg}"><b>${esc((a.title||"?").charAt(0))}</b>${src?`<img alt="" src="${esc(src)}" onerror="this.remove()">`:""}</div><i class="cdshine"></i><i class="cdhub"></i>`})()}</div></div></div>
   <div class="lid"><div class="face front">${cover(a,500)}<i class="sheen"></i></div>
   <a class="face back" href="#librito" data-act="toBooklet"><div class="bk-t">${esc(t("booklet"))}</div><div class="bk-s">${esc(a.title)}</div>
    <ol>${(tr||[]).slice(0,8).map(x=>`<li><span>${esc(x.title)}</span>${x.r?`<b>★${fmtNum(x.r)}</b>`:""}</li>`).join("")}</ol>
