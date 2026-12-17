@@ -2,7 +2,7 @@
 // ---------- Textos (castellano / inglés) ----------
 const TX = {
 es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",settings:"Ajustes",
- picksTitle:"Cinco discos para hoy",picksSub:"Discos que salieron, artistas que nacieron, shows y canciones que tienen que ver con la fecha de hoy.",
+ picksTitle:"Cinco discos para hoy",saveShort:"Guardar",picksSub:"Discos que salieron, artistas que nacieron, shows y canciones que tienen que ver con la fecha de hoy.",
  listen:"Escuchar",save:"Guardar para después",saved:"En la bandeja",open:"Puntuar",
  rel:"Salió el",born:"Nació el",died:"Murió el",gig:"Fue el",todayYears:n=>`hoy se cumplen ${n} años`,inDays:n=>n==1?"mañana":`en ${n} días`,agoDays:n=>n==1?"ayer":`hace ${n} días`,
  searchPh:"Disco, EP o artista",albums:"Discos y EPs",artistsTab:"Artistas",noRes:"No encontré nada con ese nombre.",
@@ -15,7 +15,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  noTracksAvg:"Puntuá canciones y el disco toma el promedio solo. También podés ponerle tu nota directamente.",
  review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",ranking:"Ranking",topTitle:"Los 1000 artistas más importantes",topTitleAr:"Los 1000 artistas argentinos más importantes",world:"Mundo",topSub:"Ordenados por su presencia en Wikipedia en todos los idiomas (datos de Wikidata). Tocá uno para ver su perfil completo.",loadingTop:"Armando el ranking… puede tardar hasta un minuto la primera vez.",filterName:"Filtrar por nombre",allCountries:"Todos los países",showMore:"Mostrar más",retry:"Reintentar",exploreTop:"Explorar los 1000 más importantes",filterStars:"Filtrar por estrellas",allStars:"Todas",noStars:"Sin puntaje",showing:"Mostrando",songDate:"Una canción nombra el",isToday:"es hoy",wdFallback:"Salió un día como hoy.",typeArtist:"Escribí y elegí de la lista",typeVenue:"Ej: Movistar Arena, Luna Park…",useNewVenue:"Usar",newVenueSub:"Lugar nuevo: queda guardado para la próxima",artistGenres:"(géneros del artista)",genre:"Género",genresTab:"Géneros",loadingGenre:"Buscando artistas y discos del género…",inYourTower:"En tu torre",seeArtist:"Ver perfil",yearsShort:"años de carrera",albumsShort:"discos",yourRated:"puntuados por vos",yourAvg:"tu promedio",loadingArtist:"Armando el perfil…",band:"Banda",soloist:"Solista",discography:"Discografía",collabs:"Colaboraciones",liveComp:"En vivo, compilados y otros",members:"Integrantes",memberOf:"Integró",workedWith:"Trabajó con",similar:"Artistas similares",noSimilar:"Todavía no hay similares para este artista.",spTxt:"Conectá tu cuenta para buscar en el catálogo de Spotify y abrir cada disco directo en la app.",spIn:"Conectar Spotify",spOut:"Desconectar",spConnected:"Spotify conectado",spOk:"Spotify conectado",spFail:"No se pudo conectar Spotify",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
  favorite:"Favorito",loadingTracks:"Buscando canciones…",noTracks:"No hay canciones cargadas.",pasteTracks:"Pegá las canciones, una por línea",saveTracks:"Guardar canciones",
- del:"Borrar de mi torre",delQ:"¿Borrar este disco y todo lo que escribiste?",yes:"Sí, borrar",cancel:"Cancelar",
+ del:"Borrar de mi diario",delQ:"¿Borrar este disco y todo lo que escribiste?",yes:"Sí, borrar",cancel:"Cancelar",
  title:"Título",artist:"Artista",year:"Año",type:"Tipo",add:"Agregar",album:"Disco",ep:"EP",single:"Simple",
  artistsTitle:"Tus artistas",artistsSub:"Seguí artistas y Audita te avisa cuando aparece un lanzamiento nuevo o anunciado.",
  news:"Novedades",checkNow:"Buscar novedades",checking:"Buscando…",noNews:"Sin novedades por ahora.",upcoming:"Próximo",
@@ -32,7 +32,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  credits:"Datos de discos: MusicBrainz y Cover Art Archive.",savedT:"Guardado",followedT:"Siguiendo a",addedBacklog:"Guardado en la bandeja",
  newsFound:n=>n==1?"1 lanzamiento nuevo":`${n} lanzamientos nuevos`,back:"Volver"},
 en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",settings:"Settings",
- picksTitle:"Five records for today",picksSub:"Records released, artists born, shows and songs tied to today's date.",
+ picksTitle:"Five records for today",saveShort:"Save",picksSub:"Records released, artists born, shows and songs tied to today's date.",
  listen:"Listen",save:"Save for later",saved:"On deck",open:"Rate",
  rel:"Released",born:"Born",died:"Died",gig:"Played",todayYears:n=>`${n} years ago today`,inDays:n=>n==1?"tomorrow":`in ${n} days`,agoDays:n=>n==1?"yesterday":`${n} days ago`,
  searchPh:"Album, EP or artist",albums:"Albums & EPs",artistsTab:"Artists",noRes:"Nothing found with that name.",
@@ -45,7 +45,7 @@ en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",
  noTracksAvg:"Rate tracks and the record takes their average. You can also set your own rating.",
  review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",ranking:"Ranking",topTitle:"The 1000 most important artists",topTitleAr:"The 1000 most important Argentine artists",world:"World",topSub:"Ranked by their presence on Wikipedia across languages (Wikidata data). Tap one for the full profile.",loadingTop:"Building the ranking… it can take up to a minute the first time.",filterName:"Filter by name",allCountries:"All countries",showMore:"Show more",retry:"Retry",exploreTop:"Explore the top 1000",filterStars:"Filter by stars",allStars:"All",noStars:"Unrated",showing:"Showing",songDate:"A song names",isToday:"that's today",wdFallback:"Released on a day like today.",typeArtist:"Type and pick from the list",typeVenue:"E.g. Movistar Arena, Luna Park…",useNewVenue:"Use",newVenueSub:"New venue: saved for next time",artistGenres:"(artist genres)",genre:"Genre",genresTab:"Genres",loadingGenre:"Finding artists and records in this genre…",inYourTower:"In your tower",seeArtist:"See profile",yearsShort:"years active",albumsShort:"albums",yourRated:"rated by you",yourAvg:"your average",loadingArtist:"Building the profile…",band:"Band",soloist:"Solo artist",discography:"Discography",collabs:"Collaborations",liveComp:"Live, compilations and more",members:"Members",memberOf:"Member of",workedWith:"Worked with",similar:"Similar artists",noSimilar:"No similar artists for this one yet.",spTxt:"Connect your account to search Spotify's catalog and open each record straight in the app.",spIn:"Connect Spotify",spOut:"Disconnect",spConnected:"Spotify connected",spOk:"Spotify connected",spFail:"Couldn't connect Spotify",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
  favorite:"Favorite",loadingTracks:"Finding tracks…",noTracks:"No tracks loaded.",pasteTracks:"Paste the tracks, one per line",saveTracks:"Save tracks",
- del:"Remove from my tower",delQ:"Remove this record and everything you wrote?",yes:"Yes, remove",cancel:"Cancel",
+ del:"Remove from my diary",delQ:"Remove this record and everything you wrote?",yes:"Yes, remove",cancel:"Cancel",
  title:"Title",artist:"Artist",year:"Year",type:"Type",add:"Add",album:"Album",ep:"EP",single:"Single",
  artistsTitle:"Your artists",artistsSub:"Follow artists and Audita tells you when a new or announced release shows up.",
  news:"New releases",checkNow:"Check now",checking:"Checking…",noNews:"Nothing new for now.",upcoming:"Upcoming",
@@ -268,17 +268,18 @@ V.hoy=()=>{wdToday();const p=picks();const verb={r:t("rel"),b:t("born"),d:t("die
  ${dayOff?`<p style="text-align:center;margin:0 0 6px"><button class="linkbtn" data-act="dayNav" data-v="0">${esc(t("backToday"))}</button></p>`:""}
  ${p.map(({r,diff,y})=>{const a=recoAlbum(r);const yrs=viewDate().getFullYear()-y;const inBack=S.albums[a.id]?.backlog;
   const rel=r[0]=="s"?(diff==0?t(dayOff?"isThatDay":"isToday"):diff>0?t(dayOff?"daysAfter":"inDays")(diff):t(dayOff?"daysBefore":"agoDays")(-diff)):diff==0?(dayOff?t("thatDayYears")(yrs):t("todayYears")(yrs)):diff>0?t(dayOff?"daysAfter":"inDays")(diff):t(dayOff?"daysBefore":"agoDays")(-diff);
-  return `<article class="reco" data-reco="${esc(a.id)}">${cover(a)}<div><div class="when">${diff==0?"● ":""}${esc(verb[r[0]])} ${esc(r[0]=="s"?fmtDate(r[1],{day:"numeric",month:"long"}):fmtDate(r[1]))} · ${esc(rel)}</div>
-  <h3>${esc(r[3])}</h3><div class="small">${esc(r[2])} · ${esc(r[4])}</div><p>${esc((S.lang=="en"?r[6]:r[5])||t("wdFallback"))}</p>
-  <div class="row"><a class="btn solid sm" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))}</a>
-  <button class="btn sm" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}">${esc(inBack?t("saved"):t("save"))}</button>
-  <button class="btn sm" data-act="recoOpen" data-k="${esc(a.id)}">${esc(t("open"))}</button></div></div></article>`}).join("")}${dayOff?"":nrHTML()}`};
+  return `<article class="reco" data-reco="${esc(a.id)}"><button class="rcov" data-act="recoOpen" data-k="${esc(a.id)}" aria-label="${esc(t("open"))}: ${esc(r[3])}">${cover(a)}</button><div><div class="when">${diff==0?"● ":""}${esc(verb[r[0]])} ${esc(r[0]=="s"?fmtDate(r[1],{day:"numeric",month:"long"}):fmtDate(r[1]))} · ${esc(rel)}</div>
+  <h3>${esc(r[3])}</h3><div class="small">${esc(r[2])} · ${esc(r[4])}</div><p>${esc((S.lang=="en"?r[6]:r[5])||t("wdFallback"))}</p></div>
+  <div class="row racts"><a class="btn solid sm" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))}</a>
+  <button class="btn sm" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}">${inBack?"✓ "+esc(t("saved")):"＋ "+esc(t("saveShort"))}</button>
+  <button class="btn sm" data-act="recoOpen" data-k="${esc(a.id)}">★ ${esc(t("open"))}</button></div></article>`}).join("")}${dayOff?"":nrHTML()}`};
 
 let searchQ="",searchMode="rg",searchRes=null,searchErr=false;
 V.buscar=()=>`<h1>${esc(t("search"))}</h1>
  <form id="sform" class="row" style="flex-wrap:nowrap"><input type="search" id="q" placeholder="${esc(t("searchPh"))}" value="${esc(searchQ)}" autocomplete="off" enterkeyhint="search"><button class="btn dark">${esc(t("search"))}</button></form>
  <div class="seg"><button data-act="smode" data-k="rg" aria-pressed="${searchMode=="rg"}">${esc(t("albums"))}</button><button data-act="smode" data-k="ar" aria-pressed="${searchMode=="ar"}">${esc(t("artistsTab"))}</button><button data-act="smode" data-k="ge" aria-pressed="${searchMode=="ge"}">${esc(t("genresTab"))}</button></div>
  <div id="sres">${searchHTML()}</div>
+ ${!searchQ&&searchMode=="rg"&&!searchRes?exploreHTML():""}
  ${searchMode=="ar"&&!searchQ?`<p><a class="btn dark" href="#top">${esc(t("exploreTop"))} ›</a></p>`:""}${searchMode=="ge"?"":`<p><button class="btn" data-act="manual">${esc(t("addManual"))}</button>`}${searchMode=="ar"&&searchQ?` <button class="btn" data-act="followName">${esc(t("followByName"))}: ${esc(searchQ)}</button>`:""}${searchMode=="ge"?"":"</p>"}`;
 const searchHTML=()=>{if(searchMode=="ge")return `<div class="row" style="gap:8px;margin-top:6px">${genreMatches(searchQ).map(gchip).join("")||`<p class="sub">${esc(t("noRes"))}</p>`}</div>`;if(searchErr)return `<div class="note">${esc(t("offline"))}</div>`;if(searchRes==="…")return `<p class="sub">${esc(t("checking"))}</p>`;
  if(!searchRes)return "";if(!searchRes.length)return `<p class="sub">${esc(t("noRes"))}</p>`;
@@ -376,7 +377,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
   <a class="face back" href="#librito" data-act="toBooklet"><div class="bk-t">${esc(t("booklet"))}</div><div class="bk-s">${esc(a.title)}</div>
    <ol>${(tr||[]).slice(0,8).map(x=>`<li><span>${esc(x.title)}</span>${x.r?`<b>★${fmtNum(x.r)}</b>`:""}</li>`).join("")}</ol>
    <div class="bk-f">${tr&&tr.length?`${ratedN}/${tr.length} ${esc(t("rated"))} · `:""}${esc(t("openBooklet"))} →</div></a></div></div></div>`;
- return `<div class="disc"><div class="head">${jc}<h1>${esc(a.title)}</h1><div class="sub">${a.artistId?`<a href="#artista-${esc(a.artistId)}" class="alink">${esc(a.artist)}</a>`:esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div>${(()=>{const gs=a.info?.genres||[];const ag=!gs.length&&a.artistId?AC[a.artistId]?.genres||[]:[];
+ return `<div class="disc"><div class="head">${jc}<h1>${esc(a.title)}</h1><div class="sub">${a.artistId?`<a href="#artista-${esc(a.artistId)}" class="alink">${esc(a.artist)}</a>`:esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div><div id="pubmini">${typeof pubMini=="function"?pubMini(a):""}</div>${(()=>{const gs=a.info?.genres||[];const ag=!gs.length&&a.artistId?AC[a.artistId]?.genres||[]:[];
   return gs.length?`<div class="hgen">${gs.map(gchip).join("")}</div>`:ag.length?`<div class="hgen">${ag.map(gchip).join("")}<span class="small">${esc(t("artistGenres"))}</span></div>`:""})()}
  <div class="row" style="justify-content:center"><a class="btn solid" href="${esc(listenURL(a.artist,a.title,a.spid))}" target="_blank" rel="noopener">${esc(t("listen"))} · ${esc(platName())}</a>
  ${a.artistId?`<button class="btn" data-act="follow" data-k="${esc(a.artistId)}" data-n="${esc(a.artist)}" aria-pressed="${followed?"true":"false"}">${esc(followed?t("following"):t("follow"))}</button>`:""}</div></div>
@@ -395,7 +396,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
   ${`<div class="tmeta">${[msLen(x.len),x.writers?.length?esc(t("wrote"))+" "+esc(x.writers.join(", ")):"",x.prod?.length?esc(t("prodBy"))+" "+esc(x.prod.join(", ")):"",...(x.samples||[]).map(sm=>`<span class="smp">${esc(t("samples"))}: ${esc(sm.title)} · ${esc(sm.artist)}</span>`)].filter(Boolean).join(" · ")}${x.len||x.writers?.length||x.prod?.length?" · ":""}<a href="${esc(wsURL(a.artist,x.title))}" target="_blank" rel="noopener">WhoSampled</a> · <a href="${esc(geniusURL(a.artist,x.title))}" target="_blank" rel="noopener">Genius</a></div>`}
   <details class="tn" ${x.note?"open":""}><summary>✎ ${esc(t("trackNote"))}</summary><textarea class="tnote" data-k="${esc(a.id+"|"+i)}" placeholder="${esc(t("trackNotePh"))}">${esc(x.note||"")}</textarea></details></div>`).join("")
   :(a.mbid&&!a.info&&!a.tracksErr)||a.resolving||(a.spid&&!a.spDone)?`<p class="sub">${esc(t("loadingTracks"))}</p>`
-  :`<p class="small">${esc(t("noTracks"))}</p><label class="f" for="tpaste">${esc(t("pasteTracks"))}</label><textarea id="tpaste"></textarea><p><button class="btn sm" data-act="saveTracks" data-k="${esc(a.id)}">${esc(t("saveTracks"))}</button></p>`}
+  :`<p class="small">${esc(t("noTracks"))}</p><details class="tn"><summary>✎ ${esc(t("pasteTracks"))}</summary><textarea id="tpaste" aria-label="${esc(t("pasteTracks"))}"></textarea><p><button class="btn sm" data-act="saveTracks" data-k="${esc(a.id)}">${esc(t("saveTracks"))}</button></p></details>`}
  </section>
  ${saved?`<p><button class="btn sm" data-act="delAlbum" data-k="${esc(a.id)}">${esc(t("del"))}</button></p>`:""}</div>`};
 
@@ -982,7 +983,13 @@ const pubInner=a=>{if(!SB)return "";const k=skey(a);const st=STATS[k];
  return head+rv};
 const communityHTML=a=>{if(!SB||!a.title)return "";const k=skey(a);if(!STATS[k])setTimeout(()=>loadStats(a),0);else if(ME&&!CREV[k]&&STATS[k]!="busy")setTimeout(async()=>{await loadCRev(a);paintPub(a)},0);
  return `<section class="panel pub"><h3>${esc(t("pubTitle"))}</h3><div id="pub">${pubInner(a)}</div></section>`};
-const paintPub=a=>{const el=$("pub");if(el&&cur()=="disco"&&location.hash.slice(7)==a.id)el.innerHTML=pubInner(a)};
+const pubMini=a=>{if(!SB)return "";const st=STATS[skey(a)];if(!st||st=="busy"||st.err||!st.n)return "";
+ return `<button class="pubmini" data-act="toPub">${roStars(Math.round(+st.avg*2)/2)} <b>${fmtNum(+st.avg)}</b> · ${esc(t("ratingsN")(st.n))}</button>`};
+const paintPub=a=>{if(!(cur()=="disco"&&location.hash.slice(7)==a.id))return;const el=$("pub");if(el)el.innerHTML=pubInner(a);const m=$("pubmini");if(m)m.innerHTML=pubMini(a)};
+const exploreHTML=()=>`<h2>${esc(t("explore"))}</h2><div class="row" style="gap:8px">${FEATURED.slice(0,14).map(gchip).join("")}</div>
+ <p class="row" style="margin-top:14px"><a class="btn sm dark" href="#top">${esc(t("exploreTop"))} ›</a></p>${nrHTML()}`;
+Object.assign(A,{toPub(){$("pub")?.closest("section")?.scrollIntoView({behavior:"smooth",block:"start"})}});
+Object.assign(TX.es,{explore:"Explorar"});Object.assign(TX.en,{explore:"Explore"});
 
 // Amigos → pestaña Comunidad
 let amTab=null,COMM=null,commBusy=false;
@@ -1020,7 +1027,7 @@ const loadNR=async()=>{if(nrBusy||(NR&&Date.now()-NR.t<12*36e5&&(NR.items.length
   items.sort((a,b)=>b.date.localeCompare(a.date));NR={t:Date.now(),items:items.slice(0,24),fails:0}}
  catch(e){NR={t:Date.now(),items:NR?.items||[],fails:(NR?.fails||0)+1}}
  try{localStorage.setItem("audita.newrel",JSON.stringify(NR))}catch(e){}nrBusy=false;
- if(onHoy()||cur()=="amigos")route()};
+ if(onHoy()||cur()=="amigos"||(cur()=="buscar"&&document.activeElement?.id!="q"))route()};
 const nrAlbum=x=>{const id="w"+hash(x.artist+"|"+x.title).toString(36);if(S.albums[id])return S.albums[id];
  const rmb=(S.recoMB||{})[id];return tmp[id]=tmp[id]||{id,title:x.title,artist:x.artist,year:x.date.slice(0,4),date:x.date,type:"Album",tracks:null,mbid:rmb||""}};
 const nrHTML=()=>{loadNR();if(!NR?.items?.length)return "";
