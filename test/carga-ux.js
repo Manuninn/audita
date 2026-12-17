@@ -1,0 +1,26 @@
+// Carga inicial (pantalla de carga, error), Hoy, deshacer, invitación a cuenta, foco y 320 px. Correr con el sitio en http://localhost:8765
+const p=require('puppeteer-core');const W=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const errs=[];
+const mk=async(mode,vp={width:360,height:760})=>{const pg=await b.newPage();await pg.setViewport({...vp,deviceScaleFactor:2,hasTouch:true,isMobile:true});pg.on('pageerror',e=>errs.push(e.message));
+ await pg.setRequestInterception(true);pg.on('request',async r=>{const u=r.url();if(u.endsWith('/app.js')&&mode=="slow"){await W(7000);return r.continue()}if(u.endsWith('/app.js')&&mode=="fail")return r.abort();if(u.startsWith('http://localhost'))return r.continue();r.abort()});return pg};
+const AL={};for(let i=1;i<=3;i++)AL["a"+i]={id:"a"+i,title:"Disco "+i,artist:"Artista "+i,year:"1990",type:"Album",tracks:[],mbid:"",logged:true,listened:"2026-12-01",rating:0,review:"",added:i,updated:i};
+const ST={v:1,lang:"es",platform:"spotify",zones:["caba"],albums:AL,artists:{},shows:[{id:"s1",artist:"Wos",date:"2027-03-01",venue:"Luna Park",city:"CABA",notes:"",rating:0}],news:[],onb:1,profile:{name:"Manu",user:"manu"},sync:{dirty:[],dels:[],seenC:""}};
+let pg=await mk("slow");pg.goto('http://localhost:8765/#hoy').catch(()=>{});await W(1200);await pg.screenshot({path:(process.env.SHOTS||'/tmp')+'/ux-boot.png'});
+await W(3800);console.log("1 slow msg:",await pg.$eval('#bootmsg',e=>e.innerText.replace(/\n/g," | ")));await pg.close();
+pg=await mk("fail");await pg.goto('http://localhost:8765/#hoy');await W(1500);console.log("2 fail msg:",await pg.$eval('#bootmsg',e=>e.innerText.replace(/\n/g," | ")));await pg.screenshot({path:(process.env.SHOTS||'/tmp')+'/ux-fail.png'});await pg.close();
+pg=await mk("ok");await pg.goto('http://localhost:8765/#hoy');await pg.evaluate(s=>{localStorage.clear();localStorage.setItem('audita.v1',JSON.stringify(s))},ST);await pg.reload();await W(300);await pg.goto('http://localhost:8765/#hoy');await W(1200);
+console.log("3 title:",await pg.title(),"| boot gone:",!await pg.$('.boot'),"| compact save:",await pg.$$eval('.reco:not(.feat) .ico',x=>x.map(e=>e.getAttribute('aria-label')+" "+e.offsetWidth+"x"+e.offsetHeight).slice(0,2)),"| wdnote:",await pg.$eval('.wdnote',e=>e.textContent).catch(()=>"-"));
+await pg.screenshot({path:(process.env.SHOTS||'/tmp')+'/ux-hoy360.png'});
+await W(1500);const day0=await pg.$eval('.daynav b',e=>e.textContent);await pg.touchscreen.touchStart(60,500);await pg.touchscreen.touchMove(200,505);await pg.touchscreen.touchEnd();await W(500);
+console.log("4 swipe:",day0,"→",await pg.$eval('.daynav b',e=>e.textContent));
+await pg.goto('http://localhost:8765/#disco-a1');await W(800);console.log("  disco title:",await pg.title());
+await pg.$eval('.stars button[data-v="4"]',e=>e.click());await W(1200);console.log("5 star label:",await pg.$eval('.stars button[data-v="4"]',e=>e.getAttribute('aria-label')+" pressed="+e.getAttribute('aria-pressed')),"| nudge:",await pg.$eval('.actbar',e=>e.innerText.replace(/\n/g," | ")).catch(()=>null));
+await pg.screenshot({path:(process.env.SHOTS||'/tmp')+'/ux-nudge.png'});
+await pg.evaluate(()=>A.delAlbumYes("a1"));await W(400);console.log("6 deleted:",await pg.evaluate(()=>!S.albums.a1),await pg.$eval('.actbar',e=>e.innerText.replace(/\n/g," | ")));
+await pg.$eval('.actbar .btn',e=>e.click());await W(300);console.log("  undo restored:",await pg.evaluate(()=>!!S.albums.a1&&S.albums.a1.rating));
+await pg.goto('http://localhost:8765/#amigos');await W(800);console.log("7 pitch:",await pg.$eval('.ampitch',e=>e.innerText.replace(/\n/g," | ")).catch(()=>null),"| form:",!!await pg.$('form'));await pg.screenshot({path:(process.env.SHOTS||'/tmp')+'/ux-amigos.png',fullPage:true});
+await pg.goto('http://localhost:8765/#ajustes');await W(600);const op=await pg.$('[data-act=delAlbum],[data-act=bkApply],button[data-act]');
+await pg.goto('http://localhost:8765/#disco-a2');await W(800);await pg.$eval('[data-act=delAlbum]',e=>{e.focus();e.click()});await W(300);await pg.keyboard.press('Escape');await W(300);console.log("8 focus back:",await pg.evaluate(()=>document.activeElement?.dataset?.act));
+await pg.setViewport({width:320,height:640,deviceScaleFactor:2,hasTouch:true,isMobile:true});await pg.goto('http://localhost:8765/#hoy');await W(800);await pg.screenshot({path:(process.env.SHOTS||'/tmp')+'/ux-hoy320.png'});
+console.log("9 320 overflow:",await pg.evaluate(()=>document.documentElement.scrollWidth>innerWidth),"tabs:",await pg.$$eval('#tabs a',x=>x.map(e=>e.scrollWidth>e.clientWidth?"CUT:"+e.textContent:"ok").join(",")),"ovf segs:",await pg.$$eval('.ovf',x=>x.length));
+console.log("ERRS",errs);await b.close()})().catch(e=>{console.error(e);process.exit(1)});

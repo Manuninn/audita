@@ -8,6 +8,7 @@ let WDC={};try{WDC=JSON.parse(localStorage.getItem("audita.wdpicks2")||"{}")||{}
 const wdSave=()=>{const ks=Object.keys(WDC).sort().reverse();ks.slice(20).forEach(k=>delete WDC[k]);try{localStorage.setItem("audita.wdpicks2",JSON.stringify(WDC))}catch(e){}};
 const onHoy=()=>location.hash==""||location.hash=="#hoy";
 let wdBusy=false;
+let wdErr=false;
 const wdToday=async()=>{const key=dstr(viewDate());const W=WDC[key];if(W&&(W.items.length||W.tried>2))return;if(wdBusy)return;wdBusy=true;
  const [mo,da]=mmdd().split("-").map(Number);const L=S.lang=="en"?"en":"es";
  if(SB&&!W){try{const {data}=await SB.from("daily_picks").select("items").eq("day",key).eq("lang",L).maybeSingle();
@@ -26,7 +27,7 @@ const wdToday=async()=>{const key=dstr(viewDate());const W=WDC[key];if(W&&(W.ite
    if(!artist||!title||/^Q\d+$/.test(title)||seen.has(norm(artist)))continue;seen.add(norm(artist));
    items.push(["r",date,artist,title,+date.slice(0,4),"","",{wt:b.title?.value||"",wl:L}]);if(items.length>=8)break}
   WDC[key]={items,tried:prev+1};wdSave();if(items.length)sharePicks(key);
-  wdBusy=false;if(onHoy())route();wdStories(key)}catch(e){WDC[key]={items:W?.items||[],tried:prev+1}}
+  wdBusy=false;wdErr=false;if(onHoy())route();wdStories(key)}catch(e){WDC[key]={items:W?.items||[],tried:prev+1};wdBusy=false;wdErr=true;if(onHoy())route()}
  wdBusy=false};
 const wdStories=async key=>{const W=WDC[key];if(!W)return;let ch=false;for(const it of W.items.slice(0,5)){const x=it[7];if(it[5]||!x?.wt)continue;
  try{const sm=await (await fetch(`https://${x.wl}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(x.wt.replace(/ /g,"_"))}`)).json();

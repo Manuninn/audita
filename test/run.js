@@ -1,6 +1,6 @@
 // Corre todas las pruebas en orden y falla si alguna falla.
 const { execFileSync } = require("child_process");
-const tests = ["p0-cuentas-moderacion", "nuevos", "p1-social", "p2-coleccion", "auditoria","paravos"];
+const tests = ["p0-cuentas-moderacion", "nuevos", "p1-social", "p2-coleccion", "auditoria","paravos","carga-ux"];
 let bad = 0;
 for (const t of tests) {
   console.log(`\n=== ${t}`);

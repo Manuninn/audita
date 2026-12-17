@@ -13,7 +13,9 @@ jobs:
         with:
           node-version: 22
       - name: Revisar sintaxis
-        run: for f in js/*.js recos.js venues.js sw.js; do node --check "$f"; done
+        run: for f in js/*.js recos.js venues.js sw.js app.js; do node --check "$f"; done
+      - name: app.js al día con js/
+        run: node tools/build.js && git diff --exit-code app.js sw.js
       - name: Instalar
         run: cd test && npm install --no-audit --no-fund
       - name: Servir el sitio

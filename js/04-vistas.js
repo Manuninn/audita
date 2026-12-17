@@ -11,17 +11,18 @@ const renderTabs=cur=>{const unseen=S.news.filter(n=>!n.seen).length;
 const V={};
 V.hoy=()=>{wdToday();const p=picks();const verb={r:t("rel"),b:t("born"),d:t("died"),c:t("gig"),s:t("songDate")};
  const nn=S.news.filter(n=>!n.seen).length;
- return `${!ME&&authReady&&!authHash&&!standalone()&&Object.keys(S.albums).length&&!(S.keepHide>Date.now())?keepHTML(true):""}${nn?`<a class="note" href="#artistas" style="display:block;text-decoration:none;color:inherit;margin-top:8px"><b>${esc(t("newsFound")(nn))}</b> ${esc(t("ofYourArtists"))} ›</a>`:""}${dayOff?"":scrobHTML()}<div class="hero"><h1>${esc(t(dayOff?"picksTitleDay":"picksTitle"))}</h1><p>${esc(t(dayOff?"picksSubDay":"picksSub"))}</p></div>
+ const keepB=!ME&&authReady&&!authHash&&!standalone()&&Object.keys(S.albums).length&&!(S.keepHide>Date.now())?keepHTML(true):"";
+ return `${nn?`<a class="note" href="#artistas" style="display:block;text-decoration:none;color:inherit;margin-top:8px"><b>${esc(t("newsFound")(nn))}</b> ${esc(t("ofYourArtists"))} ›</a>`:""}${dayOff?"":scrobHTML()}<div class="hero"><h1>${esc(t(dayOff?"picksTitleDay":"picksTitle"))}</h1><p>${esc(t(dayOff?"picksSubDay":"picksSub"))}</p></div>
  <div class="daynav"><button class="btn sm" data-act="dayNav" data-v="-1" aria-label="${esc(t("prevDay"))}">‹</button><b>${esc(dayOff==-1?t("yesterday")+", ":"")}${esc(fmtDate(dstr(viewDate()),{weekday:dayOff<-1?"long":undefined,day:"numeric",month:"long",year:"numeric"}))}</b><button class="btn sm" data-act="dayNav" data-v="1" aria-label="${esc(t("nextDay"))}" ${dayOff?"":"disabled"}>›</button></div>
- ${dayOff?`<p style="text-align:center;margin:0 0 6px"><button class="linkbtn" data-act="dayNav" data-v="0">${esc(t("backToday"))}</button></p>`:""}
+ ${wdNote()}${dayOff?`<p style="text-align:center;margin:0 0 6px"><button class="linkbtn" data-act="dayNav" data-v="0">${esc(t("backToday"))}</button></p>`:""}
  <div class="recos">${p.map(({r,diff,y},ri)=>{const a=recoAlbum(r);const yrs=viewDate().getFullYear()-y;const inBack=S.albums[a.id]?.backlog;
   const rel=r[0]=="s"?(diff==0?t(dayOff?"isThatDay":"isToday"):diff>0?t(dayOff?"daysAfter":"inDays")(diff):t(dayOff?"daysBefore":"agoDays")(-diff)):diff==0?(dayOff?t("thatDayYears")(yrs):t("todayYears")(yrs)):diff>0?t(dayOff?"daysAfter":"inDays")(diff):t(dayOff?"daysBefore":"agoDays")(-diff);
   return `<article class="reco${ri?"":" feat"}" data-reco="${esc(a.id)}"><button class="rcov" data-act="recoOpen" data-k="${esc(a.id)}" aria-label="${esc(t("open"))}: ${esc(r[3])}">${cover(a)}</button><div><div class="when">${diff==0?"● ":""}${esc(verb[r[0]])} ${esc(r[0]=="s"?fmtDate(r[1],{day:"numeric",month:"long"}):fmtDate(r[1]))} · ${esc(rel)}</div>
   <h3>${esc(r[3])}</h3><div class="small">${esc(r[2])} · ${esc(r[4])}</div><p>${esc((S.lang=="en"?r[6]:r[5])||t("wdFallback"))}</p></div>
   <div class="row racts">${ri?"":`<a class="btn solid sm" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a>`}
   <button class="btn sm" data-act="recoOpen" data-k="${esc(a.id)}">★ ${esc(t("open"))}</button>
-  <button class="btn sm" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}">${inBack?"✓ "+esc(t("saved")):"＋ "+esc(t("saveShort"))}</button>
-  ${ri?`<a class="linkbtn small" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a>`:""}</div></article>`}).join("")}</div>${dayOff?"":nextShowHTML()+nrHTML()}`};
+  ${ri?`<button class="btn sm ico" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}" aria-label="${esc(inBack?t("saved"):t("saveShort"))}" title="${esc(inBack?t("saved"):t("saveShort"))}">${inBack?"✓":"＋"}</button>`:`<button class="btn sm" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}">${inBack?"✓ "+esc(t("saved")):"＋ "+esc(t("saveShort"))}</button>`}
+  ${ri?`<a class="linkbtn small" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a>`:""}</div></article>`}).join("")}</div>${dayOff?"":nextShowHTML()+keepB+nrHTML()}`};
 
 let searchQ="",searchMode="rg",searchRes=null,searchErr=false;
 V.buscar=()=>`<h1>${esc(t("search"))}</h1>
@@ -86,7 +87,7 @@ V.perfil=()=>{const P=S.profile||{};const banner=!ME&&authReady&&!authHash?keepH
  ${spinesHTML(logged)}
  <h2>${esc(t("ratings"))}</h2>
  <div class="hist" role="group" aria-label="${esc(t("filterStars"))}">${steps.map((v,i)=>`<button data-act="starF" data-v="${v}" aria-pressed="${starF===v}" aria-label="${fmtNum(v)} ★: ${cnt[i]}"><i style="height:${Math.max(4,cnt[i]/mx*100)}%"></i><span>${Number.isInteger(v)?v:fmtNum(v)}</span></button>`).join("")}</div>
- ${dnaHTML(logged)}
+ ${(()=>{const d=dnaHTML(logged);return d?`<details class="more pdna"${innerWidth>=1024?" open":""}><summary>${esc(t("dna"))}</summary>${d.replace(/^<h2>[^<]*<\/h2>/,"")}</details>`:""})()}
  <div class="seg ptabs" id="ptabs">${profTabs.map(k=>`<button data-act="tmode" data-k="${k}" aria-pressed="${towerMode==k}">${esc(t(k=="backlog"?"toListen":k))}<b>${lists[k].length}</b></button>`).join("")}</div>
  ${body}`};
 const dnaHTML=logged=>{if(logged.length<2)return "";

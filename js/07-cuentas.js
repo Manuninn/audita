@@ -36,7 +36,7 @@ try{if(window.supabase)SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flow
 let authReady=!SB;
 const SY=()=>S.sync||(S.sync={dirty:[],dels:[],seenC:""});
 const roStars=v=>v?`<span class="rostars" aria-label="${fmtNum(v)} ★">${"★".repeat(Math.floor(v))}${v%1?"½":""}</span>`:"";
-const av=(p,cls="")=>`<span class="av ${cls}">${p?.photo?`<img alt="" src="${esc(p.photo)}">`:`<span>${esc((p?.name||p?.username||"?").charAt(0).toUpperCase())}</span>`}</span>`;
+const av=(p,cls="")=>`<span class="av ${cls}">${p?.photo?`<img alt="" loading="lazy" decoding="async" src="${esc(p.photo)}">`:`<span>${esc((p?.name||p?.username||"?").charAt(0).toUpperCase())}</span>`}</span>`;
 const ago=iso=>{const d=(Date.now()-new Date(iso))/1000;const rtf=new Intl.RelativeTimeFormat(S.lang=="en"?"en":"es",{numeric:"auto"});
  return d<60?rtf.format(0,"second"):d<3600?rtf.format(-Math.round(d/60),"minute"):d<86400?rtf.format(-Math.round(d/3600),"hour"):d<604800?rtf.format(-Math.round(d/86400),"day"):fmtDate(iso.slice(0,10),{day:"numeric",month:"short"})};
 const errMsg=e=>{const m=(e?.message||"")+(e?.code||"");return /invalid login/i.test(m)?t("badLogin"):/not confirmed/i.test(m)?t("notConfirmed"):/duplicate|23505|already/i.test(m)?t("userTaken"):/fetch|network/i.test(m)?t("netErr"):(e?.message||t("netErr"))};
@@ -142,7 +142,7 @@ V.usuario=u=>{u=decodeURIComponent(u);if(!SB||!ME)return `<p><a class="bklink" h
  const byId={};logs.forEach(r=>byId[r.album_id]=r);const top=(p.top5||[]).map(id=>byId[id]).filter(Boolean);const rated=L.filter(r=>+r.rating);const avg=rated.length?rated.reduce((s,r)=>s+ +r.rating,0)/rated.length:0;
  const cell=r=>`<a href="#resena-${p.id}-${encodeURIComponent(r.album_id)}" class="dcell">${cover({title:r.title,artist:r.artist,img:r.img,mbid:r.mbid})}${+r.rating?`<div class="small" style="color:var(--tomInk);font-weight:700">★ ${fmtNum(+r.rating)}</div>`:""}</a>`;
  const me=p.id==ME.id;
- return `<p><a class="bklink" href="#amigos">‹ ${esc(t("friends"))}</a></p><section class="phead"><span class="pav" style="cursor:default">${p.photo?`<img alt="" src="${esc(p.photo)}">`:`<span>${esc((p.name||p.username).charAt(0))}</span>`}</span>
+ return `<p><a class="bklink" href="#amigos">‹ ${esc(t("friends"))}</a></p><section class="phead"><span class="pav" style="cursor:default">${p.photo?`<img alt="" loading="lazy" decoding="async" src="${esc(p.photo)}">`:`<span>${esc((p.name||p.username).charAt(0))}</span>`}</span>
  <div><h1>${esc(p.name||p.username)}</h1><div class="handle">@${esc(p.username)}</div></div>${me?"":folBtn(p.id)}</section>${p.bio?`<p class="pbio">${esc(p.bio)}</p>`:""}
  <div class="stats four"><div><b>${L.length}</b><span>${esc(t("listened").toLowerCase())}</span></div><div><b>${avg?fmtNum(Math.round(avg*10)/10):"–"}</b><span>${esc(t("avgLbl"))}</span></div>
  <div><b>${d.fr}</b><span>${esc(t("followers"))}</span></div><div><b>${d.fg}</b><span>${esc(t("followingN"))}</span></div></div>

@@ -6,3 +6,4 @@ if(SB){SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>{onLogin(session)
 route();spCallback();
 if(Object.keys(S.artists).length&&Date.now()-S.lastCheck>12*36e5)setTimeout(()=>checkNews(true),1500);
 if("serviceWorker" in navigator&&location.protocol=="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.endsWith("claudeusercontent.com"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(window.AUDITA_BOOTED)AUDITA_BOOTED();

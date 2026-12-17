@@ -123,3 +123,69 @@ Object.assign(A,{
 });
 // El restaurar por texto pasa por la misma validación y el mismo diálogo
 A.restore=()=>{const p=bkParse($("rs")?.value||"");if(!p){toast(t("bkBad"));return}BK=p;bkDlg()};
+
+// ---------- Carga y primer uso (18 dic 2026) ----------
+Object.assign(TX.es,{wdBusy:"Buscando discos que salieron un día como hoy…",wdFail:"Wikidata no respondió. Te mostramos discos de nuestra colección.",
+ swipeHint:"Deslizá para cambiar de día"});
+Object.assign(TX.en,{wdBusy:"Looking for records released on a day like today…",wdFail:"Wikidata didn't respond. Showing records from our collection.",
+ swipeHint:"Swipe to change day"});
+const wdNote=()=>{const W=WDC[dstr(viewDate())];if(W?.items?.length)return "";
+ return wdBusy?`<p class="small searching wdnote" role="status">${esc(t("wdBusy"))}</p>`:wdErr?`<p class="small wdnote" role="status">${esc(t("wdFail"))}</p>`:""};
+
+// ---------- Primer uso, deshacer, títulos, foco, gestos (18 dic 2026) ----------
+Object.assign(TX.es,{
+ nudgeT:n=>n==1?"Tu primer puntaje vive solo en este teléfono.":`Tus ${n} puntajes viven solo en este teléfono.`,nudgeCta:"Guardar en la nube",nudgeNo:"Ahora no",
+ undo:"Deshacer",delDone:"Borraste el disco del diario.",delShowDone:"Borraste el show.",
+ amPitchT:"Tu diario, con amigos",amPitch:["Mirá qué escuchan y cómo puntúan tus amigos","Comentá y dale me gusta a sus reseñas","Tu diario queda guardado en la nube y en todos tus dispositivos"],
+ installAndroid:"En Android: abrí Audita en Chrome, tocá ⋮ y después «Instalar app»."});
+Object.assign(TX.en,{
+ nudgeT:n=>n==1?"Your first rating lives only on this phone.":`Your ${n} ratings live only on this phone.`,nudgeCta:"Save to the cloud",nudgeNo:"Not now",
+ undo:"Undo",delDone:"Record removed from your diary.",delShowDone:"Show removed.",
+ amPitchT:"Your diary, with friends",amPitch:["See what your friends listen to and how they rate","Comment on and like their reviews","Your diary is saved to the cloud and on all your devices"],
+ installAndroid:"On Android: open Audita in Chrome, tap ⋮ and then “Install app”."});
+
+// Barra con acción (deshacer / guardar en la nube). Una sola a la vez.
+const actBar=(msg,btn,fn,ms=6000,no)=>{document.querySelector(".actbar")?.remove();const b=document.createElement("div");b.className="actbar";b.setAttribute("role","status");
+ b.innerHTML=`<span>${esc(msg)}</span><button class="btn sm solid">${esc(btn)}</button>${no?`<button class="linkbtn small">${esc(no)}</button>`:""}`;
+ const [go,skip]=b.querySelectorAll("button");let tm;const bye=()=>{clearTimeout(tm);b.remove()};
+ go.addEventListener("click",()=>{bye();fn()});skip?.addEventListener("click",bye);document.body.appendChild(b);tm=setTimeout(bye,ms);return b};
+
+// Borrar con deshacer
+A.delAlbumYes=function(k){const a=S.albums[k];if(!a)return closeDlg();delete S.albums[k];if(ME){SY().dels.push(k);flush()}persist();closeDlg();location.hash="perfil";
+ actBar(t("delDone"),t("undo"),()=>{S.albums[k]=a;if(ME)SY().dels=SY().dels.filter(x=>x!=k);commit(a);route();toast("✓")})};
+A.delShow=function(k){const i=S.shows.findIndex(s=>s.id==k);const s=S.shows[i];S.shows=S.shows.filter(x=>x.id!=k);persist();closeDlg();route();
+ if(s)actBar(t("delShowDone"),t("undo"),()=>{S.shows.splice(Math.max(0,i),0,s);persist();route()})};
+
+// Invitar a crear cuenta en el momento en que hay algo que perder: 1, 3 y 10 discos puntuados.
+const nudgeAcc=()=>{if(ME||!SB)return;const n=Object.values(S.albums).filter(a=>a.rating).length;const at=[1,3,10].filter(x=>n>=x).pop();if(!at)return;
+ let seen=0;try{seen=+localStorage.getItem("audita.nudge")||0}catch(e){}if(seen>=at)return;try{localStorage.setItem("audita.nudge",String(at))}catch(e){}
+ setTimeout(()=>actBar(t("nudgeT")(n),t("nudgeCta"),()=>{location.hash="#amigos"},9000,t("nudgeNo")),700)};
+{const r0=A.rate,o0=A.obRate;A.rate=function(...x){r0.apply(this,x);nudgeAcc()};if(o0)A.obRate=function(...x){o0.apply(this,x);if(cur()!="bienvenida")nudgeAcc()}}
+
+// Amigos sin cuenta: para qué sirve, antes del formulario.
+{const am0=V.amigos;V.amigos=()=>{if(ME||!SB||authHash)return am0();const h=am0();
+ const pitch=`<section class="ampitch"><h2>${esc(t("amPitchT"))}</h2><ul>${t("amPitch").map((x,i)=>`<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${[ICONS.amigos,'<path d="M4 5h16v11H9l-5 4z"/>','<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>'][i]}</svg><span>${esc(x)}</span></li>`).join("")}</ul></section>`;
+ return h.replace(/(<p class="sub">[\s\S]*?<\/p>)/,"$1"+pitch)}}
+
+// Título de la pestaña según la vista (para compartir, historial y lectores de pantalla).
+const setTitle=()=>{const c=cur();let s="";
+ if(c=="disco"){const a=getA(location.hash.slice(7));if(a)s=`${a.title} · ${a.artist}`}
+ else{const h=$("app")?.querySelector("h1");s=(h?.textContent||"").trim()}
+ if(c=="hoy"&&!s)s=t("today");document.title=s&&s!="Audita"?`${s.slice(0,70)} · Audita`:"Audita"};
+
+// Volver el foco al botón que abrió un diálogo.
+let dlgOpener=null;document.addEventListener("click",e=>{const b=e.target.closest?.("button,a");if(b&&!b.closest("dialog"))dlgOpener=b},true);
+dlg.addEventListener("close",()=>{if(dlgOpener&&document.contains(dlgOpener))dlgOpener.focus({preventScroll:true})});
+
+// Desplazables horizontales: aviso visual de que hay más contenido.
+const markOvf=()=>document.querySelectorAll(".seg,.ptabs,.hscroll,.nvchips").forEach(el=>{const more=el.scrollWidth-el.clientWidth-el.scrollLeft>4;el.classList.toggle("ovf",more)});
+document.addEventListener("scroll",e=>{if(e.target?.classList?.contains("ovf")||e.target?.matches?.(".seg,.ptabs,.hscroll,.nvchips"))markOvf()},true);
+addEventListener("resize",()=>markOvf());
+const afterRender=()=>{setTitle();markOvf()};
+new MutationObserver(()=>{clearTimeout(afterRender.t);afterRender.t=setTimeout(afterRender,60)}).observe($("app"),{childList:true});
+
+// Hoy: deslizar para cambiar de día.
+{let sx=0,sy=0,ok=false;const app=$("app");
+ app.addEventListener("touchstart",e=>{ok=cur()=="hoy"&&(typeof hoyTab=="undefined"||hoyTab!="pv")&&e.touches.length==1&&!e.target.closest(".seg,.hscroll,.ptabs,.stars,input,textarea,.jc");if(ok){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+ app.addEventListener("touchend",e=>{if(!ok)return;ok=false;const t0=e.changedTouches[0];const dx=t0.clientX-sx,dy=t0.clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;
+  if(dx>0){dayOff-=1;lastView="";route()}else if(dayOff<0){dayOff+=1;lastView="";route()}},{passive:true})}

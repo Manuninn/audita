@@ -75,16 +75,17 @@ const geniusURL=(artist,title)=>{const sl=gSlug(mainArtist(artist)+" "+cleanTitl
 const PAL=[["#FF4A1C","#17161A"],["#17161A","#F3ECDF"],["#CFD3DC","#17161A"],["#F3ECDF","#FF4A1C"],["#2E4BFF","#F3ECDF"],["#F2C14E","#17161A"],["#0F7B6C","#F3ECDF"],["#E8B4C8","#17161A"]];
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const cover=(a,sz=250)=>{const [bg,fg]=PAL[hash((a.title||"")+(a.artist||""))%PAL.length];const ini=(a.title||"?").replace(/^[^\p{L}\p{N}]+/u,"").charAt(0)||"?";
- const img=a.img?`<img alt="" loading="lazy" src="${esc(a.img)}" data-rm>`:a.mbid?`<img alt="" loading="lazy" src="https://coverartarchive.org/release-group/${esc(a.mbid)}/front-${sz}" data-rm>`:"";
+ const img=a.img?`<img alt="" loading="lazy" decoding="async" src="${esc(a.img)}" data-rm>`:a.mbid?`<img alt="" loading="lazy" decoding="async" src="https://coverartarchive.org/release-group/${esc(a.mbid)}/front-${sz}" data-rm>`:"";
  return `<div class="cover" style="background:${bg};color:${fg}"><div class="ph"><b>${esc(ini)}</b><span>${esc(a.artist)}</span></div>${img}</div>`};
 
 // ---------- Estrellas con medias ----------
 const STAR="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z";
-const stars=(val,act,key,cls="")=>{let h=`<span class="stars ${cls}" role="group" aria-label="${esc(t("yourRating"))}: ${val||0}">`;
+const starLbl=v=>(S.lang=="en"?`${v} star${v==1?"":"s"}`:`${String(v).replace(".",",")} ${v==1?"estrella":"estrellas"}`);
+const stars=(val,act,key,cls="")=>{let h=`<span class="stars ${cls}" role="group" aria-label="${esc(t("yourRating"))}: ${val?fmtNum(val)+" / 5":esc(t("noStars"))}">`;
  for(let i=1;i<=5;i++){const fill=val>=i?1:val>=i-.5?.5:0;const cid="c"+Math.random().toString(36).slice(2,8);
   h+=`<span class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${cid}"><rect width="${12*fill*2}" height="24"/></clipPath></defs>
   <path d="${STAR}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="${STAR}" fill="var(--tom)" stroke="var(--tom)" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#${cid})"/></svg>
-  <button data-act="${act}" data-k="${esc(key)}" data-v="${i-.5}" aria-label="${i-.5}"></button><button data-act="${act}" data-k="${esc(key)}" data-v="${i}" aria-label="${i}"></button></span>`}
+  <button data-act="${act}" data-k="${esc(key)}" data-v="${i-.5}" aria-label="${esc(starLbl(i-.5))}" aria-pressed="${val==i-.5}"></button><button data-act="${act}" data-k="${esc(key)}" data-v="${i}" aria-label="${esc(starLbl(i))}" aria-pressed="${val==i}"></button></span>`}
  return h+"</span>"};
 
 // ---------- Discos ----------

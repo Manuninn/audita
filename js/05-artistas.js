@@ -55,7 +55,7 @@ const loadArtist=async(id,full)=>{const c=AC[id];if(c&&Date.now()-c.at<7*864e5&&
    o.full=1}
   o.at=Date.now();AC[id]=o;acSave()}catch(e){if(!o.name)o.err=1}delete artistBusy[id];return o})()};
 const artPhoto=(o,cls)=>{const src=o.spImg||o.img;const ini=(o.name||"?").charAt(0);const [bg,fg]=PAL[hash(o.name||"")%PAL.length];
- return `<div class="aph ${cls||""}" style="background:${bg};color:${fg}"><span>${esc(ini)}</span>${src?`<img alt="" src="${esc(src)}" data-rm>`:""}</div>`};
+ return `<div class="aph ${cls||""}" style="background:${bg};color:${fg}"><span>${esc(ini)}</span>${src?`<img alt="" loading="lazy" decoding="async" src="${esc(src)}" data-rm>`:""}</div>`};
 const yearsActive=o=>{const b=parseInt(o.begin);if(!b)return "";const e=parseInt(o.end)||new Date().getFullYear();return e-b};
 const myStats=o=>{const mine=Object.values(S.albums).filter(a=>a.artistId==o.id||(o.name&&norm(a.artist)==norm(o.name)));const rated=mine.filter(a=>a.rating);
  return{n:mine.filter(a=>a.logged||a.rating).length,avg:rated.length?Math.round(rated.reduce((s,a)=>s+a.rating,0)/rated.length*10)/10:0}};
@@ -219,6 +219,6 @@ V.ajustes=()=>{
  <h2>${esc(t("zones"))}</h2>${Object.entries(ZONES).map(([k,n])=>`<label class="check"><input type="checkbox" class="zone" value="${k}" ${S.zones.includes(k)?"checked":""}>${esc(n)}</label>`).join("")}
  <label class="f" for="szone">${esc(t("otherZone"))}</label><input id="szone" value="${esc(S.zoneOther)}">
  ${SP_ID?`<h2>Spotify</h2><p class="sub">${esc(t("spTxt"))}</p><p>${spTok()?`<span class="chip t">${esc(t("spConnected"))}</span> <button class="btn sm" data-act="spOut">${esc(t("spOut"))}</button>`:`<button class="btn solid" data-act="spIn">${esc(t("spIn"))}</button>`}</p>`:""}
- <h2>${esc(t("install"))}</h2><p>${esc(t("installTxt"))}</p>
+ <h2>${esc(t("install"))}</h2><p>${esc(t("installTxt"))}</p><p>${esc(t("installAndroid"))}</p>
  <h2>${esc(t("bkT"))}</h2>${bkHTML()}
  <p class="small">${esc(t("credits"))} · Audita v0.1</p>`};

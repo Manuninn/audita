@@ -27,6 +27,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Audita">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://coverartarchive.org" crossorigin>
+<link rel="dns-prefetch" href="https://query.wikidata.org">
+<link rel="dns-prefetch" href="https://musicbrainz.org">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/Inter-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
@@ -260,7 +263,7 @@ nav.tabs a{position:relative}.tbadge{position:absolute;top:2px;left:calc(50% + 6
 .jc:not(.open) .front::after{content:"";position:absolute;right:8px;bottom:8px;width:10px;height:10px;border-radius:50%;background:rgba(243,236,223,.85);box-shadow:0 0 0 3px rgba(23,22,26,.25);z-index:3;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.35);opacity:.6}}
 .lbanner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-decoration:none;color:inherit;margin:8px 0 4px}.lbanner .chev{color:var(--tomInk);font-weight:700;font-size:22px}
-@media (max-width:390px){.racts{gap:6px}.racts .btn{font-size:13px;padding:8px 4px;min-height:40px}}
+@media (max-width:390px){.racts{gap:6px}.racts .btn{font-size:14px;padding:8px 6px;min-height:44px}}
 @media (max-width:340px){.racts{flex-wrap:wrap}}
 .nvchips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:12px;scrollbar-width:none}.nvchips::-webkit-scrollbar{display:none}.nvchips .chip2{flex:none;background:none;cursor:pointer;font:inherit;font-size:15px;font-weight:600}.nvchips .chip2[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .nvlist{display:grid;gap:12px}.nvc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
@@ -377,8 +380,29 @@ details.more{margin-top:8px}details.more summary{cursor:pointer;font-size:13px;f
 .pvt .t{font-weight:600}.pvt .a{color:var(--soft);font-size:15px}.pvt .small{color:var(--soft)}
 .pvneed .pvbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:0 auto 12px;max-width:240px}.pvneed .pvbar i{display:block;height:100%;background:var(--tom)}
 .pvfoot{margin-top:14px;text-align:center}
-@media (min-width:1024px){.pvcard{grid-template-columns:240px minmax(0,1fr);align-items:center}.pvcard{align-content:center;row-gap:12px}.pvcard .rcov{grid-row:1/4;align-self:center}.pvcard .racts,.pvcard .pvno{grid-column:2;margin:0}.pvcard .pvno{text-align:left}}
+@media (min-width:1024px){.actbar{bottom:28px;left:calc(50% + 110px)}.pvcard{grid-template-columns:240px minmax(0,1fr);align-items:center}.pvcard{align-content:center;row-gap:12px}.pvcard .rcov{grid-row:1/4;align-self:center}.pvcard .racts,.pvcard .pvno{grid-column:2;margin:0}.pvcard .pvno{text-align:left}}
 @media (prefers-reduced-motion:reduce){.pvcard.roll .rcov{animation:none}}
+.racts .btn.ico{flex:0 0 44px;min-width:44px;padding:0;font-size:18px}
+.wdnote{text-align:center;margin:0 0 6px}
+.actbar{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:8px 10px 8px 16px;border-radius:18px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:94vw;animation:actin .2s ease-out}
+.actbar span{flex:1;min-width:0}.actbar .linkbtn{color:var(--bg);opacity:.75;white-space:nowrap}.actbar .btn{white-space:nowrap}
+@keyframes actin{from{opacity:0;transform:translate(-50%,8px)}}
+@media (max-width:420px){.actbar{flex-wrap:wrap;justify-content:flex-end;width:94vw;box-sizing:border-box}.actbar span{flex-basis:100%}}
+.ampitch{border:1px solid var(--line);background:var(--card);border-radius:var(--r-card,14px);padding:14px 16px;margin:10px 0 14px}.ampitch h2{margin:0 0 8px}
+.ampitch ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ampitch li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center}.ampitch svg{width:24px;height:24px;color:var(--tomInk)}
+.seg.ovf,.ptabs.ovf,.hscroll.ovf,.nvchips.ovf{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+@media (orientation:landscape) and (max-height:520px){.jc{--w:min(30vw,200px)!important}}
+@media (hover:hover){.btn:hover{filter:brightness(.96)}.item:hover .t,.pvt:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
+.btn:active,.seg button:active,.chip2:active{transform:scale(.97)}
+details.pdna{margin-top:18px}details.pdna>summary{font:italic 26px/1.2 var(--serif);color:var(--ink)}
+/* Carga inicial (antes de que corra la app) */
+.boot{padding-top:4px}.boot .sk-seg{height:46px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin:4px 0 10px}
+.boot .sk-hero{height:112px;border-radius:var(--r-card,14px);background:var(--tom);opacity:.9;padding:22px 18px;box-sizing:border-box}.boot .sk-hero i{display:block;height:26px;width:55%;border-radius:8px;background:rgba(255,255,255,.35);margin-bottom:12px}.boot .sk-hero i+i{height:12px;width:80%}
+.sk-reco{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}.sk-reco .cover{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.sk-reco i{display:block;height:12px;border-radius:6px;background:var(--line);margin:8px 0;width:60%}.sk-reco i:first-child{width:40%}.sk-reco i:last-child{width:85%}
+.boot .cover,.boot i{animation:pulse 1.2s ease-in-out infinite}
+.bootmsg{text-align:center;color:var(--soft);margin:18px 0;display:flex;flex-direction:column;align-items:center;gap:8px}.bootmsg.on{color:var(--ink)}.boot:has(.bootmsg.on) .sk-reco{display:none}.boot .sk-seg,.boot .sk-hero,.boot .sk-reco{pointer-events:none}.bootmsg span{font-size:15px;color:var(--soft);max-width:30ch}
+@media (prefers-reduced-motion:reduce){.boot .cover,.boot i{animation:none}}
 </style>
 </head>
 <body>
@@ -386,25 +410,12 @@ details.more{margin-top:8px}details.more summary{cursor:pointer;font-size:13px;f
   <a class="home" href="#hoy" id="homelink" aria-label="Audita, ir a Hoy"><img src="icons/icon-192.png" alt=""><span class="wm">audita</span></a>
   <button class="iconbtn" id="gear" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
-<main id="app"><p class="sub">Cargando…</p></main>
-<nav class="tabs" id="tabs"></nav>
+<main id="app" aria-busy="true"><div class="boot"><div class="sk-seg"></div><div class="sk-hero"><i></i><i></i></div><p class="bootmsg" id="bootmsg" role="status">Cargando tu diario de discos…</p><div class="sk-reco"><div class="cover"></div><div><i></i><i></i><i></i></div></div><div class="sk-reco"><div class="cover"></div><div><i></i><i></i><i></i></div></div><div class="sk-reco"><div class="cover"></div><div><i></i><i></i><i></i></div></div></div></main>
+<nav class="tabs" id="tabs"><a href="#hoy" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Hoy</a><a href="#buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Buscar</a><a href="#nuevos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.2a5.8 5.8 0 0 1 5.8 5.8"/></svg>Nuevos</a><a href="#amigos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5M15 15c2.8 0 5 1.6 6 4.5"/></svg>Amigos</a><a href="#perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</a></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog id="dlg"></dialog>
-<script src="vendor/supabase.js"></script>
-<script src="recos.js"></script>
-<script src="venues.js"></script>
-<script src="js/01-textos.js"></script>
-<script src="js/02-estado.js"></script>
-<script src="js/03-hoy.js"></script>
-<script src="js/04-vistas.js"></script>
-<script src="js/05-artistas.js"></script>
-<script src="js/06-acciones.js"></script>
-<script src="js/07-cuentas.js"></script>
-<script src="js/08-comunidad.js"></script>
-<script src="js/09-p0.js"></script>
-<script src="js/10-p1.js"></script>
-<script src="js/11-p2.js"></script>
-<script src="js/12-calidad.js"></script>
-<script src="js/13-paravos.js"></script><script src="js/14-inicio.js"></script>
+<script src="js/00-boot.js"></script>
+<script src="vendor/supabase.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
