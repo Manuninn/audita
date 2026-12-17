@@ -100,6 +100,7 @@ end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
 
 -- ===== Parte 2: comunidad (promedio del público, me gusta, tendencias) =====
 alter table public.logs add column if not exists tkey text not null default '';
@@ -147,10 +148,10 @@ create or replace function public.trending(days int default 7, lim int default 2
 returns table (tkey text, mbid text, title text, artist text, img text, year text, album_id text, n bigint, avg numeric)
 language sql stable security definer set search_path = public as $$
   select l.tkey, max(l.mbid), max(l.title), max(l.artist), max(l.img), max(l.year), max(l.album_id),
-         count(*) as n, round(avg(nullif(l.rating, 0))::numeric, 2)
+         count(*) as n, round(avg(nullif(l.rating, 0))::numeric, 2) as avg_r
   from public.logs l
   where (l.logged or l.rating > 0) and l.updated_at > now() - make_interval(days => days) and l.tkey <> ''
-  group by l.tkey order by n desc, avg desc nulls last limit lim;
+  group by l.tkey order by 8 desc, 9 desc nulls last limit lim;
 $$;
 grant execute on function public.trending(int, int) to anon, authenticated;
 
@@ -163,7 +164,7 @@ language sql stable security definer set search_path = public as $$
     (select count(*) from public.comments c where c.owner = l.user_id and c.album_id = l.album_id) as comments
   from public.logs l
   where l.review <> '' and l.updated_at > now() - make_interval(days => days)
-  order by likes desc, comments desc, l.updated_at desc limit lim;
+  order by 10 desc, 11 desc, 9 desc limit lim;
 $$;
 revoke execute on function public.popular_reviews(int, int) from anon, public;
 grant execute on function public.popular_reviews(int, int) to authenticated;
