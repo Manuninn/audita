@@ -13,7 +13,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  emptyBacklog:"Nada en la bandeja. Guardá discos para escuchar después.",emptyFavs:"Marcá tus discos favoritos con el corazón.",
  yourRating:"Tu puntaje",tracks:"Canciones",tracksAvg:"Promedio de canciones",usingAvg:"Se usa el promedio",usingManual:"Usás tu propio puntaje",backToAvg:"Usar el promedio",
  noTracksAvg:"Puntuá canciones y el disco toma el promedio solo. También podés ponerle tu nota directamente.",
- review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",artistGenres:"(géneros del artista)",genre:"Género",genresTab:"Géneros",loadingGenre:"Buscando artistas y discos del género…",inYourTower:"En tu torre",seeArtist:"Ver perfil",yearsShort:"años de carrera",albumsShort:"discos",yourRated:"puntuados por vos",yourAvg:"tu promedio",loadingArtist:"Armando el perfil…",band:"Banda",soloist:"Solista",discography:"Discografía",collabs:"Colaboraciones",liveComp:"En vivo, compilados y otros",members:"Integrantes",memberOf:"Integró",workedWith:"Trabajó con",similar:"Artistas similares",noSimilar:"Todavía no hay similares para este artista.",spTxt:"Conectá tu cuenta para buscar en el catálogo de Spotify y abrir cada disco directo en la app.",spIn:"Conectar Spotify",spOut:"Desconectar",spConnected:"Spotify conectado",spOk:"Spotify conectado",spFail:"No se pudo conectar Spotify",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
+ review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",typeArtist:"Escribí y elegí de la lista",typeVenue:"Ej: Movistar Arena, Luna Park…",useNewVenue:"Usar",newVenueSub:"Lugar nuevo: queda guardado para la próxima",artistGenres:"(géneros del artista)",genre:"Género",genresTab:"Géneros",loadingGenre:"Buscando artistas y discos del género…",inYourTower:"En tu torre",seeArtist:"Ver perfil",yearsShort:"años de carrera",albumsShort:"discos",yourRated:"puntuados por vos",yourAvg:"tu promedio",loadingArtist:"Armando el perfil…",band:"Banda",soloist:"Solista",discography:"Discografía",collabs:"Colaboraciones",liveComp:"En vivo, compilados y otros",members:"Integrantes",memberOf:"Integró",workedWith:"Trabajó con",similar:"Artistas similares",noSimilar:"Todavía no hay similares para este artista.",spTxt:"Conectá tu cuenta para buscar en el catálogo de Spotify y abrir cada disco directo en la app.",spIn:"Conectar Spotify",spOut:"Desconectar",spConnected:"Spotify conectado",spOk:"Spotify conectado",spFail:"No se pudo conectar Spotify",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
  favorite:"Favorito",loadingTracks:"Buscando canciones…",noTracks:"No hay canciones cargadas.",pasteTracks:"Pegá las canciones, una por línea",saveTracks:"Guardar canciones",
  del:"Borrar de mi torre",delQ:"¿Borrar este disco y todo lo que escribiste?",yes:"Sí, borrar",cancel:"Cancelar",
  title:"Título",artist:"Artista",year:"Año",type:"Tipo",add:"Agregar",album:"Disco",ep:"EP",single:"Simple",
@@ -43,7 +43,7 @@ en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",
  emptyBacklog:"Nothing on deck. Save records to listen later.",emptyFavs:"Mark your favorite records with the heart.",
  yourRating:"Your rating",tracks:"Tracks",tracksAvg:"Track average",usingAvg:"Using the average",usingManual:"Using your own rating",backToAvg:"Use the average",
  noTracksAvg:"Rate tracks and the record takes their average. You can also set your own rating.",
- review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",artistGenres:"(artist genres)",genre:"Genre",genresTab:"Genres",loadingGenre:"Finding artists and records in this genre…",inYourTower:"In your tower",seeArtist:"See profile",yearsShort:"years active",albumsShort:"albums",yourRated:"rated by you",yourAvg:"your average",loadingArtist:"Building the profile…",band:"Band",soloist:"Solo artist",discography:"Discography",collabs:"Collaborations",liveComp:"Live, compilations and more",members:"Members",memberOf:"Member of",workedWith:"Worked with",similar:"Similar artists",noSimilar:"No similar artists for this one yet.",spTxt:"Connect your account to search Spotify's catalog and open each record straight in the app.",spIn:"Connect Spotify",spOut:"Disconnect",spConnected:"Spotify connected",spOk:"Spotify connected",spFail:"Couldn't connect Spotify",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
+ review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",typeArtist:"Type and pick from the list",typeVenue:"E.g. Movistar Arena, Luna Park…",useNewVenue:"Use",newVenueSub:"New venue: saved for next time",artistGenres:"(artist genres)",genre:"Genre",genresTab:"Genres",loadingGenre:"Finding artists and records in this genre…",inYourTower:"In your tower",seeArtist:"See profile",yearsShort:"years active",albumsShort:"albums",yourRated:"rated by you",yourAvg:"your average",loadingArtist:"Building the profile…",band:"Band",soloist:"Solo artist",discography:"Discography",collabs:"Collaborations",liveComp:"Live, compilations and more",members:"Members",memberOf:"Member of",workedWith:"Worked with",similar:"Similar artists",noSimilar:"No similar artists for this one yet.",spTxt:"Connect your account to search Spotify's catalog and open each record straight in the app.",spIn:"Connect Spotify",spOut:"Disconnect",spConnected:"Spotify connected",spOk:"Spotify connected",spFail:"Couldn't connect Spotify",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
  favorite:"Favorite",loadingTracks:"Finding tracks…",noTracks:"No tracks loaded.",pasteTracks:"Paste the tracks, one per line",saveTracks:"Save tracks",
  del:"Remove from my tower",delQ:"Remove this record and everything you wrote?",yes:"Yes, remove",cancel:"Cancel",
  title:"Title",artist:"Artist",year:"Year",type:"Type",add:"Add",album:"Album",ep:"EP",single:"Single",
@@ -431,6 +431,28 @@ V.genero=slug=>{const g=GSLUG[slug]||slug.replace(/-/g," ");const o=GC[g];
   return x.id?`<a class="gart" href="#artista-${esc(x.id)}">${ph}<span>${esc(x.name)}</span></a>`:`<button class="gart" data-act="artByName" data-k="${esc(x.name)}">${ph}<span>${esc(x.name)}</span></button>`}).join("")}</div>`:""}
  ${o?.al?.length?`<h2>${esc(t("albums"))}</h2><div class="dgrid">${o.al.map(a=>{if(!S.albums[a.id])tmp[a.id]=tmp[a.id]||a;return `<a href="#disco-${esc(a.id)}" class="dcell">${cover(a)}<div class="dt">${esc(a.title)}</div><div class="small">${esc(a.artist)}${a.year?" · "+esc(a.year):""}</div></a>`}).join("")}</div>`:""}`};
 
+// ---------- Autocompletar (artistas y lugares) ----------
+const allVenues=()=>{const base=(window.AUDITA_VENUES||[]).map(v=>({name:v[0],area:v[1],zone:v[2]}));const mine=(S.venues||[]).filter(v=>!base.some(b=>norm(b.name)==norm(v.name)));return [...mine,...base]};
+const zoneLabel=z=>ZONES[z]||z||"";
+let suggT,suggSeq=0;
+const suggBox=(inp,items,pick)=>{let box=inp.parentElement.querySelector(".sugg");if(!box){box=document.createElement("div");box.className="sugg";box.setAttribute("role","listbox");inp.insertAdjacentElement("afterend",box)}
+ if(!items.length){box.remove();return}
+ box.innerHTML=items.map((it,i)=>`<button type="button" role="option" data-i="${i}"><b>${esc(it.label)}</b>${it.sub?`<span>${esc(it.sub)}</span>`:""}</button>`).join("");
+ box.onpointerdown=e=>e.preventDefault();
+ box.onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;pick(items[+b.dataset.i]);box.remove()}};
+const suggArtist=inp=>{const q=inp.value.trim();const seq=++suggSeq;const n=norm(q);
+ const local=[...new Map([...Object.values(S.artists).map(a=>({label:a.name,id:a.mbid})),...Object.values(S.albums).map(a=>({label:a.artist,id:a.artistId||""}))].filter(x=>x.label&&(!n||norm(x.label).includes(n))).map(x=>[norm(x.label),x])).values()].slice(0,5);
+ const pick=it=>{inp.value=it.label;inp.dataset.id=it.id||""};
+ suggBox(inp,n?local:[],pick);clearTimeout(suggT);if(n.length<2)return;
+ suggT=setTimeout(async()=>{try{const j=await mb(`artist?query=${encodeURIComponent(q)}&limit=8`);if(seq!=suggSeq||document.activeElement!==inp)return;
+  const seen=new Set(local.map(x=>norm(x.label)));const rem=(j.artists||[]).filter(a=>!seen.has(norm(a.name))).map(a=>({label:a.name,id:a.id,sub:[a.disambiguation,a.area?.name||a.country].filter(Boolean).join(" · ")}));
+  suggBox(inp,[...local,...rem].slice(0,9),pick)}catch(e){}},450)};
+const suggVenue=inp=>{const n=norm(inp.value);if(!n){suggBox(inp,[],()=>{});return}
+ const L=allVenues();const hit=[...L.filter(v=>norm(v.name).startsWith(n)||norm(v.area).startsWith(n)),...L.filter(v=>!norm(v.name).startsWith(n)&&!norm(v.area).startsWith(n)&&norm(v.name).includes(n))].slice(0,8);
+ const items=hit.map(v=>({label:v.name,sub:[v.area,zoneLabel(v.zone)].filter(Boolean).join(" · "),v}));
+ if(!L.some(v=>norm(v.name)==n))items.push({label:`${t("useNewVenue")} «${inp.value.trim()}»`,sub:t("newVenueSub"),manual:1});
+ suggBox(inp,items,it=>{if(it.manual){inp.focus();return}inp.value=it.v.name;const c=$("sc");if(c)c.value=[it.v.area,zoneLabel(it.v.zone)].filter((x,i,a)=>x&&a.indexOf(x)==i).join(", ")})};
+
 let checking=false;
 V.artistas=()=>{const ars=Object.values(S.artists).sort((a,b)=>a.name.localeCompare(b.name));const news=[...S.news].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
  setTimeout(()=>{if(S.news.some(n=>!n.seen)){S.news.forEach(n=>n.seen=1);persist()}},1500);
@@ -463,7 +485,7 @@ V.shows=()=>{const td=todayStr();const went=S.shows.filter(s=>s.date<=td).sort((
  <p><button class="btn solid" data-act="addShow">${esc(t("addShow"))}</button></p>
  ${L.length?L.map(s=>{const d=parseD(s.date);const mon=new Intl.DateTimeFormat(S.lang=="en"?"en-US":"es-AR",{month:"short"}).format(d);
   return `<div class="show"><div class="ticket ${s.date>td?"future":""}"><small>${esc(mon)}</small><b>${d.getDate()}</b><small>${d.getFullYear()}</small></div>
-  <div><h3>${esc(s.artist)}</h3><div class="small">${esc([s.venue,s.city].filter(Boolean).join(" · "))}</div>${s.rating?`<div class="small" style="color:var(--tomInk);font-weight:700">★ ${fmtNum(s.rating)}</div>`:""}${s.notes?`<div class="small">${esc(s.notes)}</div>`:""}</div>
+  <div><h3>${s.artistId?`<a class="alink" href="#artista-${esc(s.artistId)}">${esc(s.artist)}</a>`:esc(s.artist)}</h3><div class="small">${esc([s.venue,s.city].filter(Boolean).join(" · "))}</div>${s.rating?`<div class="small" style="color:var(--tomInk);font-weight:700">★ ${fmtNum(s.rating)}</div>`:""}${s.notes?`<div class="small">${esc(s.notes)}</div>`:""}</div>
   <button class="btn sm" data-act="editShow" data-k="${esc(s.id)}">${esc(t("edit"))}</button></div>`}).join(""):`<div class="empty">${esc(t(showMode=="went"?"emptyWent":"emptyGoing"))}</div>`}`};
 
 V.ajustes=()=>{let bk="";try{bk=JSON.stringify(S)}catch(e){}
@@ -493,9 +515,9 @@ const manualForm=()=>openDlg(`<form id="mform"><h2 style="margin-top:0">${esc(t(
 let dlgRating=0;
 const showForm=id=>{const s=S.shows.find(x=>x.id==id)||{id:"",artist:"",date:showMode=="went"?todayStr():"",venue:"",city:ZONES[S.zones[0]]||"",notes:"",rating:0};editShow=s.id;dlgRating=s.rating||0;
  openDlg(`<form id="shform"><h2 style="margin-top:0">${esc(s.id?t("edit"):t("addShow"))}</h2>
- <label class="f" for="sa">${esc(t("artist"))}</label><input id="sa" required value="${esc(s.artist)}" list="arlist"><datalist id="arlist">${Object.values(S.artists).map(a=>`<option value="${esc(a.name)}">`).join("")}</datalist>
+ <label class="f" for="sa">${esc(t("artist"))}</label><div class="ac"><input id="sa" required autocomplete="off" value="${esc(s.artist)}" data-id="${esc(s.artistId||"")}" placeholder="${esc(t("typeArtist"))}"></div>
  <label class="f" for="sd">${esc(t("date"))}</label><input id="sd" type="date" required value="${esc(s.date)}">
- <label class="f" for="sv">${esc(t("venue"))}</label><input id="sv" value="${esc(s.venue)}">
+ <label class="f" for="sv">${esc(t("venue"))}</label><div class="ac"><input id="sv" autocomplete="off" value="${esc(s.venue)}" placeholder="${esc(t("typeVenue"))}"></div>
  <label class="f" for="sc">${esc(t("city"))}</label><input id="sc" value="${esc(s.city)}" list="zlist"><datalist id="zlist">${Object.values(ZONES).map(z=>`<option value="${esc(z)}">`).join("")}</datalist>
  <label class="f">${esc(t("showRating"))}</label><div id="srate">${stars(dlgRating,"srate","x")}</div>
  <label class="f" for="sn">${esc(t("notes"))}</label><textarea id="sn" style="min-height:80px">${esc(s.notes)}</textarea>
@@ -555,13 +577,15 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
  if(f.id=="mform"){const a={id:uid(),mbid:"",title:$("mt").value.trim(),artist:$("ma").value.trim(),year:$("my").value.trim(),type:$("mty").value,
   tracks:$("mtr").value.split("\n").map(s=>s.trim()).filter(Boolean).map((x,i)=>({n:i+1,title:x.replace(/^\d+[\.\-\)]\s*/,""),r:0}))};
   if(!a.title||!a.artist)return;commit(a);closeDlg();location.hash="disco-"+a.id}
- if(f.id=="shform"){const s={id:editShow||uid(),artist:$("sa").value.trim(),date:$("sd").value,venue:$("sv").value.trim(),city:$("sc").value.trim(),notes:$("sn").value.trim(),rating:dlgRating};
-  if(!s.artist||!s.date)return;S.shows=S.shows.filter(x=>x.id!=s.id);S.shows.push(s);persist();showMode=s.date>todayStr()?"going":"went";closeDlg();route()}});
+ if(f.id=="shform"){const s={id:editShow||uid(),artistId:$("sa").dataset.id||"",artist:$("sa").value.trim(),date:$("sd").value,venue:$("sv").value.trim(),city:$("sc").value.trim(),notes:$("sn").value.trim(),rating:dlgRating};
+  if(!s.artist||!s.date)return;if(s.venue&&!allVenues().some(v=>norm(v.name)==norm(s.venue))){S.venues=S.venues||[];S.venues.push({name:s.venue,area:s.city,zone:""})}S.shows=S.shows.filter(x=>x.id!=s.id);S.shows.push(s);persist();showMode=s.date>todayStr()?"going":"went";closeDlg();route()}});
 let revT;
 document.addEventListener("input",e=>{const el=e.target;
  if(el.id=="review"){const a=getA(el.dataset.k);a.review=el.value;clearTimeout(revT);revT=setTimeout(()=>{commit(a)},400)}
  if(el.classList.contains("tnote")){const [id,i]=el.dataset.k.split("|");const a=getA(id);a.tracks[+i].note=el.value;clearTimeout(revT);revT=setTimeout(()=>commit(a),400)}
  if(el.id=="q"&&searchMode=="ge"){searchQ=el.value;$("sres").innerHTML=searchHTML()}
+ if(el.id=="sa"){el.dataset.id="";suggArtist(el)}
+ if(el.id=="sv")suggVenue(el)
  if(el.id=="szone"){S.zoneOther=el.value;persist()}});
 document.addEventListener("change",e=>{const el=e.target;
  if(el.id=="ldate"){const a=getA(el.dataset.k);a.listened=el.value;commit(a)}
