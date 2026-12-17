@@ -193,3 +193,11 @@ grant execute on function public.popular_reviews(int, int) to authenticated;
 -- * call_fn(fn): llama una Edge Function con la clave de Vault (solo postgres / pg_cron)
 -- * pg_cron: 'audita-releases' (06:15, 14:15, 22:15 UTC) → releases-sync; 'audita-digest' (viernes 13:00 UTC) → digest
 -- * GRANTS explícitos: este proyecto no da permisos automáticos a tablas nuevas. Cada tabla nueva necesita su grant.
+
+-- ============================================================
+-- Parte 6 (P1, 17 dic 2026): ver supabase/p1.sql
+-- privacidad (profiles.private + can_see), feed RPC, vistas materializadas
+-- trend_mv/popular_mv + refresh_social, suggest_users, listas, album_cache,
+-- daily_picks, artist_follows + radar (Edge Function radar, cron horario).
+-- Recordatorio: cada tabla nueva necesita GRANT explícito.
+-- ============================================================
