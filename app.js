@@ -301,7 +301,7 @@ let starF=null;
 const profTabs=["backlog","listened","favs","followed"];
 V.amigos=()=>`<h1>${esc(t("friends"))}</h1><p class="sub">${esc(t("friendsSub"))}</p>
  <div class="empty" style="text-align:left"><b>${esc(t("friendsSoonT"))}</b><br>${esc(t("friendsSoon"))}</div>`;
-V.perfil=()=>{const P=S.profile||{};const all=Object.values(S.albums);const y=String(new Date().getFullYear());
+V.perfil=()=>{if(!ME)return `<h1>${esc(t("profile"))}</h1><p class="sub">${esc(t("profileLocked"))}</p>${authHash||!authReady?`<p class="sub">${esc(t("loading"))}</p>`:SB?authHTML():`<div class="empty">${esc(t("friendsOff"))}</div>`}`;const P=S.profile||{};const all=Object.values(S.albums);const y=String(new Date().getFullYear());
  const logged=all.filter(a=>a.logged||a.rating).sort((a,b)=>(b.listened||"").localeCompare(a.listened||"")||(b.updated||0)-(a.updated||0));
  const rated=logged.filter(a=>a.rating);const avg=rated.length?rated.reduce((s,a)=>s+a.rating,0)/rated.length:0;
  const favs=all.filter(a=>a.fav).sort((a,b)=>(b.rating||0)-(a.rating||0));
@@ -756,7 +756,7 @@ Object.assign(TX.es,{signup:"Crear cuenta",login:"Entrar",logout:"Cerrar sesión
  followers:"seguidores",followingN:"siguiendo",recent:"Lo último que escuchó",syncing:"Sincronizando…",synced:"Sincronizado",account:"Cuenta",
  accountOn:"Tus discos se guardan en la nube con esta cuenta.",seeComments:"Ver comentarios",noAccountShort:"Creá una cuenta para ver a tus amigos.",
  friendsOff:"No pude cargar la parte de cuentas. Revisá la conexión y volvé a abrir la app.",createdUser:"Tu usuario es",listenedOnShort:"escuchado el",
- reviewGone:"Esta reseña ya no existe.",you:"vos",saveToo:"Guardar para escuchar"});
+ reviewGone:"Esta reseña ya no existe.",profileLocked:"Entrá o creá tu cuenta para ver tu perfil, tus discos y tus estadísticas.",you:"vos",saveToo:"Guardar para escuchar"});
 Object.assign(TX.en,{signup:"Sign up",login:"Log in",logout:"Log out",email:"Email",password:"Password",username:"Username",
  authSub:"With an account your ratings and reviews live in the cloud, show up on any device, and friends can follow and comment.",
  checkMail:"Done. I sent you an email to confirm the account. Tap the link, then log in here with your email and password.",
@@ -770,13 +770,14 @@ Object.assign(TX.en,{signup:"Sign up",login:"Log in",logout:"Log out",email:"Ema
  followers:"followers",followingN:"following",recent:"Recently listened",syncing:"Syncing…",synced:"Synced",account:"Account",
  accountOn:"Your records are saved to the cloud with this account.",seeComments:"See comments",noAccountShort:"Create an account to see your friends.",
  friendsOff:"Couldn't load accounts. Check your connection and reopen the app.",createdUser:"Your username is",listenedOnShort:"listened",
- reviewGone:"This review no longer exists.",you:"you",saveToo:"Save to listen"});
+ reviewGone:"This review no longer exists.",profileLocked:"Log in or sign up to see your profile, records and stats.",you:"you",saveToo:"Save to listen"});
 
 const SB_URL="https://cfrvzrvcmdzgrpekigwx.supabase.co",SB_KEY="sb_publishable_WVt9cQtulV6zgWG669eEsg_Ovw5xQFj";
 let SB=null,ME=null,MYP=null,authMsg="",authMode="signup";
 let authHash=/access_token=|error_description=|error_code=/.test(location.hash);
 try{if(window.supabase)SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"implicit",persistSession:true,autoRefreshToken:true,storageKey:"audita.auth",
  detectSessionInUrl:(u,p)=>!!(p.access_token||p.error_description||p.error_code)}})}catch(e){SB=null}
+let authReady=!SB;
 const SY=()=>S.sync||(S.sync={dirty:[],dels:[],seenC:""});
 const roStars=v=>v?`<span class="rostars" aria-label="${fmtNum(v)} ★">${"★".repeat(Math.floor(v))}${v%1?"½":""}</span>`:"";
 const av=(p,cls="")=>`<span class="av ${cls}">${p?.photo?`<img alt="" src="${esc(p.photo)}">`:`<span>${esc((p?.name||p?.username||"?").charAt(0).toUpperCase())}</span>`}</span>`;
@@ -812,7 +813,7 @@ const pushProfile=async()=>{if(!SB||!ME)return;const P=S.profile||{};const row={
 const syncProfile=async()=>{const {data}=await SB.from("profiles").select("*").eq("id",ME.id).maybeSingle();if(!data)return;MYP=data;const P=S.profile||{};
  if(!P.updated||+new Date(data.updated_at)>P.updated){S.profile={...P,name:data.name||P.name||"",user:data.username,bio:data.bio||P.bio||"",photo:data.photo||P.photo||"",top5:(data.top5||[]).length?data.top5:(P.top5||[]),updated:+new Date(data.updated_at)};persist();
   if(!data.name&&P.name||!data.photo&&P.photo||!data.bio&&P.bio)pushProfile()}else if(P.updated>+new Date(data.updated_at)+1000)pushProfile()};
-const onLogin=async session=>{const was=ME?.id;ME=session?.user||null;if(!ME){MYP=null;return}if(was==ME.id)return;
+const onLogin=async session=>{const was=ME?.id;ME=session?.user||null;if(!ME){MYP=null;return}if(was==ME.id)return;if(cur()=="perfil")route();
  await syncProfile();await pull();loadFollows();loadInbox();if(["amigos","perfil","ajustes"].includes(cur())||cur()=="resena")route()};
 
 // Amigos: datos
@@ -930,7 +931,8 @@ document.addEventListener("submit",async e=>{const f=e.target;
 document.addEventListener("input",e=>{if(e.target.id=="uq"&&ME)findUsers(e.target.value)});
 
 if(SB){SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>{onLogin(session);if(ev=="PASSWORD_RECOVERY")openDlg(`<form id="npform"><h2 style="margin-top:0">${esc(t("newPass"))}</h2><input id="np" type="password" autocomplete="new-password" minlength="8" required><p class="row" style="margin-top:14px"><button class="btn solid">${esc(t("saveBtn"))}</button></p></form>`)},0)});
- SB.auth.getSession().then(({data})=>{if(authHash){const h=new URLSearchParams(location.hash.slice(1));const err=h.get("error_description");
+ setTimeout(()=>{if(!authReady){authReady=true;if(cur()=="perfil")route()}},4000);
+ SB.auth.getSession().then(({data})=>{authReady=true;if(!data.session&&cur()=="perfil")route();if(authHash){const h=new URLSearchParams(location.hash.slice(1));const err=h.get("error_description");
   history.replaceState(null,"",location.pathname+location.search+"#amigos");authHash=false;if(err)authMsg=err;else if(!data.session){authMsg=t("confirmedOk");authMode="login"}lastView="";route()}})}
 setInterval(()=>{if(ME&&document.visibilityState=="visible"){loadInbox();if(cur()=="amigos"&&!feedBusy){loadFeed()}}},120000);
 
