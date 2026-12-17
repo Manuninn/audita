@@ -8,7 +8,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  searchPh:"Disco, EP o artista",albums:"Discos y EPs",artistsTab:"Artistas",noRes:"No encontré nada con ese nombre.",
  offline:"No pude conectarme con la base de discos (MusicBrainz). En la vista previa la búsqueda no funciona; en la app instalada sí. Mientras tanto podés agregarlo a mano.",
  addManual:"Agregar a mano",follow:"Seguir",following:"Siguiendo",unfollow:"Dejar de seguir",
- towerTitle:"Tu torre",profile:"Perfil",yourName:"Tu nombre",editProfile:"Editar perfil",addBio:"Agregá una mini bio",top5:"Tus 5 favoritos",choose:"Elegir",emptyTop5:"Marcá discos como favoritos o elegí tus 5.",last5:"Últimos escuchados",ratings:"Tus puntajes",toListen:"Por escuchar",followed:"Artistas",changePhoto:"Cambiar foto",remove:"Quitar",nameLbl:"Nombre",userLbl:"Usuario",bioLbl:"Mini bio",pickTopSub:"Elegí hasta 5 discos para mostrar en tu perfil.",max5:"Máximo 5 discos",listened:"Escuchados",backlog:"En la bandeja",favs:"Favoritos",
+ towerTitle:"Tu torre",profile:"Perfil",dna:"Tu ADN musical",topArtists:"Tus artistas más escuchados",rec1:"disco",recN:"discos",decades:"Tus décadas",yourYear:"Tu año",yourName:"Tu nombre",editProfile:"Editar perfil",addBio:"Agregá una mini bio",top5:"Tus 5 favoritos",choose:"Elegir",emptyTop5:"Marcá discos como favoritos o elegí tus 5.",last5:"Últimos escuchados",ratings:"Tus puntajes",toListen:"Por escuchar",followed:"Artistas",changePhoto:"Cambiar foto",remove:"Quitar",nameLbl:"Nombre",userLbl:"Usuario",bioLbl:"Mini bio",pickTopSub:"Elegí hasta 5 discos para mostrar en tu perfil.",max5:"Máximo 5 discos",listened:"Escuchados",backlog:"En la bandeja",favs:"Favoritos",
  thisYear:"este año",avgLbl:"promedio",favCount:"favoritos",emptyListened:"Todavía no puntuaste ningún disco. Buscá uno o arrancá por las recomendaciones de hoy.",
  emptyBacklog:"Nada en la bandeja. Guardá discos para escuchar después.",emptyFavs:"Marcá tus discos favoritos con el corazón.",
  yourRating:"Tu puntaje",tracks:"Canciones",tracksAvg:"Promedio de canciones",usingAvg:"Se usa el promedio",usingManual:"Usás tu propio puntaje",backToAvg:"Usar el promedio",
@@ -38,7 +38,7 @@ en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",
  searchPh:"Album, EP or artist",albums:"Albums & EPs",artistsTab:"Artists",noRes:"Nothing found with that name.",
  offline:"Couldn't reach the record database (MusicBrainz). Search doesn't work in the preview, only in the installed app. You can add it by hand meanwhile.",
  addManual:"Add by hand",follow:"Follow",following:"Following",unfollow:"Unfollow",
- towerTitle:"Your tower",profile:"Profile",yourName:"Your name",editProfile:"Edit profile",addBio:"Add a short bio",top5:"Your top 5",choose:"Choose",emptyTop5:"Mark records as favorites or choose your 5.",last5:"Recently listened",ratings:"Your ratings",toListen:"To listen",followed:"Artists",changePhoto:"Change photo",remove:"Remove",nameLbl:"Name",userLbl:"Username",bioLbl:"Short bio",pickTopSub:"Pick up to 5 records to show on your profile.",max5:"5 records max",listened:"Listened",backlog:"On deck",favs:"Favorites",
+ towerTitle:"Your tower",profile:"Profile",dna:"Your music DNA",topArtists:"Your most listened artists",rec1:"record",recN:"records",decades:"Your decades",yourYear:"Your year",yourName:"Your name",editProfile:"Edit profile",addBio:"Add a short bio",top5:"Your top 5",choose:"Choose",emptyTop5:"Mark records as favorites or choose your 5.",last5:"Recently listened",ratings:"Your ratings",toListen:"To listen",followed:"Artists",changePhoto:"Change photo",remove:"Remove",nameLbl:"Name",userLbl:"Username",bioLbl:"Short bio",pickTopSub:"Pick up to 5 records to show on your profile.",max5:"5 records max",listened:"Listened",backlog:"On deck",favs:"Favorites",
  thisYear:"this year",avgLbl:"average",favCount:"favorites",emptyListened:"You haven't rated any records yet. Search one or start with today's picks.",
  emptyBacklog:"Nothing on deck. Save records to listen later.",emptyFavs:"Mark your favorite records with the heart.",
  yourRating:"Your rating",tracks:"Tracks",tracksAvg:"Track average",usingAvg:"Using the average",usingManual:"Using your own rating",backToAvg:"Use the average",
@@ -318,8 +318,22 @@ V.perfil=()=>{const P=S.profile||{};const all=Object.values(S.albums);const y=St
  <h2>${esc(t("last5"))}</h2>${shelf(logged.slice(0,5),"emptyListened")}
  <h2>${esc(t("ratings"))}</h2>
  <div class="hist" role="group" aria-label="${esc(t("filterStars"))}">${steps.map((v,i)=>`<button data-act="starF" data-v="${v}" aria-pressed="${starF===v}" aria-label="${fmtNum(v)} ★: ${cnt[i]}"><i style="height:${Math.max(4,cnt[i]/mx*100)}%"></i><span>${Number.isInteger(v)?v:fmtNum(v)}</span></button>`).join("")}</div>
+ ${dnaHTML(logged)}
  <div class="seg ptabs" id="ptabs">${profTabs.map(k=>`<button data-act="tmode" data-k="${k}" aria-pressed="${towerMode==k}">${esc(t(k=="backlog"?"toListen":k))}<b>${lists[k].length}</b></button>`).join("")}</div>
  ${body}`};
+const dnaHTML=logged=>{if(logged.length<2)return "";
+ const gc={};logged.forEach(a=>(a.info?.genres||[]).slice(0,3).forEach(g=>gc[g]=(gc[g]||0)+1));const gens=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const ac={};logged.forEach(a=>{const k=a.artistId||"n:"+a.artist;ac[k]=ac[k]||{id:a.artistId,name:a.artist,n:0,sum:0,r:0};ac[k].n++;if(a.rating){ac[k].sum+=a.rating;ac[k].r++}});
+ const tops=Object.values(ac).sort((a,b)=>b.n-a.n||b.sum-a.sum).slice(0,6);
+ const dc={};logged.forEach(a=>{const y=parseInt(a.year||(a.date||"").slice(0,4));if(y)dc[Math.floor(y/10)*10]=(dc[Math.floor(y/10)*10]||0)+1});const decs=Object.entries(dc).sort((a,b)=>a[0]-b[0]);const dmx=Math.max(1,...decs.map(d=>d[1]));
+ const y=String(new Date().getFullYear());const mo=Array(12).fill(0);logged.forEach(a=>{if((a.listened||"").startsWith(y))mo[+a.listened.slice(5,7)-1]++});const mmx=Math.max(1,...mo);
+ const mn=i=>new Intl.DateTimeFormat(S.lang=="en"?"en-US":"es-AR",{month:"narrow"}).format(new Date(2001,i,1));
+ return `<h2>${esc(t("dna"))}</h2>
+ ${gens.length?`<div class="row" style="gap:6px">${gens.map(([g,n])=>`<a class="chip2 g" href="#genero-${esc(gslug(g))}">${esc(g)} <b style="margin-left:4px;opacity:.6">${n}</b></a>`).join("")}</div>`:""}
+ ${tops.length?`<h3 class="mini-h">${esc(t("topArtists"))}</h3><div class="glist">${tops.map(x=>{const c=AC[x.id];const ph=artPhoto({name:x.name,img:c?.img,spImg:c?.spImg});
+  return `${x.id?`<a class="gart" href="#artista-${esc(x.id)}">`:`<div class="gart">`}${ph}<span>${esc(x.name)}</span><span class="small">${x.n} ${esc(x.n==1?t("rec1"):t("recN"))}${x.r?` · ★${fmtNum(Math.round(x.sum/x.r*10)/10)}`:""}</span>${x.id?"</a>":"</div>"}`}).join("")}</div>`:""}
+ ${decs.length?`<h3 class="mini-h">${esc(t("decades"))}</h3><div class="bars">${decs.map(([d,n])=>`<div class="bar"><span>${d.slice(2)}s</span><i style="width:${n/dmx*100}%"></i><b>${n}</b></div>`).join("")}</div>`:""}
+ ${mo.some(Boolean)?`<h3 class="mini-h">${esc(t("yourYear"))} ${y}</h3><div class="hist months">${mo.map((n,i)=>`<div><i style="height:${Math.max(4,n/mmx*100)}%"></i><span>${esc(mn(i))}</span></div>`).join("")}</div>`:""}`};
 const avatarFrom=file=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const s=Math.min(img.width,img.height);
  c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);res(c.toDataURL("image/jpeg",.85));URL.revokeObjectURL(img.src)};img.onerror=rej;img.src=URL.createObjectURL(file)});
 let newPhoto=null;
