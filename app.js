@@ -102,7 +102,7 @@ const fromRG=rg=>({id:rg.id,mbid:rg.id,title:rg.title,artist:credit(rg["artist-c
  year:(rg["first-release-date"]||"").slice(0,4),date:rg["first-release-date"]||"",type:rg["primary-type"]||"Album",tracks:null});
 
 // ---------- Spotify (opcional, para uso propio) ----------
-const SP_ID=""; // Client ID de la app de Spotify for Developers
+const SP_ID="af1828d1977248fc956cb86311ef6797"; // Client ID de la app de Spotify for Developers
 const SP_REDIRECT=location.origin+location.pathname;
 const spTok=()=>{try{return JSON.parse(localStorage.getItem("audita.sp")||"null")}catch(e){return null}};
 const spSave=o=>{try{o?localStorage.setItem("audita.sp",JSON.stringify(o)):localStorage.removeItem("audita.sp")}catch(e){}};
