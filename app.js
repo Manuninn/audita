@@ -13,7 +13,7 @@ es:{today:"Hoy",search:"Buscar",tower:"Torre",artists:"Artistas",shows:"Shows",s
  emptyBacklog:"Nada en la bandeja. Guardá discos para escuchar después.",emptyFavs:"Marcá tus discos favoritos con el corazón.",
  yourRating:"Tu puntaje",tracks:"Canciones",tracksAvg:"Promedio de canciones",usingAvg:"Se usa el promedio",usingManual:"Usás tu propio puntaje",backToAvg:"Usar el promedio",
  noTracksAvg:"Puntuá canciones y el disco toma el promedio solo. También podés ponerle tu nota directamente.",
- review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",spTxt:"Conectá tu cuenta para buscar en el catálogo de Spotify y abrir cada disco directo en la app.",spIn:"Conectar Spotify",spOut:"Desconectar",spConnected:"Spotify conectado",spOk:"Spotify conectado",spFail:"No se pudo conectar Spotify",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
+ review:"Tu reseña",reviewPh:"Qué te pareció el disco…",booklet:"El librito",seeArtist:"Ver perfil",yearsShort:"años de carrera",albumsShort:"discos",yourRated:"puntuados por vos",yourAvg:"tu promedio",loadingArtist:"Armando el perfil…",band:"Banda",soloist:"Solista",discography:"Discografía",collabs:"Colaboraciones",liveComp:"En vivo, compilados y otros",members:"Integrantes",memberOf:"Integró",workedWith:"Trabajó con",similar:"Artistas similares",noSimilar:"Todavía no hay similares para este artista.",spTxt:"Conectá tu cuenta para buscar en el catálogo de Spotify y abrir cada disco directo en la app.",spIn:"Conectar Spotify",spOut:"Desconectar",spConnected:"Spotify conectado",spOk:"Spotify conectado",spFail:"No se pudo conectar Spotify",info:"Ficha del disco",loadingInfo:"Buscando canciones, créditos y samples…",released:"Salida",label:"Sello",country:"País",duration:"Duración",genres:"Géneros",creditsH:"Créditos",noCredits:"Todavía no hay créditos cargados para este disco en la base.",samplesH:"Samples",samplesV:"samplea",sampledByH:"Lo samplearon",readWiki:"Seguir leyendo en Wikipedia",infoSrc:"Datos de la comunidad, pueden estar incompletos. Fuente:",wrote:"Escrita por",prodBy:"Prod.",samples:"Samplea",bookletSub:"Canción por canción",trackNote:"Nota",trackNotePh:"Qué te pareció esta canción…",openBooklet:"Abrir el librito",rated:"puntuadas",listenedOn:"Lo escuchaste el",markListened:"Lo escuché",listenedChip:"Escuchado",
  favorite:"Favorito",loadingTracks:"Buscando canciones…",noTracks:"No hay canciones cargadas.",pasteTracks:"Pegá las canciones, una por línea",saveTracks:"Guardar canciones",
  del:"Borrar de mi torre",delQ:"¿Borrar este disco y todo lo que escribiste?",yes:"Sí, borrar",cancel:"Cancelar",
  title:"Título",artist:"Artista",year:"Año",type:"Tipo",add:"Agregar",album:"Disco",ep:"EP",single:"Simple",
@@ -43,7 +43,7 @@ en:{today:"Today",search:"Search",tower:"Tower",artists:"Artists",shows:"Shows",
  emptyBacklog:"Nothing on deck. Save records to listen later.",emptyFavs:"Mark your favorite records with the heart.",
  yourRating:"Your rating",tracks:"Tracks",tracksAvg:"Track average",usingAvg:"Using the average",usingManual:"Using your own rating",backToAvg:"Use the average",
  noTracksAvg:"Rate tracks and the record takes their average. You can also set your own rating.",
- review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",spTxt:"Connect your account to search Spotify's catalog and open each record straight in the app.",spIn:"Connect Spotify",spOut:"Disconnect",spConnected:"Spotify connected",spOk:"Spotify connected",spFail:"Couldn't connect Spotify",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
+ review:"Your review",reviewPh:"What did you think of the record…",booklet:"The booklet",seeArtist:"See profile",yearsShort:"years active",albumsShort:"albums",yourRated:"rated by you",yourAvg:"your average",loadingArtist:"Building the profile…",band:"Band",soloist:"Solo artist",discography:"Discography",collabs:"Collaborations",liveComp:"Live, compilations and more",members:"Members",memberOf:"Member of",workedWith:"Worked with",similar:"Similar artists",noSimilar:"No similar artists for this one yet.",spTxt:"Connect your account to search Spotify's catalog and open each record straight in the app.",spIn:"Connect Spotify",spOut:"Disconnect",spConnected:"Spotify connected",spOk:"Spotify connected",spFail:"Couldn't connect Spotify",info:"Record info",loadingInfo:"Finding tracks, credits and samples…",released:"Released",label:"Label",country:"Country",duration:"Length",genres:"Genres",creditsH:"Credits",noCredits:"No credits in the database for this record yet.",samplesH:"Samples",samplesV:"samples",sampledByH:"Sampled by",readWiki:"Keep reading on Wikipedia",infoSrc:"Community data, may be incomplete. Source:",wrote:"Written by",prodBy:"Prod.",samples:"Samples",bookletSub:"Track by track",trackNote:"Note",trackNotePh:"What did you think of this track…",openBooklet:"Open the booklet",rated:"rated",listenedOn:"Listened on",markListened:"I listened",listenedChip:"Listened",
  favorite:"Favorite",loadingTracks:"Finding tracks…",noTracks:"No tracks loaded.",pasteTracks:"Paste the tracks, one per line",saveTracks:"Save tracks",
  del:"Remove from my tower",delQ:"Remove this record and everything you wrote?",yes:"Yes, remove",cancel:"Cancel",
  title:"Title",artist:"Artist",year:"Year",type:"Type",add:"Add",album:"Album",ep:"EP",single:"Single",
@@ -181,7 +181,8 @@ const loadDetails=async a=>{if(!a.mbid||a.info||a.loading)return;a.loading=1;try
   const old=a.tracks||[];a.tracks=tracks.map((t2,i)=>{const o=old.length==tracks.length?old[i]:old.find(x=>x.title==t2.title);return o?{...t2,r:o.r||0,note:o.note||""}:t2})}
  else if(!a.tracks)a.tracks=[];
  try{const g=await mb(`release-group/${a.mbid}?inc=url-rels+genres`);info.genres=(g.genres||[]).sort((x,y)=>y.count-x.count).slice(0,5).map(x=>x.name);
-  const wd=(g.relations||[]).find(x=>x.type=="wikidata")?.url?.resource?.split("/").pop();if(wd)info.wd=wd}catch(e){}
+  const wd=(g.relations||[]).find(x=>x.type=="wikidata")?.url?.resource?.split("/").pop();if(wd)info.wd=wd;info.dcUrl=(g.relations||[]).find(x=>x.type=="discogs")?.url?.resource||""}catch(e){}
+ if(info.dcUrl)await dcMerge(info,a.tracks,info.dcUrl);
  a.info=info;if(!a.manual&&trackAvg(a))a.rating=trackAvg(a);if(S.albums[a.id])persist()}catch(e){a.tracksErr=1}
  a.loading=0;if(a.info?.wd)loadWiki(a)};
 const loadWiki=async a=>{const lang=S.lang;if(!a.info||a.info.wiki?.lang==lang||a.info.wikiTried==lang)return;a.info.wikiTried=lang;try{
@@ -275,9 +276,10 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
   <a class="face back" href="#librito" data-act="toBooklet"><div class="bk-t">${esc(t("booklet"))}</div><div class="bk-s">${esc(a.title)}</div>
    <ol>${(tr||[]).slice(0,8).map(x=>`<li><span>${esc(x.title)}</span>${x.r?`<b>★${fmtNum(x.r)}</b>`:""}</li>`).join("")}</ol>
    <div class="bk-f">${tr&&tr.length?`${ratedN}/${tr.length} ${esc(t("rated"))} · `:""}${esc(t("openBooklet"))} →</div></a></div></div></div>`;
- return `<div class="disc"><div class="head">${jc}<h1>${esc(a.title)}</h1><div class="sub">${esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div>
+ return `<div class="disc"><div class="head">${jc}<h1>${esc(a.title)}</h1><div class="sub">${a.artistId?`<a href="#artista-${esc(a.artistId)}" class="alink">${esc(a.artist)}</a>`:esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div>
  <div class="row" style="justify-content:center"><a class="btn solid" href="${esc(listenURL(a.artist,a.title,a.spid))}" target="_blank" rel="noopener">${esc(t("listen"))} · ${esc(platName())}</a>
  ${a.artistId?`<button class="btn" data-act="follow" data-k="${esc(a.artistId)}" data-n="${esc(a.artist)}" aria-pressed="${followed?"true":"false"}">${esc(followed?t("following"):t("follow"))}</button>`:""}</div></div>
+ ${miniArtist(a)}
  <section class="panel"><h3>${esc(t("yourRating"))}</h3><div class="row" style="justify-content:space-between">${stars(a.rating||0,"rate",a.id)}<span class="big">${a.rating?fmtNum(a.rating):"–"}</span></div>
  <div class="avg">${avg?`<span>${esc(t("tracksAvg"))}: <b>${fmtNum(avg)}</b> · ${esc(a.manual?t("usingManual"):t("usingAvg"))}</span>${a.manual?`<button class="btn sm" data-act="useAvg" data-k="${esc(a.id)}">${esc(t("backToAvg"))}</button>`:""}`:`<span>${esc(t("noTracksAvg"))}</span>`}</div>
  <div class="row" style="margin-top:12px"><button class="btn sm" data-act="logged" data-k="${esc(a.id)}" aria-pressed="${a.logged?"true":"false"}">${esc(a.logged?t("listenedChip"):t("markListened"))}</button>
@@ -288,7 +290,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  ${fichaHTML(a)}
  <section class="booklet" id="librito"><h2>${esc(t("booklet"))}</h2><p class="small">${esc(t("bookletSub"))}</p>
  ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}</span>${stars(x.r||0,"trate",a.id+"|"+i,"mini")}
-  ${x.len||x.prod?.length||x.writers?.length||x.samples?.length?`<div class="tmeta">${[msLen(x.len),x.writers?.length?esc(t("wrote"))+" "+esc(x.writers.join(", ")):"",x.prod?.length?esc(t("prodBy"))+" "+esc(x.prod.join(", ")):"",...(x.samples||[]).map(sm=>`<span class="smp">${esc(t("samples"))}: ${esc(sm.title)} · ${esc(sm.artist)}</span>`)].filter(Boolean).join(" · ")}</div>`:""}
+  ${`<div class="tmeta">${[msLen(x.len),x.writers?.length?esc(t("wrote"))+" "+esc(x.writers.join(", ")):"",x.prod?.length?esc(t("prodBy"))+" "+esc(x.prod.join(", ")):"",...(x.samples||[]).map(sm=>`<span class="smp">${esc(t("samples"))}: ${esc(sm.title)} · ${esc(sm.artist)}</span>`)].filter(Boolean).join(" · ")}${x.len||x.writers?.length||x.prod?.length?" · ":""}<a href="https://www.whosampled.com/search/?q=${encodeURIComponent(a.artist.split(",")[0]+" "+x.title)}" target="_blank" rel="noopener">WhoSampled</a> · <a href="https://genius.com/search?q=${encodeURIComponent(a.artist.split(",")[0]+" "+x.title)}" target="_blank" rel="noopener">Genius</a></div>`}
   <details class="tn" ${x.note?"open":""}><summary>✎ ${esc(t("trackNote"))}</summary><textarea class="tnote" data-k="${esc(a.id+"|"+i)}" placeholder="${esc(t("trackNotePh"))}">${esc(x.note||"")}</textarea></details></div>`).join("")
   :(a.mbid&&!a.info&&!a.tracksErr)||a.resolving||(a.spid&&!a.spDone)?`<p class="sub">${esc(t("loadingTracks"))}</p>`
   :`<p class="small">${esc(t("noTracks"))}</p><label class="f" for="tpaste">${esc(t("pasteTracks"))}</label><textarea id="tpaste"></textarea><p><button class="btn sm" data-act="saveTracks" data-k="${esc(a.id)}">${esc(t("saveTracks"))}</button></p>`}
@@ -306,7 +308,99 @@ const fichaHTML=a=>{const i=a.info;if(!a.mbid)return "";if(!i)return a.tracksErr
  ${roles.length?`<h4>${esc(t("creditsH"))}</h4><dl>${roles.map(r=>`<dt>${esc(roleName(r))}</dt><dd>${esc(i.credits[r].slice(0,r=="instrument"||r=="vocal"?14:8).join(" · "))}</dd>`).join("")}</dl>`:`<p class="small">${esc(t("noCredits"))}</p>`}
  ${i.samples?.length?`<h4>${esc(t("samplesH"))}</h4><ul>${i.samples.map(x=>`<li><b>${esc(x.track)}</b> ${esc(t("samplesV"))} <i>${esc(x.title)}</i> · ${esc(x.artist)}</li>`).join("")}</ul>`:""}
  ${i.sampledBy?.length?`<h4>${esc(t("sampledByH"))}</h4><ul>${i.sampledBy.slice(0,15).map(x=>`<li><i>${esc(x.title)}</i> · ${esc(x.artist)} ← <b>${esc(x.track)}</b></li>`).join("")}</ul>`:""}
- <p class="small">${esc(t("infoSrc"))} <a href="https://musicbrainz.org/release-group/${esc(a.mbid)}" target="_blank" rel="noopener">MusicBrainz</a>${i.wiki?" · Wikipedia":""}.</p></section>`};
+ <p class="small">${esc(t("infoSrc"))} <a href="https://musicbrainz.org/release-group/${esc(a.mbid)}" target="_blank" rel="noopener">MusicBrainz</a>${i.dc?` · <a href="${esc(i.dc)}" target="_blank" rel="noopener">Discogs</a>`:""}${i.wiki?" · Wikipedia":""}.</p></section>`};
+
+// ---------- Discogs (créditos extra) ----------
+const DC_ROLE={"producer":"producer","co-producer":"co-producer","executive-producer":"executive producer","executive producer":"executive producer","mixed by":"mix","mastered by":"mastering","engineer":"engineer","recorded by":"recording","written-by":"writer","lyrics by":"lyricist","music by":"composer","composed by":"composer","arranged by":"arranger","vocals":"vocal","lead vocals":"vocal","backing vocals":"vocal","design":"design","art direction":"art direction","photography by":"photography","artwork":"design","illustration":"illustration","programmed by":"programming","remix":"remixer","liner notes":"liner notes"};
+const INSTR=/^(guitar|bass|drums|keyboards|piano|synthesizer|percussion|saxophone|trumpet|violin|cello|organ|strings|horns|harmonica|turntables|flute|trombone|viola|banjo|mandolin|clarinet|accordion|bandoneon|programming|sampler|drum programming)/i;
+const dcName=n=>(n||"").replace(/\s\(\d+\)$/,"").replace(/\*$/,"");
+const dcFetch=async path=>{const r=await fetch("https://api.discogs.com/"+path);if(!r.ok)throw new Error("dc "+r.status);return r.json()};
+const dcMerge=async(info,tracks,dcUrl)=>{try{
+ const m=dcUrl.match(/discogs\.com\/(master|release)\/(\d+)/);if(!m)return;
+ let relId=m[2];if(m[1]=="master"){const ms=await dcFetch("masters/"+m[2]);relId=ms.main_release;if(!info.genres.length)info.genres=[...(ms.styles||[]),...(ms.genres||[])].slice(0,5).map(x=>x.toLowerCase())}
+ const r=await dcFetch("releases/"+relId);info.dc=`https://www.discogs.com/release/${relId}`;
+ const add=(roleRaw,name,track)=>{for(let role of roleRaw.split(/,\s*/)){const at=(role.match(/\[([^\]]+)\]/)||[])[1];role=role.replace(/\s*\[[^\]]*\]/,"").trim();const low=role.toLowerCase();
+  let key=DC_ROLE[low],label=name;if(!key&&INSTR.test(role)){key="instrument";label=`${name} (${role.toLowerCase()}${at?" "+at.toLowerCase():""})`}
+  if(!key)key=low;const list=info.credits[key]=info.credits[key]||[];const base=n=>n.toLowerCase().split(" (")[0];
+  const ins=key=="instrument"?role.toLowerCase()+(at?" "+at.toLowerCase():""):"";
+  const ex=list.findIndex(x=>base(x)==base(label));
+  if(ex<0)list.push(label);else if(ins&&!list[ex].includes(ins))list[ex]=list[ex].includes("(")?list[ex].replace(/\)$/,`, ${ins})`):`${list[ex]} (${ins})`;
+  if(track){track.prod=track.prod||[];track.writers=track.writers||[]}if(track&&(key=="producer"&&!track.prod.includes(name)))track.prod.push(name);if(track&&["writer","composer","lyricist"].includes(key)&&!track.writers.includes(name))track.writers.push(name)}};
+ for(const ea of r.extraartists||[])add(ea.role||"",dcName(ea.anv||ea.name));
+ const dts=(r.tracklist||[]).filter(x=>x.type_!="heading");
+ dts.forEach((dt,i)=>{const tr=tracks?.[i]&&norm(tracks[i].title)==norm(dt.title)?tracks[i]:tracks?.find(x=>norm(x.title)==norm(dt.title));
+  for(const ea of dt.extraartists||[])add(ea.role||"",dcName(ea.anv||ea.name),tr)});
+ if(!info.labels?.length)info.labels=(r.labels||[]).map(l=>[dcName(l.name),l.catno].filter(Boolean).join(" · "));
+ info.src=[...new Set([...(info.src||["MusicBrainz"]),"Discogs"])]}catch(e){}};
+
+// ---------- Artistas: perfil ----------
+const AC={};try{Object.assign(AC,JSON.parse(localStorage.getItem("audita.ac")||"{}"))}catch(e){}
+const acSave=()=>{try{const keys=Object.keys(AC);if(keys.length>60)keys.sort((x,y)=>AC[x].at-AC[y].at).slice(0,keys.length-60).forEach(k=>delete AC[k]);localStorage.setItem("audita.ac",JSON.stringify(AC))}catch(e){}};
+const LB_ALGOS=["session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30","session_based_days_7500_session_300_contribution_5_threshold_10_limit_100_filter_True_skip_30"];
+const flatSim=j=>{const out=[];const walk=x=>{if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x=="object"){if(x.artist_mbid&&x.name)out.push({id:x.artist_mbid,name:x.name,score:x.score||0});else Object.values(x).forEach(walk)}};walk(j);return out};
+const artistBusy={};
+const loadArtist=async(id,full)=>{const c=AC[id];if(c&&Date.now()-c.at<7*864e5&&(!full||c.full))return c;if(artistBusy[id])return artistBusy[id];
+ return artistBusy[id]=(async()=>{const o=c&&c.name?{...c}:{id};try{
+  const ar=await mb(`artist/${id}?inc=url-rels+artist-rels+genres`);
+  Object.assign(o,{name:ar.name,type:ar.type||"",country:ar.country||"",area:ar.area?.name||"",begin:ar["life-span"]?.begin||"",end:ar["life-span"]?.ended?ar["life-span"]?.end||"":"",dis:ar.disambiguation||"",
+   genres:(ar.genres||[]).sort((x,y)=>y.count-x.count).slice(0,4).map(g=>g.name)});
+  const urls=(ar.relations||[]).filter(r=>r.url);const u=t2=>urls.find(r=>r.type==t2)?.url?.resource||"";
+  o.wd=u("wikidata").split("/").pop();o.dc=u("discogs");o.sp=urls.map(r=>r.url.resource).find(x=>x.includes("open.spotify.com/artist"))||"";
+  o.members=(ar.relations||[]).filter(r=>r.artist&&r.type=="member of band"&&r.direction=="backward").map(r=>({id:r.artist.id,name:r.artist.name,ended:!!r.ended}));
+  o.memberOf=(ar.relations||[]).filter(r=>r.artist&&r.type=="member of band"&&r.direction!="backward").map(r=>({id:r.artist.id,name:r.artist.name}));
+  o.collabRel=(ar.relations||[]).filter(r=>r.artist&&["collaboration","is person","supporting musician","vocal supporting musician","instrumental supporting musician"].includes(r.type)).map(r=>({id:r.artist.id,name:r.artist.name}));
+  if(o.wd&&(!o.img||!o.bio||o.bioLang!=S.lang))try{
+   const w=await (await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(o.wd)}&props=claims|sitelinks&format=json&origin=*`)).json();
+   const en=w.entities?.[o.wd]||{};const p18=en.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+   if(p18)o.img=`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p18.replace(/ /g,"_"))}?width=480`;
+   const sl=en.sitelinks||{};const L=(S.lang=="en"?["en","es"]:["es","en"]).find(l=>sl[l+"wiki"]);
+   if(L){const sm=await (await fetch(`https://${L}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(sl[L+"wiki"].title.replace(/ /g,"_"))}`)).json();
+    if(sm.extract){o.bio=sm.extract;o.bioLang=S.lang;o.wiki=sm.content_urls?.mobile?.page||""}if(!o.img&&sm.thumbnail?.source)o.img=sm.thumbnail.source}}catch(e){}
+  if(spOn()&&!o.spImg)try{const j=await sp(`search?type=artist&limit=3&q=${encodeURIComponent(o.name)}`);const hit=(j.artists?.items||[]).find(x=>norm(x.name)==norm(o.name));if(hit){o.spImg=hit.images?.[0]?.url||"";o.sp=o.sp||hit.external_urls?.spotify||""}}catch(e){}
+  if(full){let off=0,total=1;const rgs=[];
+   while(off<total&&off<500){const j=await mb(`release-group?artist=${id}&type=album|ep&inc=artist-credits&limit=100&offset=${off}`);total=j["release-group-count"]||0;const l=j["release-groups"]||[];rgs.push(...l);off+=100;if(!l.length)break}
+   const pick=rg=>({id:rg.id,t:rg.title,y:(rg["first-release-date"]||"").slice(0,4),d:rg["first-release-date"]||"",ty:rg["primary-type"]||"",a:credit(rg["artist-credit"]),sec:rg["secondary-types"]||[]});
+   const all=rgs.map(pick).sort((x,y)=>(x.d||"9999").localeCompare(y.d||"9999"));
+   const solo=rg=>(rgs.find(r=>r.id==rg.id)["artist-credit"]||[]).length<=1;
+   o.disco=all.filter(x=>solo(x)&&!x.sec.length);o.other=all.filter(x=>solo(x)&&x.sec.length);o.collabs=all.filter(x=>!solo(x));
+   o.sim=[];for(const al of LB_ALGOS){try{const r=await fetch(`https://labs.api.listenbrainz.org/similar-artists/json?artist_mbids=${id}&algorithm=${al}`);if(r.ok){o.sim=flatSim(await r.json()).filter(x=>x.id!=id).slice(0,12);if(o.sim.length)break}}catch(e){}}
+   o.full=1}
+  o.at=Date.now();AC[id]=o;acSave()}catch(e){if(!o.name)o.err=1}delete artistBusy[id];return o})()};
+const artPhoto=(o,cls)=>{const src=o.spImg||o.img;const ini=(o.name||"?").charAt(0);const [bg,fg]=PAL[hash(o.name||"")%PAL.length];
+ return `<div class="aph ${cls||""}" style="background:${bg};color:${fg}"><span>${esc(ini)}</span>${src?`<img alt="" src="${esc(src)}" onerror="this.remove()">`:""}</div>`};
+const yearsActive=o=>{const b=parseInt(o.begin);if(!b)return "";const e=parseInt(o.end)||new Date().getFullYear();return e-b};
+const myStats=o=>{const mine=Object.values(S.albums).filter(a=>a.artistId==o.id||(o.name&&norm(a.artist)==norm(o.name)));const rated=mine.filter(a=>a.rating);
+ return{n:mine.filter(a=>a.logged||a.rating).length,avg:rated.length?Math.round(rated.reduce((s,a)=>s+a.rating,0)/rated.length*10)/10:0}};
+const miniArtist=a=>{if(!a.artistId)return "";const o=AC[a.artistId];
+ if(!o||!o.name){loadArtist(a.artistId).then(()=>{if(location.hash=="#disco-"+a.id){const el=$("mini-ar");if(el)el.outerHTML=miniArtist(a)}});
+  return `<a class="mini-ar" id="mini-ar" href="#artista-${esc(a.artistId)}"><div class="aph"><span>${esc(a.artist.charAt(0))}</span></div><div><b>${esc(a.artist)}</b><div class="small">${esc(t("seeArtist"))}</div></div></a>`}
+ const st=myStats(o);const ya=yearsActive(o);
+ const nums=[o.country?cName(o.country):o.area,ya?`${ya} ${t("yearsShort")}`:"",o.disco?`${o.disco.length} ${t("albumsShort")}`:"",st.n?`${st.n} ${t("yourRated")}${st.avg?` · ★ ${fmtNum(st.avg)}`:""}`:""].filter(Boolean);
+ return `<a class="mini-ar" id="mini-ar" href="#artista-${esc(a.artistId)}">${artPhoto(o)}<div><b>${esc(o.name)}</b><div class="small">${esc(nums.join(" · "))}</div>${o.genres?.length?`<div class="small">${esc(o.genres.join(", "))}</div>`:""}</div><span aria-hidden="true" class="chev">›</span></a>`};
+const discoGrid=(list,o)=>`<div class="dgrid">${list.map(x=>{const a=S.albums[x.id]||tmp[x.id]||(tmp[x.id]={id:x.id,mbid:x.id,title:x.t,artist:x.a||o.name,artistId:o.id,year:x.y,date:x.d,type:x.ty,tracks:null});
+ const r=S.albums[x.id]?.rating;return `<a href="#disco-${esc(x.id)}" class="dcell">${cover(a)}<div class="dt">${esc(x.t)}</div><div class="small">${esc(x.y)}${x.ty&&x.ty!="Album"?" · "+esc(x.ty):""}${r?` · <b style="color:var(--tomInk)">★${fmtNum(r)}</b>`:""}</div></a>`}).join("")}</div>`;
+V.artista=id=>{const o=AC[id];
+ if(!o||!o.full){loadArtist(id,true).then(()=>{if(location.hash=="#artista-"+id)route()});if(!o||!o.name)return `<p class="sub" style="margin-top:20px">${esc(t("loadingArtist"))}</p>`}
+ if(o.err&&!o.name)return `<div class="note">${esc(t("offline"))}</div>`;
+ const st=myStats(o);const ya=yearsActive(o);const f=S.artists[id];
+ const numbers=[[o.disco?o.disco.length:"…",t("albumsShort")],[ya||"–",t("yearsShort")],[st.n,t("yourRated")],[st.avg?fmtNum(st.avg):"–",t("yourAvg")]];
+ const link=(u,n)=>u?`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`:"";
+ const plist=(l)=>l.map(x=>`<a class="chip2" href="#artista-${esc(x.id)}">${esc(x.name)}</a>`).join("");
+ return `<section class="ahero">${artPhoto(o,"big")}<div><h1>${esc(o.name)}</h1><div class="sub">${esc([o.type=="Group"?t("band"):o.type=="Person"?t("soloist"):o.type,o.area||cName(o.country),o.begin?(o.begin.slice(0,4)+(o.end?"–"+o.end.slice(0,4):"")):""].filter(Boolean).join(" · "))}</div>
+  ${o.genres?.length?`<div class="row" style="gap:6px">${o.genres.map(g=>`<span class="chip2">${esc(g)}</span>`).join("")}</div>`:""}
+  <div class="row" style="margin-top:10px"><button class="btn sm ${f?"":"solid"}" data-act="follow" data-k="${esc(id)}" data-n="${esc(o.name)}" aria-pressed="${f?"true":"false"}">${esc(f?t("following"):t("follow"))}</button>
+  <a class="btn sm" href="${esc(o.sp&&S.platform=="spotify"?o.sp:(PLATFORMS[S.platform]||PLATFORMS.spotify)[1](o.name))}" target="_blank" rel="noopener">${esc(t("listen"))}</a></div></div></section>
+ <div class="stats four">${numbers.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+ ${o.bio?`<p class="wiki">${esc(o.bio)}</p>`:""}
+ ${!o.full?`<p class="sub">${esc(t("loadingArtist"))}</p>`:""}
+ ${o.disco?.length?`<h2>${esc(t("discography"))}</h2>${discoGrid(o.disco,o)}`:""}
+ ${o.collabs?.length?`<h2>${esc(t("collabs"))}</h2>${discoGrid(o.collabs,o)}`:""}
+ ${o.other?.length?`<details class="more"><summary>${esc(t("liveComp"))} · ${o.other.length}</summary>${discoGrid(o.other,o)}</details>`:""}
+ ${o.members?.length?`<h2>${esc(t("members"))}</h2><div class="row" style="gap:6px">${plist(o.members)}</div>`:""}
+ ${o.memberOf?.length?`<h2>${esc(t("memberOf"))}</h2><div class="row" style="gap:6px">${plist(o.memberOf)}</div>`:""}
+ ${o.collabRel?.length?`<h2>${esc(t("workedWith"))}</h2><div class="row" style="gap:6px">${plist(o.collabRel)}</div>`:""}
+ ${o.full?`<h2>${esc(t("similar"))}</h2>${o.sim?.length?`<div class="row" style="gap:6px">${plist(o.sim)}</div>`:`<p class="small">${esc(t("noSimilar"))}</p>`}`:""}
+ <div class="row" style="margin-top:22px">${link(o.wiki,"Wikipedia")}${link(`https://musicbrainz.org/artist/${id}`,"MusicBrainz")}${link(o.dc,"Discogs")}${link("https://www.whosampled.com/search/?q="+encodeURIComponent(o.name),"WhoSampled")}${link("https://genius.com/search?q="+encodeURIComponent(o.name),"Genius")}</div>`};
 
 let checking=false;
 V.artistas=()=>{const ars=Object.values(S.artists).sort((a,b)=>a.name.localeCompare(b.name));const news=[...S.news].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
@@ -317,7 +411,7 @@ V.artistas=()=>{const ars=Object.values(S.artists).sort((a,b)=>a.name.localeComp
  ${news.length?`<div class="list" style="margin-top:8px">${news.slice(0,40).map(n=>{tmp[n.id]=tmp[n.id]||S.albums[n.id]||{id:n.id,mbid:n.id,title:n.title,artist:n.artist,artistId:n.artistId,year:(n.date||"").slice(0,4),type:n.type,tracks:null};
   return itemHTML(tmp[n.id],`<div style="text-align:right">${n.date>todayStr()?`<span class="chip t">${esc(t("upcoming"))}</span>`:""}<div class="small">${esc(fmtDate(n.date,{day:"numeric",month:"short",year:"numeric"}))}</div></div>`)}).join("")}</div>`:`<p class="sub">${esc(t("noNews"))}</p>`}
  <h2>${esc(t("following"))} · ${ars.length}</h2>
- ${ars.length?`<div class="list">${ars.map(ar=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto;cursor:default"><div><div class="t">${esc(ar.name)}</div>${ar.mbid?"":`<div class="small">${esc(t("manualArtistNote"))}</div>`}
+ ${ars.length?`<div class="list">${ars.map(ar=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto;cursor:default"><div><div class="t">${ar.mbid?`<a class="alink" href="#artista-${esc(ar.mbid)}">${esc(ar.name)}</a>`:esc(ar.name)}</div>${ar.mbid?"":`<div class="small">${esc(t("manualArtistNote"))}</div>`}
   <a class="small" href="${esc(showsURL(ar.name))}" target="_blank" rel="noopener">${esc(t("findShows"))}</a></div>
   <button class="btn sm" data-act="unfollow" data-k="${esc(ar.id)}">${esc(t("unfollow"))}</button></div>`).join("")}</div>`:`<div class="empty">${esc(t("noArtists"))}</div>`}
  <div class="note">${esc(t("showsAuto"))}</div>`};
@@ -381,10 +475,10 @@ const showForm=id=>{const s=S.shows.find(x=>x.id==id)||{id:"",artist:"",date:sho
 const confirmDlg=(q,act,k)=>openDlg(`<h3 style="margin-bottom:14px">${esc(q)}</h3><div class="row"><button class="btn solid" data-act="${act}" data-k="${esc(k)}">${esc(t("yes"))}</button><button class="btn" data-act="closeDlg">${esc(t("cancel"))}</button></div>`);
 
 // ---------- Router ----------
-const cur=()=>{const h=location.hash.slice(1)||"hoy";return h.startsWith("disco-")?"disco":h};
+const cur=()=>{const h=location.hash.slice(1)||"hoy";return h.startsWith("disco-")?"disco":h.startsWith("artista-")?"artista":h};
 const route=()=>{const h=location.hash.slice(1)||"hoy";const c=cur();document.documentElement.lang=S.lang;$("gear").setAttribute("aria-label",t("settings"));
  const y=c==lastView?scrollY:0;
- $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):(V[c]||V.hoy)();renderTabs(c=="disco"?"torre":c);if(c=="hoy")fillRecoCovers();if(c=="disco"){const j=$("jc");if(j&&!j.classList.contains("open"))setTimeout(()=>j.classList.add("open"),350)}else openedId="";
+ $("app").innerHTML=c=="disco"?V.disco(h.slice(6)):c=="artista"?V.artista(h.slice(8)):(V[c]||V.hoy)();renderTabs(c=="disco"?"torre":c=="artista"?"artistas":c);if(c=="hoy")fillRecoCovers();if(c=="disco"){const j=$("jc");if(j&&!j.classList.contains("open"))setTimeout(()=>j.classList.add("open"),350)}else openedId="";
  if(c!=lastView)scrollTo(0,0);else scrollTo(0,y);lastView=c};
 let lastView="";
 addEventListener("hashchange",()=>{lastView="";route()});
