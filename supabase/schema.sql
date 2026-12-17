@@ -100,3 +100,70 @@ end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- ===== Parte 2: comunidad (promedio del público, me gusta, tendencias) =====
+alter table public.logs add column if not exists tkey text not null default '';
+create index if not exists logs_mbid on public.logs (mbid) where mbid <> '';
+create index if not exists logs_tkey on public.logs (tkey);
+create index if not exists logs_recent on public.logs (updated_at desc);
+
+create table if not exists public.likes (
+  user_id uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  owner uuid not null,
+  album_id text not null,
+  created_at timestamptz not null default now(),
+  primary key (user_id, owner, album_id),
+  foreign key (owner, album_id) references public.logs(user_id, album_id) on delete cascade
+);
+create index if not exists likes_review on public.likes (owner, album_id);
+alter table public.likes enable row level security;
+drop policy if exists "ver me gusta" on public.likes;
+create policy "ver me gusta" on public.likes for select to authenticated using (true);
+drop policy if exists "dar me gusta" on public.likes;
+create policy "dar me gusta" on public.likes for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "sacar me gusta" on public.likes;
+create policy "sacar me gusta" on public.likes for delete to authenticated using (user_id = auth.uid());
+
+-- Promedio y distribución de estrellas de un disco (lo puede ver cualquiera).
+create or replace function public.album_stats(mb text, tk text)
+returns json language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'n', count(*),
+    'avg', round(avg(rating)::numeric, 2),
+    'dist', (select json_agg(c order by s) from (
+        select s, (select count(*) from public.logs l2
+                   where ((mb <> '' and l2.mbid = mb) or (tk <> '' and l2.tkey = tk)) and l2.rating = s) as c
+        from unnest(array[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5]::numeric[]) s) d),
+    'listeners', (select count(*) from public.logs l3 where ((mb <> '' and l3.mbid = mb) or (tk <> '' and l3.tkey = tk)) and (l3.logged or l3.rating > 0)),
+    'reviews', (select count(*) from public.logs l4 where ((mb <> '' and l4.mbid = mb) or (tk <> '' and l4.tkey = tk)) and l4.review <> '')
+  )
+  from public.logs l
+  where ((mb <> '' and l.mbid = mb) or (tk <> '' and l.tkey = tk)) and l.rating > 0;
+$$;
+grant execute on function public.album_stats(text, text) to anon, authenticated;
+
+-- Discos más escuchados de los últimos días.
+create or replace function public.trending(days int default 7, lim int default 20)
+returns table (tkey text, mbid text, title text, artist text, img text, year text, album_id text, n bigint, avg numeric)
+language sql stable security definer set search_path = public as $$
+  select l.tkey, max(l.mbid), max(l.title), max(l.artist), max(l.img), max(l.year), max(l.album_id),
+         count(*) as n, round(avg(nullif(l.rating, 0))::numeric, 2)
+  from public.logs l
+  where (l.logged or l.rating > 0) and l.updated_at > now() - make_interval(days => days) and l.tkey <> ''
+  group by l.tkey order by n desc, avg desc nulls last limit lim;
+$$;
+grant execute on function public.trending(int, int) to anon, authenticated;
+
+-- Reseñas con más me gusta de los últimos días.
+create or replace function public.popular_reviews(days int default 30, lim int default 20)
+returns table (user_id uuid, album_id text, title text, artist text, mbid text, img text, rating numeric, review text, updated_at timestamptz, likes bigint, comments bigint)
+language sql stable security definer set search_path = public as $$
+  select l.user_id, l.album_id, l.title, l.artist, l.mbid, l.img, l.rating, l.review, l.updated_at,
+    (select count(*) from public.likes k where k.owner = l.user_id and k.album_id = l.album_id) as likes,
+    (select count(*) from public.comments c where c.owner = l.user_id and c.album_id = l.album_id) as comments
+  from public.logs l
+  where l.review <> '' and l.updated_at > now() - make_interval(days => days)
+  order by likes desc, comments desc, l.updated_at desc limit lim;
+$$;
+revoke execute on function public.popular_reviews(int, int) from anon, public;
+grant execute on function public.popular_reviews(int, int) to authenticated;

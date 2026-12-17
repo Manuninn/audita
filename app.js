@@ -272,7 +272,7 @@ V.hoy=()=>{wdToday();const p=picks();const verb={r:t("rel"),b:t("born"),d:t("die
   <h3>${esc(r[3])}</h3><div class="small">${esc(r[2])} · ${esc(r[4])}</div><p>${esc((S.lang=="en"?r[6]:r[5])||t("wdFallback"))}</p>
   <div class="row"><a class="btn solid sm" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))}</a>
   <button class="btn sm" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}">${esc(inBack?t("saved"):t("save"))}</button>
-  <button class="btn sm" data-act="recoOpen" data-k="${esc(a.id)}">${esc(t("open"))}</button></div></div></article>`}).join("")}`};
+  <button class="btn sm" data-act="recoOpen" data-k="${esc(a.id)}">${esc(t("open"))}</button></div></div></article>`}).join("")}${dayOff?"":nrHTML()}`};
 
 let searchQ="",searchMode="rg",searchRes=null,searchErr=false;
 V.buscar=()=>`<h1>${esc(t("search"))}</h1>
@@ -382,6 +382,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
  <button class="btn sm" data-act="fav" data-k="${esc(a.id)}" aria-pressed="${a.fav?"true":"false"}">${a.fav?"♥":"♡"} ${esc(t("favorite"))}</button></div>
  ${a.logged?`<label class="f" for="ldate">${esc(t("listenedOn"))}</label><input type="date" id="ldate" data-k="${esc(a.id)}" value="${esc(a.listened||"")}">`:""}</section>
  <section class="panel"><h3>${esc(t("review"))}</h3><textarea id="review" data-k="${esc(a.id)}" placeholder="${esc(t("reviewPh"))}">${esc(a.review||"")}</textarea>${ME&&a.synced?`<p style="margin:8px 0 0"><a class="linkbtn" href="#resena-${ME.id}-${encodeURIComponent(a.id)}">💬 ${esc(t("seeComments"))} ›</a></p>`:""}</section>
+ ${communityHTML(a)}
  ${fichaHTML(a)}
  <section class="booklet" id="librito"><h2>${esc(t("booklet"))}</h2><p class="small">${esc(t("bookletSub"))}</p>
  ${tr&&tr.length?tr.map((x,i)=>`<div class="track"><span class="n">${esc(x.n||i+1)}</span><span>${esc(x.title)}</span>${stars(x.r||0,"trate",a.id+"|"+i,"mini")}
@@ -788,12 +789,12 @@ const errMsg=e=>{const m=(e?.message||"")+(e?.code||"");return /invalid login/i.
 // Diario ↔ nube
 const SKIP=["info","mbRel","resolving","loading","spBusy","spDone","tracksErr","synced"];
 const toRow=a=>{const data={};for(const k in a)if(!SKIP.includes(k))data[k]=a[k];if(a.info?.genres)data.genres=a.info.genres.slice(0,6);
- return {user_id:ME.id,album_id:a.id,title:a.title||"",artist:a.artist||"",artist_id:a.artistId||"",mbid:a.mbid||"",img:a.img||"",year:String(a.year||""),
+ return {user_id:ME.id,album_id:a.id,tkey:tkeyOf(a),title:a.title||"",artist:a.artist||"",artist_id:a.artistId||"",mbid:a.mbid||"",img:a.img||"",year:String(a.year||""),
   rating:a.rating||0,review:a.review||"",listened:a.listened||null,logged:!!a.logged,fav:!!a.fav,backlog:!!a.backlog,data,updated_at:new Date(a.updated||Date.now()).toISOString()}};
 const fromRow=r=>{const d=r.data||{};const a={...d,id:r.album_id,title:r.title,artist:r.artist,artistId:r.artist_id,mbid:r.mbid,img:r.img||d.img||"",year:r.year,rating:+r.rating||0,review:r.review,
  listened:r.listened||"",logged:r.logged,fav:r.fav,backlog:r.backlog,updated:+new Date(r.updated_at)};delete a.genres;return a};
 let syncT;
-const markDirty=id=>{if(!ME)return;if(!SY().dirty.includes(id))SY().dirty.push(id);clearTimeout(syncT);syncT=setTimeout(flush,1500)};
+const markDirty=id=>{if(!ME)return;const al=S.albums[id];if(al&&typeof STATS!="undefined")delete STATS[skey(al)];if(!SY().dirty.includes(id))SY().dirty.push(id);clearTimeout(syncT);syncT=setTimeout(flush,1500)};
 const flush=async()=>{if(!SB||!ME)return;const ids=[...SY().dirty];const rows=ids.map(id=>S.albums[id]).filter(Boolean).map(toRow);
  try{if(rows.length){const {error}=await SB.from("logs").upsert(rows,{onConflict:"user_id,album_id"});if(error)throw error;rows.forEach(r=>{const a=S.albums[r.album_id];if(a)a.synced=true})}
   SY().dirty=SY().dirty.filter(id=>!ids.includes(id));
@@ -825,7 +826,7 @@ const loadFeed=async()=>{if(!ME||!FOL||feedBusy)return;feedBusy=true;try{const i
  const {data,error}=await SB.from("logs").select("user_id,album_id,title,artist,mbid,img,rating,review,listened,fav,logged,updated_at").in("user_id",ids).or("logged.eq.true,rating.gt.0").order("updated_at",{ascending:false}).limit(60);
  if(error)throw error;await getProfiles(data.map(r=>r.user_id));
  const cc={};if(data.length){const {data:cs}=await SB.from("comments").select("owner,album_id").in("owner",[...new Set(data.map(r=>r.user_id))]).limit(2000);(cs||[]).forEach(c=>{const k=c.owner+c.album_id;cc[k]=(cc[k]||0)+1})}
- FEED=data.map(r=>({...r,nc:cc[r.user_id+r.album_id]||0}))}catch(e){FEED=FEED||"err"}finally{feedBusy=false;if(cur()=="amigos")route()}};
+ await loadLikes(data);FEED=data.map(r=>({...r,nc:cc[r.user_id+r.album_id]||0}))}catch(e){FEED=FEED||"err"}finally{feedBusy=false;if(cur()=="amigos")route()}};
 const loadInbox=async()=>{if(!ME)return;const {data}=await SB.from("comments").select("id,user_id,owner,album_id,body,created_at").eq("owner",ME.id).neq("user_id",ME.id).order("created_at",{ascending:false}).limit(8);
  if(!data)return;await getProfiles(data.map(c=>c.user_id));INBOX=data;const titles=await SB.from("logs").select("album_id,title").eq("user_id",ME.id).in("album_id",[...new Set(data.map(c=>c.album_id))]);
  const tt={};(titles.data||[]).forEach(r=>tt[r.album_id]=r.title);INBOX.forEach(c=>c.title=tt[c.album_id]||"");renderTabs(TABOF(cur()))};
@@ -838,7 +839,7 @@ const usersHTML=()=>URES==null?"":URES.length?`<div class="list">${URES.map(p=>`
 const feedCard=r=>{const p=PC[r.user_id]||{};const a={title:r.title,artist:r.artist,img:r.img,mbid:r.mbid};const href=`#resena-${r.user_id}-${encodeURIComponent(r.album_id)}`;
  return `<a class="fcard" href="${href}"><div class="fwho">${av(p,"sm")}<b>${esc(p.name||p.username||"")}</b><span class="small">@${esc(p.username||"")} · ${esc(ago(r.updated_at))}</span></div>
  <div class="fbody">${cover(a,250)}<div><div class="t">${esc(r.title)}</div><div class="a">${esc(r.artist)}</div><div>${roStars(+r.rating)}${r.fav?' <span class="fheart">♥</span>':""}</div>
- ${r.review?`<p class="fexc">${esc(r.review.length>220?r.review.slice(0,220)+"…":r.review)}</p>`:""}<div class="small">💬 ${r.nc}</div></div></div></a>`};
+ ${r.review?`<p class="fexc">${esc(r.review.length>220?r.review.slice(0,220)+"…":r.review)}</p>`:""}<div class="row" style="gap:12px">${likeBtn(r.user_id,r.album_id)}<span class="small">💬 ${r.nc}</span></div></div></div></a>`};
 
 // Vistas
 const authHTML=()=>`<section class="panel"><div class="seg" style="margin-top:0">${["signup","login"].map(k=>`<button data-act="amode" data-k="${k}" aria-pressed="${authMode==k}">${esc(t(k))}</button>`).join("")}</div>
@@ -850,14 +851,14 @@ const authHTML=()=>`<section class="panel"><div class="seg" style="margin-top:0"
 V.amigos=()=>{if(authHash)return `<h1>${esc(t("friends"))}</h1><p class="sub">${esc(t("loading"))}</p>`;
  if(!SB)return `<h1>${esc(t("friends"))}</h1><div class="empty">${esc(t("friendsOff"))}</div>`;
  if(!ME)return `<h1>${esc(t("friends"))}</h1><p class="sub">${esc(t("friendsSub"))}</p>${authHTML()}`;
- if(!FOL)loadFollows();const nC=unseenC();
+ if(!FOL)loadFollows();const nC=unseenC();const tab=amTab||(FOL&&!FOL.size?"comm":"friends");
  const inbox=INBOX&&INBOX.length?`<h2>${esc(t("newComments"))}${nC?` <span class="chip t">${nC}</span>`:""}</h2><div class="list">${INBOX.slice(0,5).map(c=>{const p=PC[c.user_id]||{};
   return `<a class="item" style="grid-template-columns:44px minmax(0,1fr)" href="#resena-${ME.id}-${encodeURIComponent(c.album_id)}">${av(p)}<div><div class="small"><b>@${esc(p.username||"")}</b> ${esc(t("commentedOn"))} <b>${esc(c.title)}</b> · ${esc(ago(c.created_at))}</div><div class="fexc">${esc(c.body.slice(0,140))}</div></div></a>`}).join("")}</div>`:"";
  if(nC){SY().seenC=INBOX[0].created_at;persist();setTimeout(()=>renderTabs("amigos"),0)}
  return `<h1>${esc(t("friends"))}</h1><p class="sub">${esc(t("friendsSub"))}</p>
  <form id="uform" role="search"><input id="uq" type="search" autocomplete="off" autocapitalize="none" placeholder="${esc(t("findPh"))}" aria-label="${esc(t("findFriends"))}" value="${esc(UQ)}"></form><div id="ures">${usersHTML()}</div>
- ${inbox}<h2>${esc(t("activity"))}</h2>
- ${FEED==null?`<p class="sub">${esc(t("loading"))}</p>`:FEED=="err"?`<div class="empty">${esc(t("netErr"))}</div>`:!FOL?.size?`<div class="empty">${esc(t("noFollows"))}</div>`:!FEED.length?`<div class="empty">${esc(t("noActivity"))}</div>`:`<div class="feed">${FEED.map(feedCard).join("")}</div>`}`};
+ ${inbox}<div class="seg" style="margin-top:18px">${["friends","comm"].map(k=>`<button data-act="amtab" data-k="${k}" aria-pressed="${tab==k}">${esc(t(k=="friends"?"friends":"community"))}</button>`).join("")}</div>
+ ${tab=="comm"?commHTML():FEED==null?`<p class="sub">${esc(t("loading"))}</p>`:FEED=="err"?`<div class="empty">${esc(t("netErr"))}</div>`:!FOL?.size?`<div class="empty">${esc(t("noFollows"))}</div>`:!FEED.length?`<div class="empty">${esc(t("noActivity"))}</div>`:`<div class="feed">${FEED.map(feedCard).join("")}</div>`}`};
 
 const UV={};
 V.usuario=u=>{u=decodeURIComponent(u);if(!SB||!ME)return `<p><a class="bklink" href="#amigos">‹ ${esc(t("friends"))}</a></p><div class="empty">${esc(t("noAccountShort"))}</div>`;
@@ -892,13 +893,13 @@ V.resena=k=>{const uidR=k.slice(0,36),alb=decodeURIComponent(k.slice(37));const 
  ${r.review?`<div class="rtext">${esc(r.review).replace(/\n/g,"<br>")}</div>`:`<p class="small">${esc(t("noReview"))}</p>`}
  ${tr.length?`<details class="panel"><summary><b>${esc(t("tracks"))}</b> · ${tr.length}</summary>${tr.map(x=>`<div class="track"><span class="n">${esc(x.n||"")}</span><span>${esc(x.title)}</span>${roStars(x.r)}${x.note?`<div class="tmeta">${esc(x.note)}</div>`:""}</div>`).join("")}</details>`:""}
  <p class="row">${mine?"":`<button class="btn sm" data-act="rsave" data-k="${esc(key)}">${S.albums[alb]?.backlog?esc(t("saved")):esc(t("saveToo"))}</button>`}${r.mbid||r.data?.spid?`<a class="btn sm" href="${esc(listenURL(r.artist,r.title,r.data?.spid))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a>`:""}</p>
- <h2>${esc(t("comments"))} · ${cs.length}</h2>
+ <div class="row" style="justify-content:space-between;align-items:baseline"><h2>${esc(t("comments"))} · ${cs.length}</h2>${likeBtn(r.user_id,r.album_id)}</div>
  ${cs.length?`<div class="list">${cs.map(c=>{const q=PC[c.user_id]||{};return `<div class="cmt">${av(q,"sm")}<div><div class="small"><a href="#usuario-${esc(q.username||"")}"><b>@${esc(q.username||"")}</b></a> · ${esc(ago(c.created_at))}</div><div>${esc(c.body).replace(/\n/g,"<br>")}</div></div>
   ${c.user_id==ME.id||mine?`<button class="linkbtn small" data-act="delC" data-k="${esc(key+"|"+c.id)}">${esc(t("delComment"))}</button>`:""}</div>`}).join("")}</div>`:`<p class="small">${esc(t("noComments"))}</p>`}
  <form id="cform" data-k="${esc(key)}"><textarea id="cbody" maxlength="2000" required placeholder="${esc(t("commentPh"))}" style="min-height:70px"></textarea><p><button class="btn solid sm">${esc(t("send"))}</button></p></form>`};
 const loadReview=async(u,alb,key)=>{try{const [{data:r},{data:cs}]=await Promise.all([SB.from("logs").select("*").eq("user_id",u).eq("album_id",alb).maybeSingle(),
  SB.from("comments").select("*").eq("owner",u).eq("album_id",alb).order("created_at")]);
- if(!r){RV[key]={none:1}}else{await getProfiles([u,...(cs||[]).map(c=>c.user_id)]);RV[key]={r,cs:cs||[]}}}catch(e){RV[key]={none:1}}if(cur()=="resena")route()};
+ if(!r){RV[key]={none:1}}else{await getProfiles([u,...(cs||[]).map(c=>c.user_id)]);await loadLikes([r]);RV[key]={r,cs:cs||[]}}}catch(e){RV[key]={none:1}}if(cur()=="resena")route()};
 const TABOF=c=>c=="disco"||c=="artista"||c=="top"||c=="artistas"?"perfil":c=="genero"?"buscar":c=="usuario"||c=="resena"?"amigos":c;
 
 const accountHTML=()=>!SB?"":ME?`<section class="panel"><h3>${esc(t("account"))}</h3><p class="small">${esc(t("accountOn"))}</p><p><b>@${esc(MYP?.username||S.profile?.user||"")}</b> · ${esc(ME.email||"")}</p>
@@ -936,6 +937,90 @@ if(SB){SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>{onLogin(session)
   history.replaceState(null,"",location.pathname+location.search+"#amigos");authHash=false;if(err)authMsg=err;else if(!data.session){authMsg=t("confirmedOk");authMode="login"}lastView="";route()}})}
 setInterval(()=>{if(ME&&document.visibilityState=="visible"){loadInbox();if(cur()=="amigos"&&!feedBusy){loadFeed()}}},120000);
 
+
+// ---------- Comunidad: promedio del público, reseñas, me gusta, tendencias ----------
+Object.assign(TX.es,{pubTitle:"El público",pubNone:"Nadie lo puntuó todavía en Audita. Podés ser el primero.",ratingsN:n=>n==1?"1 puntaje":`${n} puntajes`,
+ listenersN:n=>n==1?"1 persona lo escuchó":`${n} personas lo escucharon`,commReviews:"Reseñas de la comunidad",noCommReviews:"Todavía nadie escribió una reseña de este disco.",
+ loginToRead:"Entrá a tu cuenta para leer las reseñas de otros.",like:"Me gusta",community:"Comunidad",trendingT:"Lo más escuchado esta semana",trendingM:"Lo más escuchado del mes",
+ popularT:"Reseñas populares",noTrending:"Todavía no hay actividad suficiente. Cuando más gente puntúe discos, acá vas a ver lo que se está escuchando.",friendTag:"amigo",yourAvg:"Vos"});
+Object.assign(TX.en,{pubTitle:"Everyone",pubNone:"Nobody on Audita has rated it yet. Be the first.",ratingsN:n=>n==1?"1 rating":`${n} ratings`,
+ listenersN:n=>n==1?"1 person listened":`${n} people listened`,commReviews:"Community reviews",noCommReviews:"Nobody has reviewed this record yet.",
+ loginToRead:"Log in to read other people's reviews.",like:"Like",community:"Community",trendingT:"Most listened this week",trendingM:"Most listened this month",
+ popularT:"Popular reviews",noTrending:"Not enough activity yet. As more people rate records, you'll see what's being played here.",friendTag:"friend",yourAvg:"You"});
+const tkeyOf=a=>{const k=norm(mainArtist(a.artist||""))+"|"+norm(cleanTitle(a.title||""));return k.length>2?k:""};
+const STATS={},CREV={},LIKES={};
+const skey=a=>(a.mbid||"")+"#"+tkeyOf(a);
+const loadStats=async a=>{const k=skey(a);if(STATS[k])return;STATS[k]="busy";
+ try{const {data,error}=await SB.rpc("album_stats",{mb:a.mbid||"",tk:tkeyOf(a)});if(error)throw error;STATS[k]=data||{n:0}}catch(e){STATS[k]={err:1}}
+ if(ME&&!CREV[k])await loadCRev(a);paintPub(a)};
+const loadCRev=async a=>{const k=skey(a);CREV[k]="busy";try{const tk=tkeyOf(a);const ors=[a.mbid?`mbid.eq.${a.mbid}`:"",tk?`tkey.eq."${tk}"`:""].filter(Boolean).join(",");
+ const {data,error}=await SB.from("logs").select("user_id,album_id,rating,review,updated_at,fav").or(ors).neq("review","").neq("user_id",ME.id).order("updated_at",{ascending:false}).limit(30);if(error)throw error;
+ await getProfiles(data.map(r=>r.user_id));await loadLikes(data);CREV[k]=data}catch(e){CREV[k]=[]}};
+const loadLikes=async rows=>{if(!rows.length||!ME)return;const owners=[...new Set(rows.map(r=>r.user_id))],ids=[...new Set(rows.map(r=>r.album_id))];
+ const {data}=await SB.from("likes").select("user_id,owner,album_id").in("owner",owners).in("album_id",ids).limit(5000);
+ rows.forEach(r=>LIKES[r.user_id+"|"+r.album_id]={n:0,mine:false});(data||[]).forEach(l=>{const x=LIKES[l.owner+"|"+l.album_id];if(x){x.n++;if(l.user_id==ME.id)x.mine=true}})};
+const likeBtn=(owner,alb)=>{const k=owner+"|"+alb;const x=LIKES[k]||{n:0};const mine=owner==ME?.id;
+ return `<button class="likeb" data-act="${mine?"":"like"}" data-k="${esc(k)}" aria-pressed="${!!x.mine}" ${mine?"disabled":""} aria-label="${esc(t("like"))}"><span aria-hidden="true">${x.mine?"♥":"♡"}</span> ${x.n||0}</button>`};
+const pubBars=d=>{const mx=Math.max(1,...d);return `<div class="pbars" aria-hidden="true">${d.map(c=>`<i style="height:${Math.max(3,c/mx*100)}%"></i>`).join("")}</div>`};
+const pubInner=a=>{if(!SB)return "";const k=skey(a);const st=STATS[k];
+ if(!st||st=="busy")return `<p class="small">${esc(t("loading"))}</p>`;if(st.err)return `<p class="small">${esc(t("netErr"))}</p>`;
+ const head=st.n?`<div class="pubhead"><div><b class="pubavg">${fmtNum(+st.avg)}</b>${roStars(Math.round(+st.avg*2)/2)}<div class="small">${esc(t("ratingsN")(st.n))}${st.listeners?` · ${esc(t("listenersN")(st.listeners))}`:""}</div></div>${pubBars((st.dist||[]).map(Number))}</div>`
+  :`<p class="small">${esc(t("pubNone"))}</p>`;
+ let rv="";if(!ME)rv=st.reviews?`<p class="small"><a class="linkbtn" href="#amigos">${esc(t("loginToRead"))}</a></p>`:"";
+ else{const L=CREV[k];if(!L||L=="busy")rv=`<p class="small">${esc(t("loading"))}</p>`;
+  else{const sorted=[...L].sort((x,y)=>(FOL?.has(y.user_id)?1:0)-(FOL?.has(x.user_id)?1:0)||(LIKES[y.user_id+"|"+y.album_id]?.n||0)-(LIKES[x.user_id+"|"+x.album_id]?.n||0));
+   rv=`<h3 class="mini-h">${esc(t("commReviews"))}${L.length?` · ${L.length}`:""}</h3>`+(sorted.length?sorted.slice(0,8).map(r=>{const p=PC[r.user_id]||{};
+    return `<div class="crev"><a class="fwho" href="#usuario-${esc(p.username||"")}">${av(p,"sm")}<b>${esc(p.name||p.username||"")}</b>${FOL?.has(r.user_id)?`<span class="chip2" style="padding:1px 8px;min-height:0">${esc(t("friendTag"))}</span>`:""}<span class="small">${roStars(+r.rating)}</span></a>
+     <a class="crevt" href="#resena-${esc(r.user_id)}-${encodeURIComponent(r.album_id)}">${esc(r.review.length>260?r.review.slice(0,260)+"…":r.review)}</a><div class="row" style="gap:12px">${likeBtn(r.user_id,r.album_id)}<a class="linkbtn small" href="#resena-${esc(r.user_id)}-${encodeURIComponent(r.album_id)}">💬 ${esc(t("comments"))}</a><span class="small">${esc(ago(r.updated_at))}</span></div></div>`}).join(""):`<p class="small">${esc(t("noCommReviews"))}</p>`)}}
+ return head+rv};
+const communityHTML=a=>{if(!SB||!a.title)return "";const k=skey(a);if(!STATS[k])setTimeout(()=>loadStats(a),0);else if(ME&&!CREV[k]&&STATS[k]!="busy")setTimeout(async()=>{await loadCRev(a);paintPub(a)},0);
+ return `<section class="panel pub"><h3>${esc(t("pubTitle"))}</h3><div id="pub">${pubInner(a)}</div></section>`};
+const paintPub=a=>{const el=$("pub");if(el&&cur()=="disco"&&location.hash.slice(7)==a.id)el.innerHTML=pubInner(a)};
+
+// Amigos → pestaña Comunidad
+let amTab=null,COMM=null,commBusy=false;
+const loadComm=async()=>{if(commBusy)return;commBusy=true;try{let {data:tr}=await SB.rpc("trending",{days:7,lim:20});let month=false;
+  if(!tr||tr.length<4){const r2=await SB.rpc("trending",{days:30,lim:20});tr=r2.data||tr||[];month=true}
+  const {data:pr}=await SB.rpc("popular_reviews",{days:30,lim:20});await getProfiles((pr||[]).map(r=>r.user_id));
+  (pr||[]).forEach(r=>{LIKES[r.user_id+"|"+r.album_id]=LIKES[r.user_id+"|"+r.album_id]||{n:+r.likes,mine:false}});await loadLikes(pr||[]);
+  COMM={tr:tr||[],pr:pr||[],month}}catch(e){COMM={err:1}}commBusy=false;if(cur()=="amigos")route()};
+const trAlbum=x=>{const id=x.mbid||("c"+hash(x.tkey).toString(36));if(!S.albums[id]&&!tmp[id])tmp[id]={id,mbid:x.mbid||"",title:x.title,artist:x.artist,img:x.img||"",year:x.year||"",type:"Album",tracks:null};return S.albums[id]||tmp[id]};
+const commHTML=()=>{if(!COMM){loadComm();return `<p class="sub">${esc(t("loading"))}</p>`}if(COMM.err)return `<div class="empty">${esc(t("netErr"))}</div>`;
+ const tr=COMM.tr.map(trAlbum);
+ return `${nrHTML()}<h2>${esc(t(COMM.month?"trendingM":"trendingT"))}</h2>${tr.length?`<div class="hscroll">${tr.map((a,i)=>{const x=COMM.tr[i];return `<a class="dcell" href="#disco-${esc(a.id)}">${cover(a)}<div class="dt">${esc(a.title)}</div><div class="small">${esc(a.artist)}</div><div class="small" style="color:var(--tomInk);font-weight:700">${x.avg?"★ "+fmtNum(+x.avg)+" · ":""}${x.n} ${esc(t("listensN"))}</div></a>`}).join("")}</div>`:`<div class="empty">${esc(t("noTrending"))}</div>`}
+ <h2>${esc(t("popularT"))}</h2>${COMM.pr.length?`<div class="feed">${COMM.pr.map(r=>feedCard({...r,nc:+r.comments})).join("")}</div>`:`<div class="empty">${esc(t("noTrending"))}</div>`}`};
+Object.assign(A,{
+ amtab(k){amTab=k;route()},
+ async like(k){if(!ME)return;const [o,alb]=k.split("|");const x=LIKES[k]=LIKES[k]||{n:0,mine:false};x.mine=!x.mine;x.n+=x.mine?1:-1;
+  document.querySelectorAll(`.likeb[data-k="${CSS.escape(k)}"]`).forEach(b=>b.outerHTML=likeBtn(o,alb));
+  const {error}=x.mine?await SB.from("likes").insert({user_id:ME.id,owner:o,album_id:alb}):await SB.from("likes").delete().eq("user_id",ME.id).eq("owner",o).eq("album_id",alb);
+  if(error&&!/duplicate|23505/.test(error.message+error.code)){x.mine=!x.mine;x.n+=x.mine?1:-1;toast(errMsg(error));document.querySelectorAll(`.likeb[data-k="${CSS.escape(k)}"]`).forEach(b=>b.outerHTML=likeBtn(o,alb))}}});
+
+// Lanzamientos recientes (Wikidata: discos con artículo en Wikipedia salidos en los últimos 60 días)
+Object.assign(TX.es,{newRel:"Salió hace poco",newRelSub:"Discos recientes con repercusión. Abrilos, puntualos y fijate qué opina el resto.",listensN:"escuchas"});
+Object.assign(TX.en,{newRel:"Out recently",newRelSub:"Recent records people are talking about. Open, rate and see what everyone thinks.",listensN:"listens"});
+let NR=null;try{NR=JSON.parse(localStorage.getItem("audita.newrel")||"null")}catch(e){}let nrBusy=false;
+const loadNR=async()=>{if(nrBusy||(NR&&Date.now()-NR.t<12*36e5&&(NR.items.length||NR.fails>2)))return;nrBusy=true;
+ const d=new Date();d.setDate(d.getDate()-60);const from=dstr(d);const L=S.lang=="en"?"en":"es";
+ const q=`SELECT ?album ?albumLabel ?artistLabel ?date ?sl WHERE { ?album wdt:P31 wd:Q482994; wdt:P577 ?date; wikibase:sitelinks ?sl. FILTER(?sl > 2)
+ FILTER(?date >= "${from}T00:00:00Z"^^xsd:dateTime && ?date <= NOW()) ?album wdt:P175 ?artist.
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "${L},es,en". } } ORDER BY DESC(?sl) LIMIT 60`;
+ try{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),25000);
+  const r=await fetch("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(q),{headers:{Accept:"application/sparql-results+json"},signal:ac.signal});clearTimeout(tm);
+  const j=await r.json();const seen=new Set(),items=[];
+  for(const b of j.results?.bindings||[]){const title=b.albumLabel?.value,artist=b.artistLabel?.value,date=(b.date?.value||"").slice(0,10);
+   if(!title||!artist||/^Q\d+$/.test(title)||seen.has(norm(artist+title)))continue;seen.add(norm(artist+title));items.push({title,artist,date,sl:+b.sl?.value||0})}
+  items.sort((a,b)=>b.date.localeCompare(a.date));NR={t:Date.now(),items:items.slice(0,24),fails:0}}
+ catch(e){NR={t:Date.now(),items:NR?.items||[],fails:(NR?.fails||0)+1}}
+ try{localStorage.setItem("audita.newrel",JSON.stringify(NR))}catch(e){}nrBusy=false;
+ if(onHoy()||cur()=="amigos")route()};
+const nrAlbum=x=>{const id="w"+hash(x.artist+"|"+x.title).toString(36);if(S.albums[id])return S.albums[id];
+ const rmb=(S.recoMB||{})[id];return tmp[id]=tmp[id]||{id,title:x.title,artist:x.artist,year:x.date.slice(0,4),date:x.date,type:"Album",tracks:null,mbid:rmb||""}};
+const nrHTML=()=>{loadNR();if(!NR?.items?.length)return "";
+ return `<h2>${esc(t("newRel"))}</h2><p class="small" style="margin-top:-6px">${esc(t("newRelSub"))}</p><div class="hscroll">${NR.items.map(x=>{const a=nrAlbum(x);
+  return `<a class="dcell" href="#disco-${esc(a.id)}" data-act="nrOpen" data-k="${esc(a.id)}" data-nr="1">${cover(a)}<div class="dt">${esc(x.title)}</div><div class="small">${esc(x.artist)}</div><div class="small">${esc(fmtDate(x.date,{day:"numeric",month:"short"}))}</div></a>`}).join("")}</div>`};
+Object.assign(A,{nrOpen(k){const a=getA(k);if(!a)return;if(!S.albums[k])tmp[k]=a;if(!a.mbid||!a.artistId)a.resolving=1;location.hash="disco-"+k;
+ resolveReco(a).then(()=>{if(a.mbid){S.recoMB=S.recoMB||{};S.recoMB[k]=a.mbid;persist()}})}});
 
 route();spCallback();
 if(Object.keys(S.artists).length&&Date.now()-S.lastCheck>12*36e5)setTimeout(()=>checkNews(true),1500);
