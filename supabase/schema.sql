@@ -168,3 +168,10 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke execute on function public.popular_reviews(int, int) from anon, public;
 grant execute on function public.popular_reviews(int, int) to authenticated;
+
+-- ===== Parte 3: avisos al celular =====
+-- Tabla push_subs (RLS: cada uno sus suscripciones), secretos en Vault
+-- (audita_vapid_public, audita_vapid_private, audita_hook_secret; los valores NO van en el repo),
+-- función push_config() solo para service_role, disparador notify_push() con pg_net
+-- sobre comments y likes, y la Edge Function supabase/functions/notify (verify_jwt = false).
+-- Aplicado por MCP como migración "audita_push" el 17 dic 2026.

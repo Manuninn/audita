@@ -1131,7 +1131,7 @@ const b64k=s=>{const p="=".repeat((4-s.length%4)%4);const r=atob((s+p).replace(/
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const pushCheck=async()=>{if(!("serviceWorker" in navigator)||!("PushManager" in window)){pushState=/iPhone|iPad/.test(navigator.userAgent)&&!standalone()?"install":"no";return}
  if(Notification.permission=="denied"){pushState="denied";return}try{const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(0),4000))]);const s=await reg.pushManager.getSubscription();pushState=s?"on":"off"}catch(e){pushState="off"}};
-const PUSH_READY=false;
+const PUSH_READY=true;
 const pushHTML=()=>{if(!PUSH_READY||!SB||!ME)return "";if(pushState==null){pushCheck().then(()=>{if(cur()=="ajustes")route()});return ""}
  const msg={install:"pushInstall",denied:"pushDenied",no:"pushNo",on:"pushActive",off:"pushSub"}[pushState];
  return `<section class="panel" style="margin-top:12px"><h3>${esc(t("pushT"))}</h3><p class="small">${esc(t(msg))}</p>${pushState=="on"?`<p><button class="btn sm" data-act="pushOff">${esc(t("pushOff"))}</button></p>`:pushState=="off"?`<p><button class="btn sm dark" data-act="pushOn">🔔 ${esc(t("pushOn"))}</button></p>`:""}</section>`};
