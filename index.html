@@ -150,7 +150,10 @@ dialog::backdrop{background:rgba(23,22,26,.5)}
 .jc.open .front{pointer-events:none}.jc:not(.open) .back{pointer-events:none}
 .jc.open .stage{transform:none}.jc.open .lid{transform:rotateY(-180deg)}
 .jc.open .cd{animation:spin 1.6s cubic-bezier(.2,.6,.3,1) .5s}
-.jc.still .stage,.jc.still .lid{transition:none}.jc.still .cd{animation:none}
+.jc .front,.jc .front *,.jc .back,.jc .back *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.jc .front{transform:translateZ(.1px);transition:visibility 0s .2s}.jc .back{visibility:hidden;transform:rotateY(180deg) translateZ(.1px);transition:visibility 0s .2s}
+.jc.open .front{visibility:hidden}.jc.open .back{visibility:visible}
+.jc.still .stage,.jc.still .lid,.jc.still .front,.jc.still .back{transition:none}.jc.still .cd{animation:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ficha dl{display:grid;grid-template-columns:minmax(90px,auto) minmax(0,1fr);gap:6px 14px;margin:8px 0;font-size:15px}
 .ficha dt{color:var(--soft);font-weight:600}.ficha dd{margin:0}
@@ -282,7 +285,14 @@ nav.tabs a{position:relative}.tbadge{position:absolute;top:2px;left:calc(50% + 6
 /* P2 */
 .seg.mini{margin:0;padding:3px}.seg.mini button{min-height:32px;font-size:13px;padding:0 10px}
 .plays .pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.plays .chip{display:inline-flex;align-items:center;gap:4px}.plays .x{border:0;background:none;cursor:pointer;font-size:12px;padding:2px 4px;color:inherit;min-width:28px;min-height:28px}
-.ownrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ownrow{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.ownhd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.ownhd b{font-size:15px}.ownhd a{color:var(--soft)}
+.fmts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fmt{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 8px;min-height:64px;border:1.5px dashed var(--line);border-radius:12px;background:none;color:var(--soft);font:600 13px var(--sans);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.fmt svg{width:24px;height:24px}
+.fmt.on{border:1.5px solid var(--ink);background:var(--field);color:var(--ink)}
+.fmt i{position:absolute;top:5px;right:7px;font-style:normal;font-size:11px;color:var(--tomInk)}
+.fmt:focus-visible{outline:2px solid var(--tom);outline-offset:2px}
 .spines{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;height:190px;padding:10px 8px 0;margin:6px 0 4px;background:linear-gradient(transparent calc(100% - 8px),var(--line) 0);border-radius:6px;scroll-snap-type:x proximity}
 .spine{flex:0 0 22px;height:var(--h);background:var(--sb);color:var(--sf);border-radius:2px 2px 0 0;box-shadow:inset -3px 0 0 rgba(0,0,0,.14),inset 2px 0 0 rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;overflow:hidden;text-decoration:none;scroll-snap-align:start;transition:transform .15s}
 .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 10.5px/1 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:94%}

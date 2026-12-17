@@ -1,6 +1,6 @@
 // ---------- P2: re-escuchas, colección física, estante de lomos, crítica, registro asistido, shows anunciados ----------
 Object.assign(TX.es,{own:"Colección",emptyOwn:"Marcá en cada disco si lo tenés en CD, vinilo o casete y armá tu colección.",vinyl:"Vinilo",cassette:"Casete",
- ownT:"¿Lo tenés? (podés marcar varios)",digital:"Digital",discogsEd:"Ver ediciones en Discogs",playsT:"Re-escuchas",playAgain:"＋ Lo volví a escuchar",playsN:n=>n==1?"1 vez":`${n} veces`,
+ ownT:"En tu estantería",discogsEd:"Ver ediciones en Discogs",playsT:"Re-escuchas",playAgain:"＋ Lo volví a escuchar",playsN:n=>n==1?"1 vez":`${n} veces`,
  shelfT:"Tu estante",shelfSub:"Tus discos como lomos de CD, ordenados por artista.",shelfOwn:"Solo lo que tenés",shelfAll:"Todo",
  criticsT:"La crítica",criticsAvg:"promedio de la crítica",criticsSrc:"Puntajes de medios cargados en Wikidata.",
  scrobT:"Escuchaste esto",scrobSub:"Lo vimos en tu historial. ¿Lo puntuás?",scrobTracks:n=>`${n} canciones`,scrobDismiss:"No es un disco que quiera anotar",scrobOpen:"Abrir",
@@ -8,7 +8,7 @@ Object.assign(TX.es,{own:"Colección",emptyOwn:"Marcá en cada disco si lo tené
  lbHelp:"Si usás Last.fm, podés conectarlo a ListenBrainz (listenbrainz.org) y queda todo junto.",spScope:"Para ver lo que escuchaste en Spotify, volvé a conectar Spotify.",spReconnect:"Volver a conectar Spotify",
  spScrobOk:"Spotify: listo, se usa tu historial reciente.",annT:"Anunciados para tus artistas",annSub:"Shows en tus zonas de artistas que seguís. Se actualiza cada semana.",annGo:"Voy",annGoing:"Anotado",annLogin:"Iniciá sesión y seguí artistas para recibir avisos de shows en tus zonas.",annNone:"Todavía no hay shows anunciados de tus artistas en tus zonas."});
 Object.assign(TX.en,{own:"Collection",emptyOwn:"Mark whether you own each record on CD, vinyl or cassette to build your collection.",vinyl:"Vinyl",cassette:"Cassette",
- ownT:"Do you own it? (pick any)",digital:"Digital",discogsEd:"See editions on Discogs",playsT:"Re-listens",playAgain:"＋ I listened again",playsN:n=>n==1?"once":`${n} times`,
+ ownT:"On your shelf",discogsEd:"See editions on Discogs",playsT:"Re-listens",playAgain:"＋ I listened again",playsN:n=>n==1?"once":`${n} times`,
  shelfT:"Your shelf",shelfSub:"Your records as CD spines, sorted by artist.",shelfOwn:"Only what you own",shelfAll:"All",
  criticsT:"Critics",criticsAvg:"critics' average",criticsSrc:"Press scores from Wikidata.",
  scrobT:"You listened to this",scrobSub:"We saw it in your history. Want to rate it?",scrobTracks:n=>`${n} tracks`,scrobDismiss:"Not a record I want to log",scrobOpen:"Open",
@@ -23,12 +23,15 @@ const playsHTML=a=>{const P=(a.plays||[]).slice().sort().reverse();
  ${P.length?`<div class="pchips">${P.map(d=>`<span class="chip">${esc(fmtDate(d,{day:"numeric",month:"short",year:"numeric"}))}<button class="x" data-act="playRm" data-k="${esc(a.id+"|"+d)}" aria-label="✕">✕</button></span>`).join("")}</div>`:""}</div>`};
 
 // Colección física
-const FMTS=["cd","vinyl","cassette","digital"];
-const ownL=a=>Array.isArray(a.own)?a.own:a.own?[a.own]:[];
+const FMTS=["cd","vinyl","cassette"];
+const ownL=a=>(Array.isArray(a.own)?a.own:a.own?[a.own]:[]).filter(f=>FMTS.includes(f));
 const fmtLbl=f=>Array.isArray(f)?f.map(fmtLbl).join(" · "):f=="cd"?"CD":f?t(f):"";
 const dcURL=a=>a.info?.dcUrl||`https://www.discogs.com/search/?type=release&q=${encodeURIComponent((a.artist||"")+" "+(a.title||""))}`;
-const ownHTML=a=>`<div class="ownrow"><span class="small"><b>${esc(t("ownT"))}</b></span><div class="seg mini">${FMTS.map(f=>`<button data-act="own" data-k="${esc(a.id)}" data-v="${f}" aria-pressed="${ownL(a).includes(f)}">${esc(fmtLbl(f))}</button>`).join("")}</div>
- <a class="small" href="${esc(dcURL(a))}" target="_blank" rel="noopener">${esc(t("discogsEd"))} ↗</a></div>`;
+const FICON={cd:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+ vinyl:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><circle cx="12" cy="12" r="6" fill="none" stroke="var(--card)" stroke-width=".8" opacity=".5"/><circle cx="12" cy="12" r="2.4" fill="var(--tom)"/></svg>',
+ cassette:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="11.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="15" cy="11.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 18l1.5-3h7L17 18" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'};
+const ownHTML=a=>{const L=ownL(a);return `<div class="ownrow"><div class="ownhd"><b>${esc(t("ownT"))}</b><a class="small" href="${esc(dcURL(a))}" target="_blank" rel="noopener">Discogs ↗</a></div>
+ <div class="fmts" role="group" aria-label="${esc(t("ownT"))}">${FMTS.map(f=>{const on=L.includes(f);return `<button class="fmt${on?" on":""}" data-act="own" data-k="${esc(a.id)}" data-v="${f}" aria-pressed="${on}">${FICON[f]}<span>${esc(fmtLbl(f))}</span>${on?'<i aria-hidden="true">✓</i>':""}</button>`}).join("")}</div></div>`};
 
 // Estante de lomos y torres
 const spineCol=a=>PAL[hash((a.title||"")+(a.artist||""))%PAL.length];
