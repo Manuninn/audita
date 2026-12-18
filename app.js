@@ -114,6 +114,45 @@ window.AUDITA_RECOS = [
 ["b","1946-12-30","Patti Smith","Horses",1975,"Nació Patti Smith. La foto de tapa de Horses es de Robert Mapplethorpe.","Patti Smith was born. The Horses cover photo is by Robert Mapplethorpe."]
 ];
 ;
+// ==== recos2.js ====
+// Más efemérides curadas (18 dic 2026). Mismo formato que recos.js.
+// Tipos nuevos: x = día especial de la música (se repite todos los años; el 8.º campo trae el nombre del día),
+// g = un día como hoy se grabó un disco en vivo o una sesión.
+window.AUDITA_RECOS = (window.AUDITA_RECOS || []).concat([
+// ---- Días especiales ----
+["x","2000-01-23","Luis Alberto Spinetta","Artaud",1973,"En Argentina es el Día Nacional del Músico: se eligió el cumpleaños de Spinetta. «Artaud» salió con una tapa de forma irregular que no entraba en ninguna batea.","In Argentina it's National Musician's Day, set on Spinetta's birthday. «Artaud» came out in an irregular-shaped sleeve that didn't fit any record bin.",{day:"Día Nacional del Músico",dayEn:"National Musician's Day (Argentina)"}],
+["x","2000-03-10","Pappo's Blues","Pappo's Blues Volumen 1",1971,"Día Nacional del Guitarrista en Argentina, por el cumpleaños de Norberto «Pappo» Napolitano.","Argentina's National Guitarist Day, on Norberto «Pappo» Napolitano's birthday.",{day:"Día Nacional del Guitarrista",dayEn:"National Guitarist Day (Argentina)"}],
+["x","2000-04-30","Miles Davis","Kind of Blue",1959,"Día Internacional del Jazz, de la UNESCO. «Kind of Blue» se grabó en dos sesiones y casi sin ensayos: Miles llevó apenas unos bocetos.","UNESCO's International Jazz Day. «Kind of Blue» was cut in two sessions with almost no rehearsal: Miles brought only sketches.",{day:"Día Internacional del Jazz",dayEn:"International Jazz Day"}],
+["x","2000-06-04","Rodrigo","A 2000",2000,"Día del Cuarteto en Córdoba: recuerda el debut del Cuarteto Leo, el 4 de junio de 1943. Rodrigo llevó el género a todo el país.","Cuarteto Day in Córdoba, for Cuarteto Leo's debut on June 4, 1943. Rodrigo took the genre nationwide.",{day:"Día del Cuarteto",dayEn:"Cuarteto Day (Córdoba)"}],
+["x","2000-06-21","ABBA","The Album",1977,"Fiesta de la Música: nació en Francia en 1982 y hoy se celebra en todo el mundo. Para la ocasión, «Thank You for the Music».","Fête de la Musique: born in France in 1982, now celebrated worldwide. For the occasion, «Thank You for the Music».",{day:"Día de la Música (Fête de la Musique)",dayEn:"Fête de la Musique"}],
+["x","2000-07-01","Bob Marley & The Wailers","Exodus",1977,"Día Internacional del Reggae, que nació en Jamaica en 1994. «Exodus» se grabó en Londres, después del atentado que sufrió Marley en Kingston.","International Reggae Day, born in Jamaica in 1994. «Exodus» was recorded in London after Marley survived a shooting in Kingston.",{day:"Día Internacional del Reggae",dayEn:"International Reggae Day"}],
+["x","2000-07-11","Astor Piazzolla","Libertango",1974,"Día Nacional del Bandoneón en Argentina, por el nacimiento de Aníbal Troilo. Piazzolla tocó en su orquesta antes de revolucionar el tango.","Argentina's National Bandoneón Day, on Aníbal Troilo's birthday. Piazzolla played in his orchestra before revolutionizing tango.",{day:"Día Nacional del Bandoneón",dayEn:"National Bandoneón Day (Argentina)"}],
+["x","2000-07-13","Queen","A Night at the Opera",1975,"Día Mundial del Rock: recuerda el Live Aid de 1985, donde Queen dio uno de los shows más recordados de la historia en 21 minutos.","World Rock Day, remembering 1985's Live Aid, where Queen played one of rock's most famous sets in 21 minutes.",{day:"Día Mundial del Rock",dayEn:"World Rock Day"}],
+["x","2000-08-22","Mercedes Sosa","Mujeres argentinas",1969,"Día del Folklore en Argentina. En «Mujeres argentinas», Ariel Ramírez y Félix Luna le escribieron canciones a mujeres de la historia, como «Alfonsina y el mar».","Folklore Day in Argentina. On «Mujeres argentinas», Ariel Ramírez and Félix Luna wrote songs about women from history, like «Alfonsina y el mar».",{day:"Día del Folklore",dayEn:"Folklore Day (Argentina)"}],
+["x","2000-11-22","Gustavo Cerati","Bocanada",1999,"Día de la Música, por Santa Cecilia, la patrona de los músicos.","Music Day, for Saint Cecilia, patron saint of musicians.",{day:"Día de la Música",dayEn:"Music Day (Saint Cecilia)"}],
+["x","2000-12-11","Bajofondo","Bajofondo Tango Club",2002,"Día Nacional del Tango: cumplen años Carlos Gardel y Julio De Caro. Bajofondo, de Gustavo Santaolalla, cruzó el tango con la electrónica.","National Tango Day: Carlos Gardel and Julio De Caro share the birthday. Gustavo Santaolalla's Bajofondo crossed tango with electronica.",{day:"Día Nacional del Tango",dayEn:"National Tango Day (Argentina)"}],
+// ---- Un día como hoy se grabó ----
+["g","1968-01-13","Johnny Cash","At Folsom Prison",1968,"Se grabó en dos shows ante los presos de Folsom, en California. Abre con «Folsom Prison Blues».","Recorded across two shows for the inmates of Folsom, California. It opens with «Folsom Prison Blues».",{loc:"Folsom State Prison"}],
+["g","1970-02-14","The Who","Live at Leeds",1970,"Se grabó en el comedor de la Universidad de Leeds y suele aparecer entre los mejores discos en vivo de la historia.","Recorded in the University of Leeds refectory, it often tops lists of the best live albums ever.",{loc:"Universidad de Leeds"}],
+["g","1993-11-18","Nirvana","MTV Unplugged in New York",1994,"Se grabó en una sola toma en los estudios de Sony en Nueva York, con el escenario lleno de lirios y velas.","Cut in a single take at Sony's New York studios, on a stage full of lilies and candles.",{loc:"Sony Music Studios, Nueva York"}],
+["g","1962-10-24","James Brown","Live at the Apollo",1963,"James Brown lo pagó de su bolsillo porque el sello no creía en un disco en vivo. Fue un éxito enorme.","James Brown paid for it himself because his label didn't believe in a live record. It was a huge hit.",{loc:"Apollo Theater, Harlem"}],
+["g","1975-01-24","Keith Jarrett","The Köln Concert",1975,"Keith Jarrett improvisó todo el concierto en un piano que no era el que había pedido. Es uno de los discos de piano solo más vendidos.","Keith Jarrett improvised the whole concert on a piano that wasn't the one he'd asked for. It's one of the best-selling solo piano records.",{loc:"Ópera de Colonia"}],
+["g","1981-09-19","Simon & Garfunkel","The Concert in Central Park",1982,"El reencuentro gratuito del dúo reunió a cerca de medio millón de personas en el Central Park.","The duo's free reunion drew around half a million people to Central Park.",{loc:"Central Park, Nueva York"}],
+["g","1969-01-30","The Beatles","Let It Be",1970,"Un día como hoy tocaron en la terraza de Apple, en Londres: fue su última actuación en público. Parte de ese show quedó en «Let It Be».","On this day they played the Apple rooftop in London: their last public performance. Part of that set ended up on «Let It Be».",{loc:"Terraza de Apple Corps, Londres"}],
+["g","1963-01-12","Sam Cooke","Live at the Harlem Square Club, 1963",1985,"Se grabó en un club de Miami pero el sello lo guardó más de 20 años: lo creían demasiado crudo.","Recorded in a Miami club, the label shelved it for over 20 years, thinking it too raw.",{loc:"Harlem Square Club, Miami"}],
+["g","1964-11-21","B.B. King","Live at the Regal",1965,"Grabado en el Regal Theater de Chicago, muchos guitarristas lo consideran el mejor disco de blues en vivo.","Recorded at Chicago's Regal Theater; many guitarists call it the best live blues album.",{loc:"Regal Theater, Chicago"}],
+["g","1973-01-14","Elvis Presley","Aloha from Hawaii via Satellite",1973,"El show se transmitió por satélite a decenas de países: uno de los conciertos más vistos de la época.","The show was beamed by satellite to dozens of countries, one of the most-watched concerts of its time.",{loc:"Honolulu"}],
+["g","1966-05-17","Bob Dylan","The Bootleg Series Vol. 4: Bob Dylan Live 1966",1998,"En este show en Manchester alguien le gritó «¡Judas!» por tocar con guitarra eléctrica.","At this Manchester show, someone shouted «Judas!» at him for going electric.",{loc:"Free Trade Hall, Mánchester"}],
+["g","1986-07-12","Queen","Live at Wembley '86",1992,"Segunda noche en Wembley de la última gira de Queen con Freddie Mercury.","Second Wembley night of Queen's last tour with Freddie Mercury.",{loc:"Estadio de Wembley"}],
+["g","2001-01-19","Iron Maiden","Rock in Rio",2002,"Ante unas 250.000 personas, la vuelta de Bruce Dickinson y Adrian Smith quedó registrada en el Rock in Rio.","In front of some 250,000 people, Rock in Rio captured the return of Bruce Dickinson and Adrian Smith.",{loc:"Rock in Rio, Río de Janeiro"}],
+["g","1996-03-12","Soda Stereo","Comfort y música para volar",1996,"Un día como hoy, Soda grabó su MTV Unplugged en Miami. Sumaron temas que no habían entrado en «Sueño Stereo».","On this day Soda recorded their MTV Unplugged in Miami, adding songs left off «Sueño Stereo».",{loc:"Miami"}],
+["g","2009-12-04","Luis Alberto Spinetta","Spinetta y las Bandas Eternas",2010,"Más de cinco horas de show en Vélez, repasando todas sus bandas con invitados como Charly García y Gustavo Cerati.","A five-plus-hour show at Vélez, going through all his bands with guests like Charly García and Gustavo Cerati.",{loc:"Estadio Vélez Sarsfield"}],
+["g","1969-08-15","Varios artistas","Woodstock: Music from the Original Soundtrack and More",1970,"Un día como hoy empezaba Woodstock: tres días de «paz y música» en una granja de Nueva York.","Woodstock began on this day: three days of «peace and music» on a New York farm.",{loc:"Bethel, Nueva York"}],
+// ---- Canciones que nombran la fecha ----
+["s","1983-01-01","U2","War",1983,"«New Year's Day» abre «War» y fue el primer gran hit de U2 fuera de Irlanda y Reino Unido.","«New Year's Day» opens «War» and was U2's first big hit outside Ireland and the UK."],
+["s","1972-07-04","Chicago","Chicago V",1972,"«Saturday in the Park» arranca pensando que era el 4 de julio.","«Saturday in the Park» starts out thinking it was the Fourth of July."]
+]);
+;
 // ==== venues.js ====
 // Lugares de shows: [nombre, barrio o ciudad, zona]
 // zona: caba, sur, norte, oeste, laplata, rosario, cordoba, mendoza
@@ -432,13 +471,20 @@ const wdStories=async key=>{const W=WDC[key];if(!W)return;let ch=false;for(const
  try{const sm=await (await fetch(`https://${x.wl}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(x.wt.replace(/ /g,"_"))}`)).json();
   const txt=(sm.extract||"").split(/(?<=\.)\s+/).slice(0,2).join(" ");if(txt){it[5]=it[6]=txt;ch=true}}catch(e){}}
  if(ch){wdSave();if(onHoy())route();sharePicks(key)}};
+// Calendario de efemérides (efem/MM.json, armado desde Wikidata): nacimientos, muertes y salidas de discos.
+let EF={};const efBusy={};
+const loadEf=mm=>{if(EF[mm]||efBusy[mm])return;efBusy[mm]=1;fetch(`efem/${mm}.json`).then(r=>r.ok?r.json():{}).then(j=>{const o={};for(const d in j)o[d]=j[d].map(x=>[x[0],x[1],x[2],x[3],x[4],"","",x[5]||{}]);EF[mm]=o;if(onHoy())route()}).catch(()=>{}).finally(()=>{efBusy[mm]=0})};
+const efDay=()=>{const md=mmdd(),mm=md.slice(0,2);if(!EF[mm]){loadEf(mm);return []}return EF[mm][md.slice(3)]||[]};
 const picks=()=>{const n=viewDate(),td=doy(n.getMonth()+1,n.getDate()),md=mmdd();
  const list=(window.AUDITA_RECOS||[]).map((r,i)=>{const [y,m,d]=r[1].split("-").map(Number);let diff=doy(m,d)-td;if(diff>182)diff-=365;if(diff<-182)diff+=365;return{r,i,diff,y}});
  list.sort((a,b)=>Math.abs(a.diff)-Math.abs(b.diff)||a.diff-b.diff);
- const exact=list.filter(x=>x.diff==0);const near=list.filter(x=>x.diff!=0);
+ const exact=list.filter(x=>x.diff==0).sort((a,b)=>(b.r[0]=="x")-(a.r[0]=="x"));const near=list.filter(x=>x.diff!=0);
+ // Del calendario: intercalar cumpleaños, salidas y despedidas para que haya variedad.
+ const ef=efDay().map(r=>({r,diff:0,y:+r[1].slice(0,4),sc:r[7]?.sc||0}));const by={b:[],r:[],d:[]};ef.forEach(x=>(by[x.r[0]]||(by[x.r[0]]=[])).push(x));Object.values(by).forEach(l=>l.sort((a,b)=>b.sc-a.sc));
+ const mix=[];for(let i=0;i<6;i++)["b","r","d"].forEach(k=>{if(by[k][i])mix.push(by[k][i])});
  const wd=(WDC[dstr(n)]?.items||[]).filter(r=>r[1].slice(5)==md).map(r=>({r,diff:0,y:+r[1].slice(0,4)}));
  const out=[],seen=new Set(),arts=new Set();
- for(const x of [...exact,...wd,...near]){const k=norm(x.r[2]+x.r[3]);if(seen.has(k)||(x.diff==0&&arts.has(norm(x.r[2]))&&out.length<4))continue;seen.add(k);arts.add(norm(x.r[2]));out.push(x);if(out.length==5)break}
+ for(const x of [...exact,...mix,...wd,...near]){const k=norm(x.r[2]+x.r[3]);if(seen.has(k)||(x.diff==0&&arts.has(norm(x.r[2]))&&out.length<4))continue;seen.add(k);arts.add(norm(x.r[2]));out.push(x);if(out.length==5)break}
  return out};
 const recoAlbum=r=>{const id="r"+hash(r[2]+"|"+r[3]).toString(36);return{id,title:r[3],artist:r[2],year:String(r[4]),type:"Album",tracks:null,mbid:(S.recoMB||{})[id]||""}};
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
@@ -464,20 +510,20 @@ const renderTabs=cur=>{const unseen=S.news.filter(n=>!n.seen).length;
  return `<a href="#${k}" ${cur==k?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${lbl}${k=="amigos"&&typeof unseenC=="function"&&unseenC()?`<span class="tbadge">${unseenC()}</span>`:""}${k=="perfil"&&unseen?`<span class="tbadge">${unseen}</span>`:""}${k=="nuevos"&&cur!="nuevos"&&typeof nvUnseen=="function"&&nvUnseen()?`<span class="tbadge">${nvUnseen()>9?"9+":nvUnseen()}</span>`:""}</a>`}).join("")};
 
 const V={};
-V.hoy=()=>{wdToday();const p=picks();const verb={r:t("rel"),b:t("born"),d:t("died"),c:t("gig"),s:t("songDate")};
+V.hoy=()=>{wdToday();const p=picks();const verb={r:t("rel"),b:t("born"),d:t("died"),c:t("gig"),s:t("songDate"),g:t("recorded"),x:""};const fri=!dayOff&&viewDate().getDay()==5;
  const nn=S.news.filter(n=>!n.seen).length;
  const keepB=!ME&&authReady&&!authHash&&!standalone()&&Object.keys(S.albums).length&&!(S.keepHide>Date.now())?keepHTML(true):"";
  return `${nn?`<a class="note" href="#artistas" style="display:block;text-decoration:none;color:inherit;margin-top:8px"><b>${esc(t("newsFound")(nn))}</b> ${esc(t("ofYourArtists"))} ›</a>`:""}${dayOff?"":scrobHTML()}<div class="hero"><h1>${esc(t(dayOff?"picksTitleDay":"picksTitle"))}</h1><p>${esc(t(dayOff?"picksSubDay":"picksSub"))}</p></div>
  <div class="daynav"><button class="btn sm" data-act="dayNav" data-v="-1" aria-label="${esc(t("prevDay"))}">‹</button><b>${esc(dayOff==-1?t("yesterday")+", ":"")}${esc(fmtDate(dstr(viewDate()),{weekday:dayOff<-1?"long":undefined,day:"numeric",month:"long",year:"numeric"}))}</b><button class="btn sm" data-act="dayNav" data-v="1" aria-label="${esc(t("nextDay"))}" ${dayOff?"":"disabled"}>›</button></div>
  ${wdNote()}${dayOff?`<p style="text-align:center;margin:0 0 6px"><button class="linkbtn" data-act="dayNav" data-v="0">${esc(t("backToday"))}</button></p>`:""}
- <div class="recos">${p.map(({r,diff,y},ri)=>{const a=recoAlbum(r);const yrs=viewDate().getFullYear()-y;const inBack=S.albums[a.id]?.backlog;
+ ${fri?nrHTML():""}<div class="recos">${p.map(({r,diff,y},ri)=>{const a=recoAlbum(r);const yrs=viewDate().getFullYear()-y;const inBack=S.albums[a.id]?.backlog;const ex=r[7]||{};const rb=diff==0&&r[0]!="x"&&r[0]!="s"&&roundYears(yrs);
   const rel=r[0]=="s"?(diff==0?t(dayOff?"isThatDay":"isToday"):diff>0?t(dayOff?"daysAfter":"inDays")(diff):t(dayOff?"daysBefore":"agoDays")(-diff)):diff==0?(dayOff?t("thatDayYears")(yrs):t("todayYears")(yrs)):diff>0?t(dayOff?"daysAfter":"inDays")(diff):t(dayOff?"daysBefore":"agoDays")(-diff);
-  return `<article class="reco${ri?"":" feat"}" data-reco="${esc(a.id)}"><button class="rcov" data-act="recoOpen" data-k="${esc(a.id)}" aria-label="${esc(t("open"))}: ${esc(r[3])}">${cover(a)}</button><div><div class="when">${diff==0?"● ":""}${esc(verb[r[0]])} ${esc(r[0]=="s"?fmtDate(r[1],{day:"numeric",month:"long"}):fmtDate(r[1]))} · ${esc(rel)}</div>
-  <h3>${esc(r[3])}</h3><div class="small">${esc(r[2])} · ${esc(r[4])}</div><p>${esc((S.lang=="en"?r[6]:r[5])||t("wdFallback"))}</p></div>
+  return `<article class="reco${ri?"":" feat"}" data-reco="${esc(a.id)}"><button class="rcov" data-act="recoOpen" data-k="${esc(a.id)}" aria-label="${esc(t("open"))}: ${esc(r[3])}">${cover(a)}</button><div>${rb?`<span class="rbadge">${esc(t(dayOff?"roundYearsThen":"roundYears")(yrs))}</span>`:""}<div class="when">${diff==0?"● ":""}${r[0]=="x"?`${esc(S.lang=="en"&&ex.dayEn||ex.day||"")} · ${esc(diff==0?t(dayOff?"isThatDay":"isToday"):diff>0?t(dayOff?"daysAfter":"inDays")(diff):t(dayOff?"daysBefore":"agoDays")(-diff))}`:`${ex.p&&(r[0]=="b"||r[0]=="d")?esc(S.lang=="en"&&ex.pe||ex.p)+" · ":""}${esc(verb[r[0]])} ${esc(r[0]=="s"?fmtDate(r[1],{day:"numeric",month:"long"}):fmtDate(r[1]))} · ${esc(rel)}`}</div>
+  <h3>${esc(r[3])}</h3><div class="small">${esc(r[2])} · ${esc(r[4])}</div><p>${esc(recoText(r))}</p></div>
   <div class="row racts">${ri?"":`<a class="btn solid sm" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a>`}
   <button class="btn sm" data-act="recoOpen" data-k="${esc(a.id)}">★ ${esc(t("open"))}</button>
   ${ri?`<button class="btn sm ico" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}" aria-label="${esc(inBack?t("saved"):t("saveShort"))}" title="${esc(inBack?t("saved"):t("saveShort"))}">${inBack?"✓":"＋"}</button>`:`<button class="btn sm" data-act="recoSave" data-k="${esc(a.id)}" aria-pressed="${inBack?"true":"false"}">${inBack?"✓ "+esc(t("saved")):"＋ "+esc(t("saveShort"))}</button>`}
-  ${ri?`<a class="linkbtn small" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a>`:""}</div></article>`}).join("")}</div>${dayOff?"":nextShowHTML()+keepB+nrHTML()}`};
+  ${ri?`<a class="linkbtn small" href="${esc(listenURL(r[2],r[3]))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a>`:""}</div></article>`}).join("")}</div>${dayOff?"":rescueHTML()+yearAgoHTML()+nextShowHTML()+keepB+(fri?"":nrHTML())}`};
 
 let searchQ="",searchMode="rg",searchRes=null,searchErr=false;
 V.buscar=()=>`<h1>${esc(t("search"))}</h1>
@@ -891,7 +937,7 @@ addEventListener("hashchange",()=>{lastView="";route()});
 // ---------- Acciones ----------
 const setRating=(a,v)=>{a.rating=a.rating==v?0:v;a.manual=a.rating?true:false;if(!a.manual)a.rating=trackAvg(a);if(a.rating&&!a.logged){a.logged=true;a.listened=a.listened||todayStr();a.backlog=false}commit(a)};
 const resolveReco=async a=>{if(a.mbid&&a.artistId)return;a.resolving=1;try{const rg=await findRG(a.title,a.artist);if(rg){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId;a.type=m.type||a.type;if(!a.tracks?.length){a.tracks=null;a.tracksErr=0}if(S.albums[a.id])persist()}}catch(e){}a.resolving=0;if(location.hash=="#disco-"+a.id)route()};
-const recoFind=id=>{const r=[...(window.AUDITA_RECOS||[]),...Object.values(WDC).flatMap(w=>w.items||[])].find(r=>recoAlbum(r).id==id);return r?recoAlbum(r):null};
+const recoFind=id=>{const r=[...(window.AUDITA_RECOS||[]),...Object.values(WDC).flatMap(w=>w.items||[]),...Object.values(EF).flatMap(m=>Object.values(m).flat())].find(r=>recoAlbum(r).id==id);return r?recoAlbum(r):null};
 // Actualiza solo partes de la vista de disco, sin redibujar todo (evita parpadeos y saltos)
 const patchDisco=(id,ti)=>{if(cur()!="disco"||location.hash.slice(7)!=id)return route();const d=document.createElement("div");d.innerHTML=V.disco(id);
  const sw=sel=>{const n=d.querySelector(sel),o=document.querySelector("#app "+sel);if(n&&o)o.replaceWith(n)};
@@ -2048,6 +2094,29 @@ new MutationObserver(()=>{clearTimeout(afterRender.t);afterRender.t=setTimeout(a
  app.addEventListener("touchstart",e=>{ok=cur()=="hoy"&&(typeof hoyTab=="undefined"||hoyTab!="pv")&&e.touches.length==1&&!e.target.closest(".seg,.hscroll,.ptabs,.stars,input,textarea,.jc");if(ok){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
  app.addEventListener("touchend",e=>{if(!ok)return;ok=false;const t0=e.changedTouches[0];const dx=t0.clientX-sx,dy=t0.clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;
   if(dx>0){dayOff-=1;lastView="";route()}else if(dayOff<0){dayOff+=1;lastView="";route()}},{passive:true})}
+
+// ---------- Hoy: más efemérides, aniversarios redondos, pendientes y "hace un año" (18 dic 2026) ----------
+Object.assign(TX.es,{recorded:"Se grabó el",roundYears:n=>`${n} años hoy`,roundYearsThen:n=>`${n} años ese día`,
+ rescueT:"De tus pendientes",rescueSub:d=>`Lo guardaste ${d}. ¿Sale hoy?`,yearAgoT:n=>n==1?"Hace un año escuchaste":`Hace ${n} años escuchaste`,
+ agoD:n=>n<2?"ayer":n<30?`hace ${n} días`:n<60?"hace un mes":n<365?`hace ${Math.round(n/30)} meses`:"hace más de un año"});
+Object.assign(TX.en,{recorded:"Recorded",roundYears:n=>`${n} years today`,roundYearsThen:n=>`${n} years that day`,
+ rescueT:"From your saved",rescueSub:d=>`You saved it ${d}. Today's the day?`,yearAgoT:n=>n==1?"A year ago you listened to":`${n} years ago you listened to`,
+ agoD:n=>n<2?"yesterday":n<30?`${n} days ago`:n<60?"a month ago":n<365?`${Math.round(n/30)} months ago`:"over a year ago"});
+const roundYears=n=>[10,15,20,25,30,40,50,60,70,75,80,90,100].includes(n);
+const recoText=r=>{const en=S.lang=="en";const tx=en?r[6]:r[5];if(tx)return tx;const ex=r[7]||{};const yr=r[1].slice(0,4);
+ if(ex.p&&(r[0]=="b"||r[0]=="d")){const n=en&&ex.pe||ex.p;const band=ex.band?(en?` with ${r[2]}`:` con ${r[2]}`):"";
+  return r[0]=="b"?(en?`${n} was born on this day in ${yr}. To celebrate, a record${band} to (re)discover.`:`${n} nació un día como hoy de ${yr}. Para festejarlo, un disco${band} para (re)descubrir.`)
+   :(en?`${n} died on this day in ${yr}. To remember their music, a record${band}.`:`${n} murió un día como hoy de ${yr}. Para recordar su música, un disco${band}.`)}
+ return t("wdFallback")};
+// Un pendiente distinto cada día (los guardados hace más de 3 días).
+const rescueHTML=()=>{const now=Date.now();const L=Object.values(S.albums).filter(a=>a.backlog&&!a.logged&&!a.rating&&now-(a.added||now)>3*864e5).sort((a,b)=>(a.added||0)-(b.added||0));if(!L.length)return "";
+ const a=L[hash(dstr(viewDate()))%L.length];const days=Math.floor((now-(a.added||now))/864e5);
+ return `<section class="panel rescue"><div class="rescue-in"><a href="#disco-${esc(a.id)}" class="rcov" aria-hidden="true" tabindex="-1">${cover(a)}</a><div><div class="small"><b>${esc(t("rescueT"))}</b> · ${esc(t("rescueSub")(t("agoD")(days)))}</div><a class="t" href="#disco-${esc(a.id)}">${esc(a.title)}</a><div class="small">${esc(a.artist)}</div></div>
+ <a class="btn solid sm" href="${esc(listenURL(a.artist,a.title,a.spid))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a></div></section>`};
+// Lo que escuchaste este mismo día en años anteriores.
+const yearAgoHTML=()=>{const v=viewDate(),md=dstr(v).slice(5),y=v.getFullYear();const L=Object.values(S.albums).filter(a=>a.listened&&a.listened.slice(5)==md&&+a.listened.slice(0,4)<y).sort((a,b)=>b.listened.localeCompare(a.listened)).slice(0,4);if(!L.length)return "";
+ const n=y-+L[0].listened.slice(0,4);
+ return `<section class="yago"><h2>${esc(t("yearAgoT")(n))}</h2><div class="shelf">${L.map(a=>`<a href="#disco-${esc(a.id)}" class="dcell">${cover(a)}${a.rating?`<div class="small" style="color:var(--tomInk);font-weight:700">★ ${fmtNum(a.rating)}</div>`:""}</a>`).join("")}</div></section>`};
 ;
 // ==== js/13-paravos.js ====
 // ---------- Hoy › Para vos: recomendaciones y disco al azar según tus gustos (17 dic 2026) ----------

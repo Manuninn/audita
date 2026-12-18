@@ -36,7 +36,7 @@ addEventListener("hashchange",()=>{lastView="";route()});
 // ---------- Acciones ----------
 const setRating=(a,v)=>{a.rating=a.rating==v?0:v;a.manual=a.rating?true:false;if(!a.manual)a.rating=trackAvg(a);if(a.rating&&!a.logged){a.logged=true;a.listened=a.listened||todayStr();a.backlog=false}commit(a)};
 const resolveReco=async a=>{if(a.mbid&&a.artistId)return;a.resolving=1;try{const rg=await findRG(a.title,a.artist);if(rg){const m=fromRG(rg);a.mbid=m.mbid;a.artistId=m.artistId;a.type=m.type||a.type;if(!a.tracks?.length){a.tracks=null;a.tracksErr=0}if(S.albums[a.id])persist()}}catch(e){}a.resolving=0;if(location.hash=="#disco-"+a.id)route()};
-const recoFind=id=>{const r=[...(window.AUDITA_RECOS||[]),...Object.values(WDC).flatMap(w=>w.items||[])].find(r=>recoAlbum(r).id==id);return r?recoAlbum(r):null};
+const recoFind=id=>{const r=[...(window.AUDITA_RECOS||[]),...Object.values(WDC).flatMap(w=>w.items||[]),...Object.values(EF).flatMap(m=>Object.values(m).flat())].find(r=>recoAlbum(r).id==id);return r?recoAlbum(r):null};
 // Actualiza solo partes de la vista de disco, sin redibujar todo (evita parpadeos y saltos)
 const patchDisco=(id,ti)=>{if(cur()!="disco"||location.hash.slice(7)!=id)return route();const d=document.createElement("div");d.innerHTML=V.disco(id);
  const sw=sel=>{const n=d.querySelector(sel),o=document.querySelector("#app "+sel);if(n&&o)o.replaceWith(n)};

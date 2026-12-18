@@ -189,3 +189,26 @@ new MutationObserver(()=>{clearTimeout(afterRender.t);afterRender.t=setTimeout(a
  app.addEventListener("touchstart",e=>{ok=cur()=="hoy"&&(typeof hoyTab=="undefined"||hoyTab!="pv")&&e.touches.length==1&&!e.target.closest(".seg,.hscroll,.ptabs,.stars,input,textarea,.jc");if(ok){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
  app.addEventListener("touchend",e=>{if(!ok)return;ok=false;const t0=e.changedTouches[0];const dx=t0.clientX-sx,dy=t0.clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;
   if(dx>0){dayOff-=1;lastView="";route()}else if(dayOff<0){dayOff+=1;lastView="";route()}},{passive:true})}
+
+// ---------- Hoy: más efemérides, aniversarios redondos, pendientes y "hace un año" (18 dic 2026) ----------
+Object.assign(TX.es,{recorded:"Se grabó el",roundYears:n=>`${n} años hoy`,roundYearsThen:n=>`${n} años ese día`,
+ rescueT:"De tus pendientes",rescueSub:d=>`Lo guardaste ${d}. ¿Sale hoy?`,yearAgoT:n=>n==1?"Hace un año escuchaste":`Hace ${n} años escuchaste`,
+ agoD:n=>n<2?"ayer":n<30?`hace ${n} días`:n<60?"hace un mes":n<365?`hace ${Math.round(n/30)} meses`:"hace más de un año"});
+Object.assign(TX.en,{recorded:"Recorded",roundYears:n=>`${n} years today`,roundYearsThen:n=>`${n} years that day`,
+ rescueT:"From your saved",rescueSub:d=>`You saved it ${d}. Today's the day?`,yearAgoT:n=>n==1?"A year ago you listened to":`${n} years ago you listened to`,
+ agoD:n=>n<2?"yesterday":n<30?`${n} days ago`:n<60?"a month ago":n<365?`${Math.round(n/30)} months ago`:"over a year ago"});
+const roundYears=n=>[10,15,20,25,30,40,50,60,70,75,80,90,100].includes(n);
+const recoText=r=>{const en=S.lang=="en";const tx=en?r[6]:r[5];if(tx)return tx;const ex=r[7]||{};const yr=r[1].slice(0,4);
+ if(ex.p&&(r[0]=="b"||r[0]=="d")){const n=en&&ex.pe||ex.p;const band=ex.band?(en?` with ${r[2]}`:` con ${r[2]}`):"";
+  return r[0]=="b"?(en?`${n} was born on this day in ${yr}. To celebrate, a record${band} to (re)discover.`:`${n} nació un día como hoy de ${yr}. Para festejarlo, un disco${band} para (re)descubrir.`)
+   :(en?`${n} died on this day in ${yr}. To remember their music, a record${band}.`:`${n} murió un día como hoy de ${yr}. Para recordar su música, un disco${band}.`)}
+ return t("wdFallback")};
+// Un pendiente distinto cada día (los guardados hace más de 3 días).
+const rescueHTML=()=>{const now=Date.now();const L=Object.values(S.albums).filter(a=>a.backlog&&!a.logged&&!a.rating&&now-(a.added||now)>3*864e5).sort((a,b)=>(a.added||0)-(b.added||0));if(!L.length)return "";
+ const a=L[hash(dstr(viewDate()))%L.length];const days=Math.floor((now-(a.added||now))/864e5);
+ return `<section class="panel rescue"><div class="rescue-in"><a href="#disco-${esc(a.id)}" class="rcov" aria-hidden="true" tabindex="-1">${cover(a)}</a><div><div class="small"><b>${esc(t("rescueT"))}</b> · ${esc(t("rescueSub")(t("agoD")(days)))}</div><a class="t" href="#disco-${esc(a.id)}">${esc(a.title)}</a><div class="small">${esc(a.artist)}</div></div>
+ <a class="btn solid sm" href="${esc(listenURL(a.artist,a.title,a.spid))}" target="_blank" rel="noopener">${esc(t("listen"))} ↗</a></div></section>`};
+// Lo que escuchaste este mismo día en años anteriores.
+const yearAgoHTML=()=>{const v=viewDate(),md=dstr(v).slice(5),y=v.getFullYear();const L=Object.values(S.albums).filter(a=>a.listened&&a.listened.slice(5)==md&&+a.listened.slice(0,4)<y).sort((a,b)=>b.listened.localeCompare(a.listened)).slice(0,4);if(!L.length)return "";
+ const n=y-+L[0].listened.slice(0,4);
+ return `<section class="yago"><h2>${esc(t("yearAgoT")(n))}</h2><div class="shelf">${L.map(a=>`<a href="#disco-${esc(a.id)}" class="dcell">${cover(a)}${a.rating?`<div class="small" style="color:var(--tomInk);font-weight:700">★ ${fmtNum(a.rating)}</div>`:""}</a>`).join("")}</div></section>`};

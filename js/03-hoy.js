@@ -33,13 +33,20 @@ const wdStories=async key=>{const W=WDC[key];if(!W)return;let ch=false;for(const
  try{const sm=await (await fetch(`https://${x.wl}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(x.wt.replace(/ /g,"_"))}`)).json();
   const txt=(sm.extract||"").split(/(?<=\.)\s+/).slice(0,2).join(" ");if(txt){it[5]=it[6]=txt;ch=true}}catch(e){}}
  if(ch){wdSave();if(onHoy())route();sharePicks(key)}};
+// Calendario de efemérides (efem/MM.json, armado desde Wikidata): nacimientos, muertes y salidas de discos.
+let EF={};const efBusy={};
+const loadEf=mm=>{if(EF[mm]||efBusy[mm])return;efBusy[mm]=1;fetch(`efem/${mm}.json`).then(r=>r.ok?r.json():{}).then(j=>{const o={};for(const d in j)o[d]=j[d].map(x=>[x[0],x[1],x[2],x[3],x[4],"","",x[5]||{}]);EF[mm]=o;if(onHoy())route()}).catch(()=>{}).finally(()=>{efBusy[mm]=0})};
+const efDay=()=>{const md=mmdd(),mm=md.slice(0,2);if(!EF[mm]){loadEf(mm);return []}return EF[mm][md.slice(3)]||[]};
 const picks=()=>{const n=viewDate(),td=doy(n.getMonth()+1,n.getDate()),md=mmdd();
  const list=(window.AUDITA_RECOS||[]).map((r,i)=>{const [y,m,d]=r[1].split("-").map(Number);let diff=doy(m,d)-td;if(diff>182)diff-=365;if(diff<-182)diff+=365;return{r,i,diff,y}});
  list.sort((a,b)=>Math.abs(a.diff)-Math.abs(b.diff)||a.diff-b.diff);
- const exact=list.filter(x=>x.diff==0);const near=list.filter(x=>x.diff!=0);
+ const exact=list.filter(x=>x.diff==0).sort((a,b)=>(b.r[0]=="x")-(a.r[0]=="x"));const near=list.filter(x=>x.diff!=0);
+ // Del calendario: intercalar cumpleaños, salidas y despedidas para que haya variedad.
+ const ef=efDay().map(r=>({r,diff:0,y:+r[1].slice(0,4),sc:r[7]?.sc||0}));const by={b:[],r:[],d:[]};ef.forEach(x=>(by[x.r[0]]||(by[x.r[0]]=[])).push(x));Object.values(by).forEach(l=>l.sort((a,b)=>b.sc-a.sc));
+ const mix=[];for(let i=0;i<6;i++)["b","r","d"].forEach(k=>{if(by[k][i])mix.push(by[k][i])});
  const wd=(WDC[dstr(n)]?.items||[]).filter(r=>r[1].slice(5)==md).map(r=>({r,diff:0,y:+r[1].slice(0,4)}));
  const out=[],seen=new Set(),arts=new Set();
- for(const x of [...exact,...wd,...near]){const k=norm(x.r[2]+x.r[3]);if(seen.has(k)||(x.diff==0&&arts.has(norm(x.r[2]))&&out.length<4))continue;seen.add(k);arts.add(norm(x.r[2]));out.push(x);if(out.length==5)break}
+ for(const x of [...exact,...mix,...wd,...near]){const k=norm(x.r[2]+x.r[3]);if(seen.has(k)||(x.diff==0&&arts.has(norm(x.r[2]))&&out.length<4))continue;seen.add(k);arts.add(norm(x.r[2]));out.push(x);if(out.length==5)break}
  return out};
 const recoAlbum=r=>{const id="r"+hash(r[2]+"|"+r[3]).toString(36);return{id,title:r[3],artist:r[2],year:String(r[4]),type:"Album",tracks:null,mbid:(S.recoMB||{})[id]||""}};
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
