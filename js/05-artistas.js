@@ -59,7 +59,7 @@ const artPhoto=(o,cls)=>{const src=o.spImg||o.img;const ini=(o.name||"?").charAt
 const yearsActive=o=>{const b=parseInt(o.begin);if(!b)return "";const e=parseInt(o.end)||new Date().getFullYear();return e-b};
 const myStats=o=>{const mine=Object.values(S.albums).filter(a=>a.artistId==o.id||(o.name&&norm(a.artist)==norm(o.name)));const rated=mine.filter(a=>a.rating);
  return{n:mine.filter(a=>a.logged||a.rating).length,avg:rated.length?Math.round(rated.reduce((s,a)=>s+a.rating,0)/rated.length*10)/10:0}};
-const miniArtist=a=>{if(!a.artistId)return "";const o=AC[a.artistId];
+const miniArtist=a=>{if(!a.artistId)return a.artist?`<button class="mini-ar" id="mini-ar" data-act="artByName" data-k="${esc(a.artist)}" data-v="${esc(a.id)}"><div class="aph"><span>${esc(a.artist.charAt(0))}</span></div><div><b>${esc(a.artist)}</b><div class="small">${esc(t("seeArtist"))}</div></div><span aria-hidden="true" class="chev">›</span></button>`:"";const o=AC[a.artistId];
  if(!o||!o.name){loadArtist(a.artistId).then(()=>{if(AC[a.artistId]?.name&&location.hash=="#disco-"+a.id){const el=$("mini-ar");if(el)el.outerHTML=miniArtist(a)}});
   return `<a class="mini-ar" id="mini-ar" href="#artista-${esc(a.artistId)}"><div class="aph"><span>${esc(a.artist.charAt(0))}</span></div><div><b>${esc(a.artist)}</b><div class="small">${esc(t("seeArtist"))}</div></div></a>`}
  const st=myStats(o);const ya=yearsActive(o);

@@ -62,7 +62,8 @@ const A={
  unfollow(k){delete S.artists[k];S.news=S.news.filter(n=>n.artistId!=k);persist();route()},
  check(){checkNews(false)},
  smode(k){searchMode=k;searchRes=null;route();if(searchQ||k=="ge")doSearch()},
- artByName:async(k)=>{try{const j=await mb(`artist?query=${encodeURIComponent(`artist:"${k}"`)}&limit=5`);const m=(j.artists||[]).find(x=>norm(x.name)==norm(k))||(j.artists||[])[0];if(m)location.hash="artista-"+m.id;else toast(t("noRes"))}catch(e){toast(t("offline").split(".")[0])}},
+ artByName:async(k,_,b)=>{const v=b?.dataset.v;try{const find=async q=>{const j=await mb(`artist?query=${encodeURIComponent(`artist:"${q}"`)}&limit=5`);return (j.artists||[]).find(x=>norm(x.name)==norm(q))||(j.artists||[])[0]};let m=await find(k);if(!m){const p=k.split(/\s+(?:&|y|and|feat\.?|ft\.?|con|x|vs\.?)\s+|,\s*/i)[0];if(p&&p!=k)m=await find(p)}
+  if(!m)return toast(t("noRes"));const a=v&&getA(v);if(a&&!a.artistId){a.artistId=m.id;if(S.albums[a.id])commit(a)}location.hash="artista-"+m.id}catch(e){toast(t("offline").split(".")[0])}},
  tmode(k){towerMode=k;route()},
  dayNav(k,v,el){const n=+el.dataset.v;dayOff=n==0?0:Math.min(0,dayOff+n);lastView="";route()},
  topMore(){topLimit+=120;route()},

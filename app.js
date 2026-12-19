@@ -633,7 +633,7 @@ V.disco=id=>{const a=getA(id);if(!a)return `<p class="sub">${esc(t("noRes"))}</p
   <a class="face back" href="#librito" data-act="toBooklet"><div class="bk-t">${esc(t("booklet"))}</div><div class="bk-s">${esc(a.title)}</div>
    <ol>${(tr||[]).slice(0,8).map(x=>`<li><span>${esc(x.title)}</span>${x.r?`<b>★${fmtNum(x.r)}</b>`:""}</li>`).join("")}</ol>
    <div class="bk-f">${tr&&tr.length?`${ratedN}/${tr.length} ${esc(t("rated"))} · `:""}${esc(t("openBooklet"))} →</div></a></div></div></div>`;
- return `<div class="disc"><div class="head">${jc}<h1>${esc(a.title)}</h1><div class="sub">${a.artistId?`<a href="#artista-${esc(a.artistId)}" class="alink">${esc(a.artist)}</a>`:esc(a.artist)}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div><div id="pubmini">${typeof pubMini=="function"?pubMini(a):""}</div><div id="critics">${criticsHTML(a)}</div>${(()=>{const gs=a.info?.genres||[];const ag=!gs.length&&a.artistId?AC[a.artistId]?.genres||[]:[];
+ return `<div class="disc"><div class="head">${jc}<h1>${esc(a.title)}</h1><div class="sub">${a.artistId?`<a href="#artista-${esc(a.artistId)}" class="alink">${esc(a.artist)}</a>`:a.artist?`<button class="alink abtn" data-act="artByName" data-k="${esc(a.artist)}" data-v="${esc(a.id)}">${esc(a.artist)}</button>`:""}${a.year?" · "+esc(a.year):""}${a.type?" · "+esc(a.type):""}</div><div id="pubmini">${typeof pubMini=="function"?pubMini(a):""}</div><div id="critics">${criticsHTML(a)}</div>${(()=>{const gs=a.info?.genres||[];const ag=!gs.length&&a.artistId?AC[a.artistId]?.genres||[]:[];
   return gs.length?`<div class="hgen">${gs.map(gchip).join("")}</div>`:ag.length?`<div class="hgen">${ag.map(gchip).join("")}<span class="small">${esc(t("artistGenres"))}</span></div>`:""})()}
  <div class="row" style="justify-content:center"><a class="btn solid" href="${esc(listenURL(a.artist,a.title,a.spid))}" target="_blank" rel="noopener">${esc(t("listen"))} · ${esc(platName())}</a>
  ${a.artistId?`<button class="btn" data-act="follow" data-k="${esc(a.artistId)}" data-n="${esc(a.artist)}" aria-pressed="${followed?"true":"false"}">${esc(followed?t("following"):t("follow"))}</button>`:""}</div>
@@ -734,7 +734,7 @@ const artPhoto=(o,cls)=>{const src=o.spImg||o.img;const ini=(o.name||"?").charAt
 const yearsActive=o=>{const b=parseInt(o.begin);if(!b)return "";const e=parseInt(o.end)||new Date().getFullYear();return e-b};
 const myStats=o=>{const mine=Object.values(S.albums).filter(a=>a.artistId==o.id||(o.name&&norm(a.artist)==norm(o.name)));const rated=mine.filter(a=>a.rating);
  return{n:mine.filter(a=>a.logged||a.rating).length,avg:rated.length?Math.round(rated.reduce((s,a)=>s+a.rating,0)/rated.length*10)/10:0}};
-const miniArtist=a=>{if(!a.artistId)return "";const o=AC[a.artistId];
+const miniArtist=a=>{if(!a.artistId)return a.artist?`<button class="mini-ar" id="mini-ar" data-act="artByName" data-k="${esc(a.artist)}" data-v="${esc(a.id)}"><div class="aph"><span>${esc(a.artist.charAt(0))}</span></div><div><b>${esc(a.artist)}</b><div class="small">${esc(t("seeArtist"))}</div></div><span aria-hidden="true" class="chev">›</span></button>`:"";const o=AC[a.artistId];
  if(!o||!o.name){loadArtist(a.artistId).then(()=>{if(AC[a.artistId]?.name&&location.hash=="#disco-"+a.id){const el=$("mini-ar");if(el)el.outerHTML=miniArtist(a)}});
   return `<a class="mini-ar" id="mini-ar" href="#artista-${esc(a.artistId)}"><div class="aph"><span>${esc(a.artist.charAt(0))}</span></div><div><b>${esc(a.artist)}</b><div class="small">${esc(t("seeArtist"))}</div></div></a>`}
  const st=myStats(o);const ya=yearsActive(o);
@@ -963,7 +963,8 @@ const A={
  unfollow(k){delete S.artists[k];S.news=S.news.filter(n=>n.artistId!=k);persist();route()},
  check(){checkNews(false)},
  smode(k){searchMode=k;searchRes=null;route();if(searchQ||k=="ge")doSearch()},
- artByName:async(k)=>{try{const j=await mb(`artist?query=${encodeURIComponent(`artist:"${k}"`)}&limit=5`);const m=(j.artists||[]).find(x=>norm(x.name)==norm(k))||(j.artists||[])[0];if(m)location.hash="artista-"+m.id;else toast(t("noRes"))}catch(e){toast(t("offline").split(".")[0])}},
+ artByName:async(k,_,b)=>{const v=b?.dataset.v;try{const find=async q=>{const j=await mb(`artist?query=${encodeURIComponent(`artist:"${q}"`)}&limit=5`);return (j.artists||[]).find(x=>norm(x.name)==norm(q))||(j.artists||[])[0]};let m=await find(k);if(!m){const p=k.split(/\s+(?:&|y|and|feat\.?|ft\.?|con|x|vs\.?)\s+|,\s*/i)[0];if(p&&p!=k)m=await find(p)}
+  if(!m)return toast(t("noRes"));const a=v&&getA(v);if(a&&!a.artistId){a.artistId=m.id;if(S.albums[a.id])commit(a)}location.hash="artista-"+m.id}catch(e){toast(t("offline").split(".")[0])}},
  tmode(k){towerMode=k;route()},
  dayNav(k,v,el){const n=+el.dataset.v;dayOff=n==0?0:Math.min(0,dayOff+n);lastView="";route()},
  topMore(){topLimit+=120;route()},

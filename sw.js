@@ -1,4 +1,4 @@
-const C="audita-1c9019ed20";const SHELL=["./","index.html","app.js","js/00-boot.js","fonts/fonts.css","fonts/Inter-latin-85f3b6.woff2","fonts/InstrumentSerif-latin-99cc6e.woff2","fonts/InstrumentSerif-latin-a20ac7.woff2","vendor/supabase.js","manifest.webmanifest","icons/icon-192.png","icons/apple-touch-icon.png"];
+const C="audita-28f4621087";const SHELL=["./","index.html","app.js","js/00-boot.js","fonts/fonts.css","fonts/Inter-latin-85f3b6.woff2","fonts/InstrumentSerif-latin-99cc6e.woff2","fonts/InstrumentSerif-latin-a20ac7.woff2","vendor/supabase.js","manifest.webmanifest","icons/icon-192.png","icons/apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:"reload"})))));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 // Primero la copia guardada (la app abre al instante y sin conexión); si no está, la red.
